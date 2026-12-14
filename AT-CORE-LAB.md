@@ -16,7 +16,7 @@ Lab readiness, an accessibility-tree dump, or a visible screen-reader caption is
 
 ## Exact candidate setup
 
-Use Node.js `^24.22.3 || >=26.13.1` and pnpm `11.28.5` for the patched core and the lab from PR #32. The existing primary AT campaign remains frozen to its original revisions; a run on this candidate is a separate observation and must not fill an older campaign row.
+Use Node.js `^24.22.3 || >=26.13.1` and pnpm `11.28.5` for the patched core and the lab from the companion’s `main` branch. The existing primary AT campaign remains frozen to its original revisions; a run on this candidate is a separate observation and must not fill an older campaign row.
 
 ```sh
 git clone https://github.com/omdsh-dev/deepseek-harness.git
@@ -28,8 +28,7 @@ pnpm install --frozen-lockfile
 pnpm run build:official
 
 cd ../dsh-accessibility
-git fetch origin refs/pull/32/head
-git checkout --detach FETCH_HEAD
+git checkout main
 pnpm install --frozen-lockfile
 ```
 

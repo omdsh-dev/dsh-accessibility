@@ -18,7 +18,7 @@ Starting the lab, inspecting the accessibility tree, or showing a VoiceOver capt
 
 ## Exact candidate setup
 
-Use Node.js `^24.22.3 || >=26.13.1` and pnpm `11.28.5`. Build the patched core and the companion from PR #32.
+Use Node.js `^24.22.3 || >=26.13.1` and pnpm `11.28.5`. Build the patched core and the companion from the companion’s `main` branch.
 
 ```sh
 git clone https://github.com/omdsh-dev/deepseek-harness.git
@@ -30,8 +30,7 @@ pnpm install --frozen-lockfile
 pnpm run build:official
 
 cd ../dsh-accessibility
-git fetch origin refs/pull/32/head
-git checkout --detach FETCH_HEAD
+git checkout main
 pnpm install --frozen-lockfile
 pnpm run build
 ```

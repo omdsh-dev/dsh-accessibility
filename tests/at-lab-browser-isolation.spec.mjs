@@ -1,4 +1,7 @@
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { join } from 'node:path'
+import { createLabTemp } from '../scripts/lab-temp.mjs'
 import { describe, expect, it } from 'vitest'
 
 const templates = [
@@ -16,6 +19,40 @@ const evidenceRunners = [
 ]
 
 describe('human AT lab browser isolation', () => {
+  it('removes state left by a failed worker without touching another lab', async () => {
+    const first = await createLabTemp()
+    const other = await createLabTemp()
+    try {
+      const child = `
+        const fs = require('node:fs')
+        const base = require('node:os').tmpdir()
+        const tmp = require('node:path').join(base, 'session')
+        fs.mkdirSync(tmp)
+        fs.writeFileSync(require('node:path').join(tmp, 'state'), 'synthetic')
+        process.exit(1)
+      `
+      expect(() => execFileSync(process.execPath, ['-e', child], {
+        env: { ...process.env, ...first.env },
+      })).toThrow()
+      expect(existsSync(join(first.env.TMPDIR, 'session', 'state'))).toBe(true)
+      await first.remove()
+      expect(existsSync(first.env.TMPDIR)).toBe(false)
+      expect(existsSync(other.env.TMPDIR)).toBe(true)
+    } finally {
+      await Promise.all([first.remove(), other.remove()])
+    }
+  })
+
+  it.each(templates)('%s has parent cleanup even when the worker is interrupted', (template) => {
+    const runner = 'run-' + template.replace('.template.ts', '.mjs')
+    const source = readFileSync(new URL(`../scripts/${runner}`, import.meta.url), 'utf8')
+    expect(source).toContain('await createLabTemp()')
+    expect(source).toContain('...labTemp.env,')
+    const cleanup = source.slice(source.indexOf('} finally {'))
+    expect(cleanup).toContain('labTemp?.remove()')
+    expect(cleanup).toContain('wroteTarget ? rm(target, { force: true }) : undefined')
+  })
+
   it.each(templates)('%s launches Chrome with a disposable local-only profile', (template) => {
     const source = readFileSync(new URL(`../scripts/${template}`, import.meta.url), 'utf8')
 

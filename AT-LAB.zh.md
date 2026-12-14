@@ -18,7 +18,7 @@
 
 ## 精确候选环境
 
-使用 Node.js `^24.22.3 || >=26.13.1` 和 pnpm `11.28.5`，构建补丁核心和 PR #32 中的插件。
+使用 Node.js `^24.22.3 || >=26.13.1` 和 pnpm `11.28.5`，构建补丁核心和 主分支上的插件。
 
 ```sh
 git clone https://github.com/omdsh-dev/deepseek-harness.git
@@ -30,8 +30,7 @@ pnpm install --frozen-lockfile
 pnpm run build:official
 
 cd ../dsh-accessibility
-git fetch origin refs/pull/32/head
-git checkout --detach FETCH_HEAD
+git checkout main
 pnpm install --frozen-lockfile
 pnpm run build
 ```

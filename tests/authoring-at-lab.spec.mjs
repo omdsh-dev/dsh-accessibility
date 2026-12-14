@@ -77,6 +77,6 @@ describe('authoring assistive-technology lab', () => {
     expect(launcher).toContain('installAuthoringPackageConsumer(')
     expect(launcher).not.toContain('DSH_ACCESSIBILITY_LOCAL_PREVIEW_ROOT:')
     expect(launcher).toContain("await writeFile(target, template, { flag: 'wx' })")
-    expect(launcher).toContain('if (wroteTarget) await rm(target, { force: true })')
+    expect(launcher).toContain('wroteTarget ? rm(target, { force: true }) : undefined')
   })
 })

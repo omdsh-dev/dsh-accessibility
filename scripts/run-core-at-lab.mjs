@@ -2,6 +2,7 @@
 import { readFile, rm, writeFile } from 'node:fs/promises'
 import { spawn } from 'node:child_process'
 import { join, resolve } from 'node:path'
+import { createLabTemp } from './lab-temp.mjs'
 import { exactGitRevision } from './lab-source-state.mjs'
 import { assertCompanionBaseline } from './verify-assembled-baseline.mjs'
 
@@ -50,7 +51,9 @@ process.on('SIGTERM', onTerminate)
 
 let exitCode = 1
 let wroteTarget = false
+let labTemp
 try {
+  labTemp = await createLabTemp()
   await writeFile(target, template, { flag: 'wx' })
   wroteTarget = true
   exitCode = await new Promise((resolveExit, reject) => {
@@ -61,6 +64,7 @@ try {
       stdio: 'inherit',
       env: {
         ...process.env,
+        ...labTemp.env,
         DSH_SNAPSHOT: 'replay',
         DSH_ACCESSIBILITY_DSH_VERSION: String(dshManifest.version),
         DSH_ACCESSIBILITY_DSH_REVISION: dshRevision,
@@ -79,9 +83,15 @@ try {
     })
   })
 } finally {
-  process.off('SIGINT', onInterrupt)
-  process.off('SIGTERM', onTerminate)
-  if (wroteTarget) await rm(target, { force: true })
+  try {
+    await Promise.all([
+      wroteTarget ? rm(target, { force: true }) : undefined,
+      labTemp?.remove(),
+    ])
+  } finally {
+    process.off('SIGINT', onInterrupt)
+    process.off('SIGTERM', onTerminate)
+  }
 }
 
 if (exitCode !== 0) process.exitCode = exitCode
