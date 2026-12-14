@@ -15,7 +15,7 @@ pnpm run test:stock
 
 The test packs the local build and uses the npm DSH CLI to install the archive in a temporary Web profile. A loopback model creates a synthetic conversation. Chromium checks diagnostic practice, keyboard session selection, Escape, opt-in reading, jump and clear. The test removes its temporary directory and uses no personal accounts, keys or sessions. Human screen-reader results remain pending.
 
-For daily use follow [Install from a checkout](README.md#install-from-a-checkout). Tab to Choose a session in the sidebar and press Enter. Use the arrow keys, Tab to Open session, then press Enter. Escape cancels and restores focus. Titles may be sensitive when sharing a screen. The picker lists nonempty, unarchived main sessions in workspaces only on request. Refresh and select again if a session changes.
+For daily use follow [Install from a checkout](README.md#install-from-a-checkout). Tab to Choose a session in the sidebar and press Enter. Use the arrow keys, Tab to Open session, then press Enter. Escape cancels and restores focus. Titles may be sensitive when sharing a screen. The picker lists nonempty, unarchived main sessions on request, including those under Ungrouped. Refresh and select again if a session changes.
 
 Tab to Accessible view and press Enter, then activate Load reading view. Browse record headings or use Jump to latest completed assistant response. Clear reading view and return restores focus to the load button and leaves the original session intact.
 

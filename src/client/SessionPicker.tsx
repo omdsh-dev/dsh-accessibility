@@ -21,12 +21,12 @@ function mainSessions(ctx: Context) {
   const sessions = ctx.sessions.list.getSnapshot()
   const workspaces = ctx.workspaces.list.getSnapshot()
   if (sessions.phase !== 'ready' || workspaces.phase !== 'ready' || workspaces.state === 'error') return null
-  const visible = new Set(workspaces.items.flatMap(item => item.sessionIds))
-  for (const id of workspaces.archivedSessionIds) visible.delete(id)
+  // The host also presents catalog members without a workspace under Ungrouped.
+  const archived = new Set(workspaces.archivedSessionIds)
   const rows = new Map<typeof sessions.ids[number], string>()
   for (const id of sessions.ids) {
     const row = sessions.byId[id]
-    if (!visible.has(id) || !row || row.blank || row.parentId || row.origin === 'side' || row.origin === 'subagent') continue
+    if (archived.has(id) || !row || row.blank || row.parentId || row.origin === 'side' || row.origin === 'subagent') continue
     rows.set(id, row.title?.trim() ?? '')
   }
   return rows
@@ -37,7 +37,10 @@ export function pickerActions(ctx: Context): PickerActions {
     subscribe(onChange) {
       const stopSessions = ctx.sessions.list.subscribe(onChange)
       const stopWorkspaces = ctx.workspaces.list.subscribe(onChange)
-      return () => { stopSessions(); stopWorkspaces() }
+      return () => {
+        stopSessions()
+        stopWorkspaces()
+      }
     },
     list() {
       const rows = mainSessions(ctx)

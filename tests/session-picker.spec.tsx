@@ -12,10 +12,11 @@ function fixture() {
     child: { parentId: 'main' },
     side: { origin: 'side' },
     agent: { origin: 'subagent' },
-    other: { title: 'Outside workspace' },
+    other: { title: 'Ungrouped' },
+    retained: { title: 'Retained fallback' },
     'sensitive-id': { displayTitle: 'sensitive-id' },
   }
-  const sessions = { phase: 'ready', ids: Object.keys(rows), byId: rows }
+  const sessions = { phase: 'ready', ids: Object.keys(rows).filter(id => id !== 'retained'), byId: rows }
   const workspaces = {
     phase: 'ready', state: 'idle', archivedSessionIds: ['archived'],
     items: [{ sessionIds: sessions.ids.filter(id => id !== 'other') }],
@@ -43,7 +44,7 @@ describe('session picker', () => {
   it('does not open a different session on reorder, archive, deletion or rename', () => {
     const { actions, sessions, workspaces, openSession } = fixture()
     const choices = actions.list()!
-    expect(choices.map(choice => choice.title)).toEqual(['Primary', ''])
+    expect(choices.map(choice => choice.title)).toEqual(['Primary', 'Ungrouped', ''])
     sessions.ids.reverse()
     expect(choices[0].open()).toBe(true)
     expect(openSession).toHaveBeenCalledWith('main')
@@ -73,7 +74,7 @@ describe('session picker', () => {
     const list = screen.getByRole('listbox', { name: 'Unarchived main sessions' })
     expect(document.activeElement).toBe(list)
     expect(list.textContent).toContain('Untitled session')
-    expect(container.innerHTML).not.toMatch(/sensitive-id|private|Outside workspace|Archived/u)
+    expect(container.innerHTML).not.toMatch(/sensitive-id|private|Retained fallback|Archived/u)
     workspaces.archivedSessionIds.push('main')
     fireEvent.click(screen.getByRole('button', { name: 'Open session' }))
     expect(openSession).not.toHaveBeenCalled()
@@ -81,7 +82,7 @@ describe('session picker', () => {
     const retry = screen.getByRole('button', { name: 'Refresh list' })
     expect(document.activeElement).toBe(retry)
     fireEvent.click(retry)
-    expect(screen.getAllByRole('option')).toHaveLength(1)
+    expect(screen.getAllByRole('option')).toHaveLength(2)
     expect(document.activeElement).toBe(screen.getByRole('listbox'))
     expect(openSession).not.toHaveBeenCalled()
   })
