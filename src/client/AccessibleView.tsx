@@ -4,8 +4,8 @@ import type {
   AssistantBlock, ConversationNode, ToolCallBlock,
 } from '@deepseek-ai/dsh-client-ui-conversation/client'
 import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
-import { MarkdownText, writeClipboard } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { MarkdownLabels } from '@deepseek-ai/dsh-client-ui-primitives'
+import { MarkdownText, writeClipboard } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { MarkdownLabels } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { conversationNodeKey, messageClipboardText } from './accessible-conversation.ts'
 import type { AccessibilityKey } from './locales.ts'
 
@@ -322,9 +322,11 @@ function ConversationEntry({ index, node, idPrefix, t, onCopy }: ConversationEnt
       )
       break
     case 'compaction':
-      content = node.summary === null
+      content = node.summaryEventSeq === null
         ? <p>{t('view.compaction.unavailable')}</p>
-        : <AccessibleMarkdown text={node.summary} t={t} />
+        : <p>{node.shadowedItemCount !== null && node.shadowedTokenCount !== null
+          ? t('view.compaction.counts', { items: node.shadowedItemCount, tokens: node.shadowedTokenCount })
+          : t('view.compaction.checkpoint')}</p>
       break
     case 'model-retry':
       content = <p>{t(`view.retry.${node.retryState}`)}</p>

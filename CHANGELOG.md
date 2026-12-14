@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4-alpha.2 (unpublished)
+
+- Target DSH `0.3.0-rc.1` with its Node, Cordis, React and client entry points.
+- Describe new compaction events in English and Chinese, including checkpoint fallback.
+- Check the patched core commit before launching the browser, CLI and AT labs. Exercise keyboard-only session selection and retain the npm publication hold.
+
 ## 0.1.4-alpha.1 (held, unpublished)
 
 - Begin the exact DSH `0.2.1-alpha.5` dependency/API migration with the matching Cordis prerelease graph and explicit `dsh-client-store` type dependency.

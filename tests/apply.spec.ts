@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest'
 import { apply, inject } from '../src/client/index.tsx'
 import { AccessibilitySection } from '../src/client/AccessibilitySection.tsx'

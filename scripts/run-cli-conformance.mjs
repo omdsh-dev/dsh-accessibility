@@ -21,8 +21,9 @@ const invocationCwd = process.cwd()
 const dshRoot = resolve(invocationCwd, dshArgument)
 const dshManifest = JSON.parse(await readFile(join(dshRoot, 'package.json'), 'utf8'))
 const labManifest = JSON.parse(await readFile(join(invocationCwd, 'package.json'), 'utf8'))
-assertCompanionBaseline(dshManifest, labManifest)
 const dshRevision = exactGitRevision(dshRoot, 'DSH checkout')
+assertCompanionBaseline(dshManifest, labManifest, dshRevision)
+
 const labRevision = exactGitRevision(invocationCwd, 'Accessibility lab checkout')
 
 let child
@@ -176,8 +177,9 @@ try {
         'utf8',
       )
       const relativeTarget = 'apps/cli/tests/dsh-accessibility.cli-conformance.e2e.ts'
-      target = join(dshRoot, relativeTarget)
-      await writeFile(target, template, { flag: 'wx' })
+      const file = join(dshRoot, relativeTarget)
+      await writeFile(file, template, { flag: 'wx' })
+      target = file
       exitCode = await run(
         'pnpm',
         ['exec', 'vitest', 'run', '--config', 'vitest.e2e.config.ts', relativeTarget],

@@ -10,7 +10,7 @@
 
 ## 兼容性
 
-本分支为 **DSH `0.2.1-alpha.5`** 的依赖／API 迁移候选 `0.1.4-alpha.1`，**未发布且保持阻断**，不是可安装的无障碍发行版。匹配的补丁核心及组装验证尚未完成，所有当前实验室均拒绝这个 private 候选。详见 [alpha.5 迁移记录](COMPATIBILITY-0.2.1-alpha.5.zh.md)；已合并的 rc.2 工作有独立[验证记录](COMPATIBILITY-0.2.0-rc.2.zh.md)。下方 npm／源码安装示例对应上一已发布基线，不适用于本分支。真实 VoiceOver/NVDA 和残障用户验证仍待完成。
+当前候选版 `0.1.4-alpha.2` 适配 **DSH `0.3.0-rc.1`**，需配合[指定的无障碍补丁与验证步骤](COMPATIBILITY-0.3.0-rc.1.zh.md)。npm 原版 DSH 未包含这些核心改动。候选版暂未发布，下方安装示例对应历史发行版。当前组合仍需 VoiceOver、NVDA 及残障开发者任务验证。
 
 `0.1.0-beta.8` 仅面向 `@deepseek-ai/dsh@0.1.2-rc.1` 与无障碍核心候选 [`dsh-v0.1.2-rc.1-a11y.5`](https://github.com/omdsh-dev/deepseek-harness/releases/tag/dsh-v0.1.2-rc.1-a11y.5)。插件已从被移除的 `dsh-client-runtime` 迁移到 rc1 的 `ui-session` 与 `ui-chat` projection，所有 DSH peer 仍精确固定；`0.1.0-beta.6` 继续作为 DSH `0.1.1-rc.2` 的维护版本。插件能报告核心语义缺失，但无法从外部可靠替代组件本身的焦点陷阱、复合控件键盘操作、页面地标或 live region 策略。
 

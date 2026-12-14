@@ -138,6 +138,21 @@ afterEach(() => {
 })
 
 describe('AccessibleView', () => {
+  it('shows only available checkpoint metadata after explicit loading', () => {
+    const checkpoint = { kind: 'compaction', seq: 5, time: 1, summaryEventSeq: 4, shadowedItemCount: 0, shadowedTokenCount: 23 } as const
+    const fixture = viewProps(conversationSnapshot({ nodes: [
+      checkpoint,
+      { ...checkpoint, seq: 6, summaryEventSeq: null },
+      { ...checkpoint, seq: 7, shadowedItemCount: null },
+    ] }))
+    render(<AccessibleView {...fixture.props} />)
+    expect(screen.queryByText(/checkpoint in Chat/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Load reading view' }))
+    expect(screen.getByText(/Compacted 0 items, about 23 tokens/)).toBeTruthy()
+    expect(screen.getByText(/Context compacted\./)).toBeTruthy()
+    expect(screen.getByText(/outside the currently loaded history window/)).toBeTruthy()
+  })
+
   it('reads queued activity from the current input projection only after explicit loading', () => {
     const fixture = viewProps(conversationSnapshot(), undefined, sessionSnapshot(), 2)
     render(<AccessibleView {...fixture.props} />)
