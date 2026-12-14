@@ -22,9 +22,10 @@ function fixture() {
   }
   const openSession = vi.fn()
   const read = vi.fn(() => sessions)
+  const subscribe = vi.fn(() => () => {})
   const actions = pickerActions({
-    sessions: { list: { getSnapshot: read } },
-    workspaces: { list: { getSnapshot: () => workspaces } },
+    sessions: { list: { subscribe, getSnapshot: read } },
+    workspaces: { list: { subscribe, getSnapshot: () => workspaces } },
     uiWorkspace: { openSession },
   } as never)
   return { actions, read, openSession, sessions, workspaces }

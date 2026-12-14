@@ -3,7 +3,7 @@ import type {} from '@deepseek-ai/dsh-api-workspace-controller/client'
 import type {} from '@deepseek-ai/dsh-client-ui-sidebar/client'
 import type {} from '@deepseek-ai/dsh-client-ui-workspace/client'
 import type { PropsLocale, PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots/client'
-import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 
 interface Choice {
   title: string
@@ -12,6 +12,7 @@ interface Choice {
 
 export interface PickerActions {
   list: () => Choice[] | null
+  subscribe: (onChange: () => void) => () => void
 }
 
 // Use the same public list membership as the default workspace view. Never open
@@ -33,6 +34,11 @@ function mainSessions(ctx: Context) {
 
 export function pickerActions(ctx: Context): PickerActions {
   return {
+    subscribe(onChange) {
+      const stopSessions = ctx.sessions.list.subscribe(onChange)
+      const stopWorkspaces = ctx.workspaces.list.subscribe(onChange)
+      return () => { stopSessions(); stopWorkspaces() }
+    },
     list() {
       const rows = mainSessions(ctx)
       if (!rows) return null
@@ -56,7 +62,7 @@ const control: CSSProperties = {
   color: 'inherit', font: 'inherit', cursor: 'pointer', background: 'transparent',
 }
 
-export function SessionPicker({ wide, list, t }: Props) {
+export function SessionPicker({ wide, list, subscribe, t }: Props) {
   const [shown, setShown] = useState(false)
   return (
     <>
@@ -68,18 +74,33 @@ export function SessionPicker({ wide, list, t }: Props) {
         </svg>
         {wide && t('picker.label')}
       </button>
-      {shown && <PickerDialog list={list} t={t} dismiss={() => setShown(false)} />}
+      {shown && <PickerDialog list={list} subscribe={subscribe} t={t} dismiss={() => setShown(false)} />}
     </>
   )
 }
 
-function PickerDialog({ list, t, dismiss }: Pick<Props, 'list' | 't'> & { dismiss: () => void }) {
+function PickerDialog({ list, subscribe, t, dismiss }: Pick<Props, 'list' | 'subscribe' | 't'> & { dismiss: () => void }) {
   const id = useId()
   const dialog = useRef<HTMLDialogElement>(null)
   const select = useRef<HTMLSelectElement>(null)
   const retry = useRef<HTMLButtonElement>(null)
   const [choices, setChoices] = useState(list)
   const [changed, setChanged] = useState(false)
+
+  // The sidebar can mount before the session and workspace lists arrive.
+  // Stop watching once there are choices so a background reorder cannot change
+  // the user's selection while they navigate the native list.
+  const waiting = !changed && !choices?.length
+  useEffect(() => {
+    if (!waiting) return
+    const refresh = () => {
+      const next = list()
+      if (next?.length) setChoices(next)
+    }
+    const stop = subscribe(refresh)
+    refresh()
+    return stop
+  }, [waiting, list, subscribe])
 
   useLayoutEffect(() => {
     const modal = dialog.current
