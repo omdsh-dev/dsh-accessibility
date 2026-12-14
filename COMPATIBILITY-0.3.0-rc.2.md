@@ -30,3 +30,4 @@ pnpm run lab:cli ../deepseek-harness
 ## Human verification
 
 Use the [disposable AT lab](AT-LAB.md) and [core task list](AT-CORE-LAB.md) to record actual speech or braille, focus and task outcomes. VoiceOver, NVDA and disabled-developer results remain open. Exclude sign-in URLs, tokens, personal paths and real sessions.
+- [DSH 0.3.0-rc.2 replay](automated-evidence/authoring-agent/2026-12-14-dsh-0.3.0-rc.2-36d015e5a8-lab-722bf2423f.json) The fixture gained a button name and an image alternative. Automated findings fell from two to zero. All eleven manual checks remain open.

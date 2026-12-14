@@ -146,3 +146,22 @@ describe('archived DSH 0.3.0-rc.1 authoring repair', () => {
     expect(record.after.failed).toBe(0)
   })
 })
+
+describe('archived DSH 0.3.0-rc.2 authoring repair', () => {
+  it('validates the replay and rejects the unpatched upstream revision', async () => {
+    const record = JSON.parse(await readFile(new URL(
+      '../automated-evidence/authoring-agent/2026-12-14-dsh-0.3.0-rc.2-36d015e5a8-lab-722bf2423f.json', import.meta.url,
+    ), 'utf8'))
+    const schema = JSON.parse(await readFile(new URL('../AUTHORING-AGENT-LAB-0.3.0-rc.2.schema.json', import.meta.url), 'utf8'))
+    const ajv = new Ajv2020({ allErrors: true, strict: true })
+    addFormats(ajv)
+    const validate = ajv.compile(schema)
+    expect(validate(record), JSON.stringify(validate.errors)).toBe(true)
+    expect(record.lab.revision).toBe('722bf2423ff67c2f8c5ff426872c727221b3cd04')
+    expect(record.composition.revision).toBe('e4b3d369f42899c058c1e024e4d62a403a67e4c0')
+    expect(record.task.authorReviewPlan).toMatchObject({ status: 'unresolved', claim: 'none', unresolvedRows: 11 })
+    expect(record.before.ruleIds).toEqual(['button-name', 'image-alt'])
+    expect(record.after).toMatchObject({ failed: 0, ruleIds: [] })
+    expect(validate({ ...record, dsh: { ...record.dsh, revision: '3c8592f5417a5cb74e52832ac656260f3a3b58ee' } })).toBe(false)
+  })
+})

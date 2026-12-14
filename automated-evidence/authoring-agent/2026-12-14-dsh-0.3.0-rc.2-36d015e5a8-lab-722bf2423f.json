@@ -1,0 +1,82 @@
+{
+  "protocol": "dsh-a11y-authoring-agent-lab/0.1.2-draft",
+  "generatedAt": "2026-12-14T11:00:45.362Z",
+  "evidence": "keyless-replay-product-loop-not-model-or-at-evidence",
+  "mode": "replay",
+  "environment": {
+    "os": "darwin",
+    "osRelease": "25.3.0",
+    "architecture": "arm64"
+  },
+  "dsh": {
+    "version": "0.3.0-rc.2",
+    "revision": "36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61"
+  },
+  "lab": {
+    "package": "@oh-my-dsh/dsh-accessibility",
+    "version": "0.1.4-alpha.3",
+    "revision": "722bf2423ff67c2f8c5ff426872c727221b3cd04"
+  },
+  "composition": {
+    "package": "@oh-my-dsh/dsh-a11y-local-preview",
+    "version": "0.1.0-alpha.3",
+    "revision": "e4b3d369f42899c058c1e024e4d62a403a67e4c0",
+    "protocol": "dsh-a11y-local-preview/0.1.0-draft",
+    "installation": {
+      "kind": "fresh-local-tarball",
+      "integrity": "sha512-dPRh5TCEZUvmVIAHAfJLx5MUrH4gIPdetGMf9a4P8X/qNSBLIrQ1nA5XBMeKxRTqPDGVqZJsWhd2npfKqg3XFA==",
+      "dependencyPackageCount": 6
+    }
+  },
+  "task": {
+    "id": "repair-image-alt-and-button-name",
+    "outcome": "completed",
+    "fileChanged": true,
+    "toolSequence": [
+      "a11y_check",
+      "read",
+      "edit",
+      "a11y_check"
+    ],
+    "untrustedReportFraming": {
+      "auditResultsValidated": 2,
+      "boundaryWarningPresent": true,
+      "subjectDataQuoted": true
+    },
+    "authorReviewPlan": {
+      "auditResultsValidated": 2,
+      "protocol": "dsh-a11y-author-review-plan/0.1.0-draft",
+      "claim": "none",
+      "status": "unresolved",
+      "unresolvedRows": 11
+    },
+    "headlessResult": {
+      "schemaVersion": "1.0.0",
+      "reason": "completed"
+    }
+  },
+  "before": {
+    "engine": {
+      "name": "axe-core",
+      "version": "4.13.0"
+    },
+    "failed": 2,
+    "ruleIds": [
+      "button-name",
+      "image-alt"
+    ]
+  },
+  "after": {
+    "engine": {
+      "name": "axe-core",
+      "version": "4.13.0"
+    },
+    "failed": 0,
+    "ruleIds": []
+  },
+  "limitations": [
+    "The fixed replay proves the real DSH product loop and tools, not model reasoning or autonomy.",
+    "No assistive technology or disabled person participated in this run.",
+    "A clean automated report is not a WCAG conformance claim."
+  ]
+}

@@ -30,3 +30,4 @@ pnpm run lab:cli ../deepseek-harness
 ## 真人验证
 
 使用[独立读屏环境](AT-LAB.zh.md)和[核心任务清单](AT-CORE-LAB.zh.md)记录实际语音或盲文、焦点和任务结果。VoiceOver、NVDA 及残障开发者的结果仍待采集。请勿提交登录地址、令牌、个人路径或真实会话。
+- [DSH 0.3.0-rc.2 自动回放](automated-evidence/authoring-agent/2026-12-14-dsh-0.3.0-rc.2-36d015e5a8-lab-722bf2423f.json)。修复示例页上的按钮名称和图片替代文本后，自动检查发现的问题从 2 项降到 0 项。11 项人工复核仍未完成。
