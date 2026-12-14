@@ -345,6 +345,24 @@ describe.each(evidenceBrowsers)('external non-AT browser contract: %s', (browser
       has: page.getByText(/^Record \d+: Tool result$/u),
     }).first()
     const outputDisclosure = toolArticle.getByRole('button', { name: 'Show tool output' })
+    // Exercise native sequential navigation before the direct focus samples below.
+    // On macOS WebKit, Option+Tab includes buttons in the tab order.
+    const next = engine === 'webkit' && platform() === 'darwin' ? 'Alt+Tab' : 'Tab'
+    const controls = viewRoot.getByRole('button')
+    const count = await controls.count()
+    expect(count).toBeGreaterThan(3)
+    const visit = async (index: number, key: string) => {
+      await page.keyboard.press(key)
+      await expect.poll(() => controls.nth(index).evaluate(element => {
+        const rect = element.getBoundingClientRect()
+        const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
+        return document.activeElement === element && element.matches(':focus-visible') && element.contains(hit)
+      }), { timeout: 2_000, message: `${engine} ${key} at reading control ${index + 1} of ${count}` }).toBe(true)
+    }
+    await viewHeading.focus()
+    for (let index = 0; index < count; index++) await visit(index, next)
+    for (let index = count - 2; index >= 0; index--) await visit(index, `Shift+${next}`)
+
     const focusEvidence = [
       await assertFocusNotObscured(clearButton, `${engine}:clear@320`),
       await assertFocusNotObscured(copyButton, `${engine}:copy@320`),
