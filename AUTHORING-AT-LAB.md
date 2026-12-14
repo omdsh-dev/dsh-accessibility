@@ -39,9 +39,9 @@ Before it creates state, the launcher also requires clean Git state for the DSH,
 From this repository, when the checkouts are siblings:
 
 ```sh
-pnpm run lab:at:authoring -- ../deepseek-harness ../dsh-a11y-local-preview verify 0
-pnpm run lab:at:authoring -- ../deepseek-harness ../dsh-a11y-local-preview verify-reject 0
-pnpm run lab:at:authoring -- ../deepseek-harness ../dsh-a11y-local-preview none 1000
+pnpm run lab:at:authoring -- ../dsh-accessibility-core ../dsh-a11y-local-preview verify 0
+pnpm run lab:at:authoring -- ../dsh-accessibility-core ../dsh-a11y-local-preview verify-reject 0
+pnpm run lab:at:authoring -- ../dsh-accessibility-core ../dsh-a11y-local-preview none 1000
 ```
 
 These three commands are development gates, not human evidence. `verify` must report `allowed-once`, `exactRepair: true`, and the exact four-tool sequence. `verify-reject` must report `rejected`, `exactRepair: false`, `sourceUnchanged: true`, and a failed edit. The one-second `none` run proves bounded boot and cleanup without mounting the human-driven replay.
@@ -51,13 +51,13 @@ These three commands are development gates, not human evidence. `verify` must re
 VoiceOver with Safari on macOS:
 
 ```sh
-pnpm run lab:at:authoring -- ../deepseek-harness ../dsh-a11y-local-preview safari 0
+pnpm run lab:at:authoring -- ../dsh-accessibility-core ../dsh-a11y-local-preview safari 0
 ```
 
 VoiceOver/NVDA/JAWS/Narrator/Orca with an isolated Chrome/Chromium profile on macOS, Windows, or Linux:
 
 ```sh
-pnpm run lab:at:authoring -- ../deepseek-harness ../dsh-a11y-local-preview chrome 0
+pnpm run lab:at:authoring -- ../dsh-accessibility-core ../dsh-a11y-local-preview chrome 0
 ```
 
 Cross-platform Chrome mode finds an installed Chrome/Chromium executable, creates a fresh temporary profile, disables background networking, blocks non-loopback host resolution, closes the isolated browser on exit, and removes the profile. It is the preferred Windows NVDA/JAWS/Narrator and Linux Orca route. Safari can reuse its existing browser context, so use it only with a dedicated clean profile and stop immediately if personal UI appears. Use `none 0` only when an isolated Chrome/Chromium executable is unavailable, then copy the separately printed one-use sign-in URL into a dedicated clean browser profile and never publish it. `system 0` may be used when the default browser is the intended browser and already has a dedicated clean profile.

@@ -74,7 +74,7 @@ describe('primary human assistive-technology campaign', () => {
       expect(guide).toContain(manifest.lab.revision)
       expect(guide).toContain('`open`')
       expect(guide).toContain('dsh-core-at-lab/1.0.0-draft')
-      expect(guide).toContain('lab:at:core ../deepseek-harness chrome')
+      expect(guide).toContain('lab:at:core ../dsh-accessibility-core chrome')
       expect(guide).toMatch(/zero human records|零条真人记录/)
       expect(guide).toMatch(/not accessibility evidence|不是真人无障碍证据/)
       expect(guide).toContain('Discussion 16')

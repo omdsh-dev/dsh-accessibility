@@ -19,10 +19,10 @@ Lab readiness, an accessibility-tree dump, or a visible screen-reader caption is
 Use Node.js `^24.22.3 || >=26.13.1` and pnpm `11.28.5` for the patched core and the lab from the companion’s `main` branch. The existing primary AT campaign remains frozen to its original revisions; a run on this candidate is a separate observation and must not fill an older campaign row.
 
 ```sh
-git clone https://github.com/omdsh-dev/deepseek-harness.git
+git clone https://github.com/omdsh-dev/dsh-accessibility-core.git
 git clone https://github.com/omdsh-dev/dsh-accessibility.git
 
-cd deepseek-harness
+cd dsh-accessibility-core
 git checkout --detach 36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61
 pnpm install --frozen-lockfile
 pnpm run build:official
@@ -38,19 +38,19 @@ Launch from the companion checkout:
 
 ```sh
 # Print a one-use local sign-in URL without opening a browser.
-pnpm run lab:at:core ../deepseek-harness none
+pnpm run lab:at:core ../dsh-accessibility-core none
 
 # Open the system default browser on macOS, Windows, or Linux.
-pnpm run lab:at:core ../deepseek-harness system
+pnpm run lab:at:core ../dsh-accessibility-core system
 
 # Open Safari on macOS. This can reuse its existing browser context, so use a
 # dedicated clean profile and stop immediately if any personal UI appears.
-pnpm run lab:at:core ../deepseek-harness safari
+pnpm run lab:at:core ../dsh-accessibility-core safari
 
 # Open Google Chrome on macOS or Windows, or Chrome/Chromium on Linux, with a
 # fresh temporary profile. Background networking is disabled and non-loopback
 # host resolution is blocked.
-pnpm run lab:at:core ../deepseek-harness chrome
+pnpm run lab:at:core ../dsh-accessibility-core chrome
 ```
 
 The launcher prints a versioned JSON readiness record with the exact DSH and lab revisions, operating-system information, and browser-context isolation. It prints the temporary one-use sign-in URL separately: use it locally, but do not paste it into a public result. It creates no screenshot, recording, upload, or public artifact. The cross-platform `chrome` mode is the safest local default because it finds an installed Chrome/Chromium executable and never opens the tester's ordinary profile; `system` and `safari` may reuse an existing browser context and therefore require a dedicated clean profile.
@@ -60,7 +60,7 @@ Return to the terminal and press Ctrl+C to request cleanup. The launcher then cl
 For an automated startup-and-cleanup smoke check only:
 
 ```sh
-pnpm run lab:at:core ../deepseek-harness none 1000
+pnpm run lab:at:core ../dsh-accessibility-core none 1000
 ```
 
 That result proves only that the lab booted and cleaned up. It is not AT evidence.

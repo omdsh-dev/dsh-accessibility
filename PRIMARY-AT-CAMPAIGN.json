@@ -5,7 +5,7 @@
   "status": "open",
   "preparedOn": "2026-08-31",
   "candidate": {
-    "repository": "https://github.com/omdsh-dev/deepseek-harness",
+    "repository": "https://github.com/omdsh-dev/dsh-accessibility-core",
     "package": "@deepseek-ai/dsh",
     "version": "0.1.2-alpha.2",
     "revision": "5803bfcfdd502adac26ae9b8eec12d6aed263ec6"

@@ -5,7 +5,7 @@ export const PRIMARY_AT_PUBLIC_READINESS_PROTOCOL = 'dsh-a11y-primary-at-public-
 const CAMPAIGN_PROTOCOL = 'dsh-a11y-primary-at-campaign/0.1.0-draft'
 const CORE_PROTOCOL = 'dsh-core-at-lab/1.0.0-draft'
 const REPOSITORY = 'omdsh-dev/dsh-accessibility'
-const CORE_REPOSITORY = 'omdsh-dev/deepseek-harness'
+const CORE_REPOSITORY = 'omdsh-dev/dsh-accessibility-core'
 const RAW_MAIN = `https://raw.githubusercontent.com/${REPOSITORY}/main`
 
 function exactCampaign(campaign) {

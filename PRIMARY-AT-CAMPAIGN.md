@@ -26,10 +26,10 @@ Maintainer publication order and tested replacement bodies for the default-branc
 ## Exact setup for this open campaign
 
 ```sh
-git clone https://github.com/omdsh-dev/deepseek-harness.git
-git -C deepseek-harness checkout 5803bfcfdd502adac26ae9b8eec12d6aed263ec6
-pnpm --dir deepseek-harness install --frozen-lockfile
-pnpm --dir deepseek-harness run build
+git clone https://github.com/omdsh-dev/dsh-accessibility-core.git
+git -C dsh-accessibility-core checkout 5803bfcfdd502adac26ae9b8eec12d6aed263ec6
+pnpm --dir dsh-accessibility-core install --frozen-lockfile
+pnpm --dir dsh-accessibility-core run build
 
 git clone https://github.com/omdsh-dev/dsh-accessibility.git
 git -C dsh-accessibility checkout 6aed71615edd1db1ec5b12897e1ad40b79294c78
@@ -39,13 +39,13 @@ pnpm --dir dsh-accessibility install --frozen-lockfile
 For VoiceOver with Safari on a dedicated clean profile:
 
 ```sh
-pnpm --dir dsh-accessibility run lab:at:core ../deepseek-harness safari
+pnpm --dir dsh-accessibility run lab:at:core ../dsh-accessibility-core safari
 ```
 
 For NVDA with Chrome on physical Windows, use the cross-platform isolated profile:
 
 ```sh
-pnpm --dir dsh-accessibility run lab:at:core ../deepseek-harness chrome
+pnpm --dir dsh-accessibility run lab:at:core ../dsh-accessibility-core chrome
 ```
 
 The launcher must report the two exact revisions above. Stop if either checkout is dirty, a different revision appears, personal browser UI appears, or the disposable fixture is not the only content. Follow [AT-CORE-LAB.md](AT-CORE-LAB.md), then submit one environment/language combination through the AT form. A disabled developer uses the same exact lab and the dedicated disabled-developer form; dedicated AT is recorded only when actually used.

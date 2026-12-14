@@ -18,7 +18,7 @@ The previous candidate text in this Issue is superseded. Historical comments rem
 - the lab's cross-platform `chrome` mode, which creates and removes a temporary profile and blocks non-loopback name resolution.
 
 ```sh
-pnpm --dir dsh-accessibility run lab:at:core ../deepseek-harness chrome
+pnpm --dir dsh-accessibility run lab:at:core ../dsh-accessibility-core chrome
 ```
 
 Use [AT-CORE-LAB.md](https://github.com/omdsh-dev/dsh-accessibility/blob/main/AT-CORE-LAB.md). Record these nine claim-eligible task IDs without renaming them:

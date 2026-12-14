@@ -36,7 +36,7 @@
 在本仓库执行：
 
 ```console
-pnpm run lab:cli -- ../deepseek-harness automated
+pnpm run lab:cli -- ../dsh-accessibility-core automated
 ```
 
 启动器首先会拒绝 DSH 或无障碍实验室 checkout 中任何 tracked、staged 或 untracked 改动；随后核对精确 DSH 包版本、构建本地产品、向 DSH checkout 临时注入一个产品入口 E2E 测试、执行后删除。结果记录完整 DSH 与实验室 Git revision，并检查帮助发现、参数闭合失败、成功的无障碍文本与 JSON，以及失败的无障碍文本与 JSON。
@@ -50,7 +50,7 @@ pnpm run lab:cli -- ../deepseek-harness automated
 执行：
 
 ```console
-pnpm run lab:cli -- ../deepseek-harness manual
+pnpm run lab:cli -- ../dsh-accessibility-core manual
 ```
 
 启动器构建同一个本地 DSH revision，创建一次性 DSH home，并启动本地合成模型服务；不使用真实 API key 或个人工作区。两个命令通过当前终端直接输入输出；反引号名称是稳定的证据目录任务 ID：

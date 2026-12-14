@@ -12,7 +12,7 @@ Project links: [Accessibility statement](ACCESSIBILITY_STATEMENT.md) · [Roadmap
 
 The unpublished `0.1.4-alpha.3` candidate targets **DSH `0.3.0-rc.2`** with a [pinned accessibility patch and reproducible checks](COMPATIBILITY-0.3.0-rc.2.md). The stock npm CLI lacks the fork changes. Publication stays disabled. The installation examples below describe an older release. VoiceOver, NVDA and disabled-developer task evidence are pending for this pairing.
 
-`0.1.0-beta.8` targets exactly `@deepseek-ai/dsh@0.1.2-rc.1` plus accessibility core candidate [`dsh-v0.1.2-rc.1-a11y.5`](https://github.com/omdsh-dev/deepseek-harness/releases/tag/dsh-v0.1.2-rc.1-a11y.5). The companion was migrated from the removed `dsh-client-runtime` package to rc1's `ui-session` and `ui-chat` projections, and its DSH peers are deliberately exact. `0.1.0-beta.6` remains the maintenance build for DSH `0.1.1-rc.2`. The companion reports missing core semantics; it cannot safely replace focus traps, composite-widget keyboard behavior, landmarks, or live-region policy from outside the owning components.
+`0.1.0-beta.8` targets exactly `@deepseek-ai/dsh@0.1.2-rc.1` plus accessibility core candidate [`dsh-v0.1.2-rc.1-a11y.5`](https://github.com/omdsh-dev/dsh-accessibility-core/releases/tag/dsh-v0.1.2-rc.1-a11y.5). The companion was migrated from the removed `dsh-client-runtime` package to rc1's `ui-session` and `ui-chat` projections, and its DSH peers are deliberately exact. `0.1.0-beta.6` remains the maintenance build for DSH `0.1.1-rc.2`. The companion reports missing core semantics; it cannot safely replace focus traps, composite-widget keyboard behavior, landmarks, or live-region policy from outside the owning components.
 
 [Start the current AT lab](AT-LAB.md) for Accessible View and diagnostics. Test [core keyboard tasks](AT-CORE-LAB.md) and [live announcements](AT-LIVE-LAB.md) separately. Keep results for this candidate separate from the original campaign.
 
@@ -23,11 +23,11 @@ dsh plugin --profile web add @oh-my-dsh/dsh-accessibility@0.1.0-beta.8
 dsh --profile web
 ```
 
-The npm companion does not patch the owning DSH components. To reproduce `0.1.0-beta.8`, use the corresponding [DSH accessibility build](https://github.com/omdsh-dev/deepseek-harness/releases/tag/dsh-v0.1.2-rc.1-a11y.5).
+The npm companion does not patch the owning DSH components. To reproduce `0.1.0-beta.8`, use the corresponding [DSH accessibility build](https://github.com/omdsh-dev/dsh-accessibility-core/releases/tag/dsh-v0.1.2-rc.1-a11y.5).
 
 ```sh
-git clone https://github.com/omdsh-dev/deepseek-harness.git
-cd deepseek-harness
+git clone https://github.com/omdsh-dev/dsh-accessibility-core.git
+cd dsh-accessibility-core
 git checkout dsh-v0.1.2-rc.1-a11y.5
 pnpm install
 pnpm run build:official

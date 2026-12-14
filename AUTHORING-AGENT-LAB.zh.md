@@ -47,7 +47,7 @@ Runner 始终删除临时工作区与 DSH home，也不会使用测试者日常�
 当三个 checkout 位于同级目录时，在本仓库运行：
 
 ```sh
-pnpm run lab:authoring -- ../deepseek-harness ../dsh-a11y-local-preview replay
+pnpm run lab:authoring -- ../dsh-accessibility-core ../dsh-a11y-local-preview replay
 ```
 
 Replay 模式无需密钥。Runner 会构建 DSH host 库与产品组合，创建一次性页面和 DSH home，重新打包精确六包创作依赖图，通过带 profile-local tarball override 的真实 `dsh plugin` 命令安装组合，执行任务，校验持久化 session，输出一个 JSON 证据对象，然后清理全部临时状态。
@@ -57,7 +57,7 @@ Replay 模式无需密钥。Runner 会构建 DSH host 库与产品组合，创�
 Live 模式需要通过操作者平时使用的密钥管理方式，把 `DEEPSEEK_API_KEY` 放入进程环境，然后运行：
 
 ```sh
-pnpm run lab:authoring -- ../deepseek-harness ../dsh-a11y-local-preview live
+pnpm run lab:authoring -- ../dsh-accessibility-core ../dsh-a11y-local-preview live
 ```
 
 Live 模式不得使用真实产品数据或日常鉴权预览。任务、工具说明、页面 finding 与工具结果可能发送给配置的模型提供方。Runner 在没有密钥时会拒绝 live 模式；它会从构建和插件安装子进程中移除密钥，只把密钥传给最终 DSH agent 进程，并且绝不会在证据中打印或保存密钥。

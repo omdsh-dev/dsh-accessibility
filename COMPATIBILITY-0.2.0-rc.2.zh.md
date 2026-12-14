@@ -25,11 +25,11 @@
 
 ### 合并后的精确组合验证：2026-10-17
 
-[核心 #6](https://github.com/omdsh-dev/deepseek-harness/pull/6) 与[插件 #30](https://github.com/omdsh-dev/dsh-accessibility/pull/30) 已合并。核心合并提交为 `67e684646452b9f94c404b288d6c57374359011b`；插件 squash 合并提交为 `1096126d982a2fc676a1558c06dcb8b59ed2187a`，原源码分支保留。这是开发整合，不代表发布或完整无障碍验收。
+[核心 #6](https://github.com/omdsh-dev/dsh-accessibility-core/pull/6) 与[插件 #30](https://github.com/omdsh-dev/dsh-accessibility/pull/30) 已合并。核心合并提交为 `67e684646452b9f94c404b288d6c57374359011b`；插件 squash 合并提交为 `1096126d982a2fc676a1558c06dcb8b59ed2187a`，原源码分支保留。这是开发整合，不代表发布或完整无障碍验收。
 
-干净核心 `54fec68d0e141fba0d7451f33acad78d388674d0`／插件 `8a3d42fe4298a6b1b7b862c04bf5c82c5517bc5d` 已通过 17 项精确提交预检、插件构建、5 项 Chromium／Firefox／WebKit 组装契约，以及 1 项覆盖 6 个进程场景的 CLI 契约测试（帮助、非法格式、accessible／JSON 完成及错误）。复现命令为 `pnpm exec vitest run tests/assembled-baseline.spec.mjs`、`pnpm run build`、`pnpm run test:assembled ../deepseek-harness-alpha17 . chromium,firefox,webkit`、`pnpm run lab:cli ../deepseek-harness-alpha17 automated`，按实际位置替换干净精确核心目录。浏览器环境记录包含双方完整提交号。这不是新一轮完整核心、已安装 tarball 或 AT 结果。
+干净核心 `54fec68d0e141fba0d7451f33acad78d388674d0`／插件 `8a3d42fe4298a6b1b7b862c04bf5c82c5517bc5d` 已通过 17 项精确提交预检、插件构建、5 项 Chromium／Firefox／WebKit 组装契约，以及 1 项覆盖 6 个进程场景的 CLI 契约测试（帮助、非法格式、accessible／JSON 完成及错误）。复现命令为 `pnpm exec vitest run tests/assembled-baseline.spec.mjs`、`pnpm run build`、`pnpm run test:assembled ../dsh-accessibility-core-alpha17 . chromium,firefox,webkit`、`pnpm run lab:cli ../dsh-accessibility-core-alpha17 automated`，按实际位置替换干净精确核心目录。浏览器环境记录包含双方完整提交号。这不是新一轮完整核心、已安装 tarball 或 AT 结果。
 
-[核心 #7](https://github.com/omdsh-dev/deepseek-harness/pull/7) 使用自有受保护 DACL 和原生权限前置检查替换含糊夹具，并将 Windows coverage 纳入最终汇总。本地门禁检查有 46 项通过，31 项原生 Windows 用例在 macOS 上跳过；删除汇总依赖的负向对照按预期失败。原生 Windows CI 仍待验证，本地跳过或 GitHub 未创建运行均不能算通过。没有放宽产品 ACL 策略或安全断言。
+[核心 #7](https://github.com/omdsh-dev/dsh-accessibility-core/pull/7) 使用自有受保护 DACL 和原生权限前置检查替换含糊夹具，并将 Windows coverage 纳入最终汇总。本地门禁检查有 46 项通过，31 项原生 Windows 用例在 macOS 上跳过；删除汇总依赖的负向对照按预期失败。原生 Windows CI 仍待验证，本地跳过或 GitHub 未创建运行均不能算通过。没有放宽产品 ACL 策略或安全断言。
 
 插件后续修复的 30 个文件、284 项单元测试，以及 host/client 类型和 peer 校验均通过。真人记录仍为零，26 项真人覆盖要求尚未满足；格式有效的模板不是证据。单元日志有 npm 依赖 sourcemap 缺失警告，测试未因此失败。
 
@@ -64,7 +64,7 @@
 
 上述均为自动化产品与打包检查，不是模型自主性、真实 AT、残障作者或 WCAG 符合性证据。浏览器内容创作检查采用固定的双问题夹具，不能证明任意动态、多模态或多文件创作覆盖。核心整仓测试、Windows ACL 夹具、省略可选依赖的原生安装门禁、产品评审及真人证据仍分别属于验收条件。
 
-较早核心 CI 的 Windows coverage 任务有八项未修改的 ACL 诊断夹具断言失败；观察到夹具仍继承 write-DAC／write-owner 权限，与受限 ACL 预期冲突。本机未建立原生 Windows 修复或通过证据，成功的汇总／非 Windows 任务不能豁免这项失败。精确[历史 CI 运行](https://github.com/omdsh-dev/deepseek-harness/actions/runs/37280768659)保留了失败任务。
+较早核心 CI 的 Windows coverage 任务有八项未修改的 ACL 诊断夹具断言失败；观察到夹具仍继承 write-DAC／write-owner 权限，与受限 ACL 预期冲突。本机未建立原生 Windows 修复或通过证据，成功的汇总／非 Windows 任务不能豁免这项失败。精确[历史 CI 运行](https://github.com/omdsh-dev/dsh-accessibility-core/actions/runs/37280768659)保留了失败任务。
 
 ### 绑定原源码的历史结果：2026-10-05
 

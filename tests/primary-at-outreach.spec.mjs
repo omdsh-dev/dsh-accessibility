@@ -53,12 +53,12 @@ describe('primary AT public outreach handoff', () => {
     const nvda = outreach('issue-1-nvda.md')
     expect(nvda).toContain('physical Windows')
     expect(nvda).toContain('NVDA and Chrome')
-    expect(nvda).toContain('lab:at:core ../deepseek-harness chrome')
+    expect(nvda).toContain('lab:at:core ../dsh-accessibility-core chrome')
 
     const voiceOver = outreach('issue-2-voiceover.md')
     expect(voiceOver).toContain('physical macOS')
     expect(voiceOver).toContain('VoiceOver and Safari')
-    expect(voiceOver).toContain('lab:at:core ../deepseek-harness safari')
+    expect(voiceOver).toContain('lab:at:core ../dsh-accessibility-core safari')
   })
 
   it('keeps Discussion 16 bilingual, status-gated, and connected to both intake routes', () => {

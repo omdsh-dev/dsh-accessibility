@@ -112,7 +112,7 @@ describe('anonymous primary AT public readiness', () => {
 
   it('fails closed on stale content, unavailable revisions, and observation errors', async () => {
     const stale = new Map([
-      [`https://github.com/omdsh-dev/deepseek-harness/commit/${campaign.candidate.revision}`, new Response('', { status: 404 })],
+      [`https://github.com/omdsh-dev/dsh-accessibility-core/commit/${campaign.candidate.revision}`, new Response('', { status: 404 })],
       ['https://github.com/omdsh-dev/dsh-accessibility/discussions/16', new Response('superseded campaign')],
       ['https://github.com/omdsh-dev/dsh-accessibility/issues/2', new Response('', { status: 503 })],
     ])

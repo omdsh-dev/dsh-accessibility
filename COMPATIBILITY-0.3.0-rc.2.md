@@ -2,7 +2,7 @@
 
 [简体中文](COMPATIBILITY-0.3.0-rc.2.zh.md)
 
-The `0.1.4-alpha.3` companion stays private in npm metadata. Use omdsh-dev/deepseek-harness at [36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61](https://github.com/omdsh-dev/deepseek-harness/commit/36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61), based on the upstream `dsh-v0.3.0-rc.2` tag. The stock package has the same version. The labs check Git identity and reject modified sources.
+The `0.1.4-alpha.3` companion stays private in npm metadata. Use omdsh-dev/dsh-accessibility-core at [36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61](https://github.com/omdsh-dev/dsh-accessibility-core/commit/36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61), based on the upstream `dsh-v0.3.0-rc.2` tag. The stock package has the same version. The labs check Git identity and reject modified sources.
 
 ## Reproduce
 
@@ -14,10 +14,10 @@ pnpm run check:peers
 pnpm run typecheck
 pnpm test
 pnpm run build
-node scripts/verify-assembled-baseline.mjs ../deepseek-harness .
-pnpm run test:assembled ../deepseek-harness . chromium,firefox,webkit
-pnpm run lab:at ../deepseek-harness . none 500
-pnpm run lab:cli ../deepseek-harness
+node scripts/verify-assembled-baseline.mjs ../dsh-accessibility-core .
+pnpm run test:assembled ../dsh-accessibility-core . chromium,firefox,webkit
+pnpm run lab:at ../dsh-accessibility-core . none 500
+pnpm run lab:cli ../dsh-accessibility-core
 ```
 
 ## Verification scope

@@ -12,7 +12,7 @@
 
 当前候选版 `0.1.4-alpha.3` 适配 **DSH `0.3.0-rc.2`**，需配合[指定的无障碍补丁与验证步骤](COMPATIBILITY-0.3.0-rc.2.zh.md)。npm 原版 DSH 未包含这些核心改动。候选版暂未发布，下方安装示例对应历史发行版。当前组合仍需 VoiceOver、NVDA 及残障开发者任务验证。
 
-`0.1.0-beta.8` 仅面向 `@deepseek-ai/dsh@0.1.2-rc.1` 与无障碍核心候选 [`dsh-v0.1.2-rc.1-a11y.5`](https://github.com/omdsh-dev/deepseek-harness/releases/tag/dsh-v0.1.2-rc.1-a11y.5)。插件已从被移除的 `dsh-client-runtime` 迁移到 rc1 的 `ui-session` 与 `ui-chat` projection，所有 DSH peer 仍精确固定；`0.1.0-beta.6` 继续作为 DSH `0.1.1-rc.2` 的维护版本。插件能报告核心语义缺失，但无法从外部可靠替代组件本身的焦点陷阱、复合控件键盘操作、页面地标或 live region 策略。
+`0.1.0-beta.8` 仅面向 `@deepseek-ai/dsh@0.1.2-rc.1` 与无障碍核心候选 [`dsh-v0.1.2-rc.1-a11y.5`](https://github.com/omdsh-dev/dsh-accessibility-core/releases/tag/dsh-v0.1.2-rc.1-a11y.5)。插件已从被移除的 `dsh-client-runtime` 迁移到 rc1 的 `ui-session` 与 `ui-chat` projection，所有 DSH peer 仍精确固定；`0.1.0-beta.6` 继续作为 DSH `0.1.1-rc.2` 的维护版本。插件能报告核心语义缺失，但无法从外部可靠替代组件本身的焦点陷阱、复合控件键盘操作、页面地标或 live region 策略。
 
 [启动本轮读屏测试](AT-LAB.zh.md)可试用阅读视图和诊断，另有[核心键盘操作](AT-CORE-LAB.zh.md)与[实时播报](AT-LIVE-LAB.zh.md)的独立任务。请单独记录本轮结果，保留首轮活动的原始版本。
 
@@ -23,11 +23,11 @@ dsh plugin --profile web add @oh-my-dsh/dsh-accessibility@0.1.0-beta.8
 dsh --profile web
 ```
 
-npm companion 不会修改 DSH 自有组件。复现 `0.1.0-beta.8` 时，请使用对应的 [DSH 无障碍构建](https://github.com/omdsh-dev/deepseek-harness/releases/tag/dsh-v0.1.2-rc.1-a11y.5)。
+npm companion 不会修改 DSH 自有组件。复现 `0.1.0-beta.8` 时，请使用对应的 [DSH 无障碍构建](https://github.com/omdsh-dev/dsh-accessibility-core/releases/tag/dsh-v0.1.2-rc.1-a11y.5)。
 
 ```sh
-git clone https://github.com/omdsh-dev/deepseek-harness.git
-cd deepseek-harness
+git clone https://github.com/omdsh-dev/dsh-accessibility-core.git
+cd dsh-accessibility-core
 git checkout dsh-v0.1.2-rc.1-a11y.5
 pnpm install
 pnpm run build:official

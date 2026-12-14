@@ -31,7 +31,7 @@ Remaining engineering work:
 4. Migrate the five DSH-dependent authoring packages and repeat their exact-version install, replay, live-agent, and browser checks. The framework-independent testkit and immutable historical evidence remain separate.
 5. Obtain genuine VoiceOver/NVDA and disabled-developer task observations. The ledger remains at zero human records and 26 unmet requirements; automated tests never fill those rows.
 
-The [rc.2 record](COMPATIBILITY-0.2.0-rc.2.md) and merged [core #7](https://github.com/omdsh-dev/deepseek-harness/pull/7) / [companion #31](https://github.com/omdsh-dev/dsh-accessibility/pull/31) remain independent results. Their final CI had nine successful jobs, including 32 native Windows ACL tests; no pass is inherited by alpha.5.
+The [rc.2 record](COMPATIBILITY-0.2.0-rc.2.md) and merged [core #7](https://github.com/omdsh-dev/dsh-accessibility-core/pull/7) / [companion #31](https://github.com/omdsh-dev/dsh-accessibility/pull/31) remain independent results. Their final CI had nine successful jobs, including 32 native Windows ACL tests; no pass is inherited by alpha.5.
 
 ## Reproduce local candidate checks
 

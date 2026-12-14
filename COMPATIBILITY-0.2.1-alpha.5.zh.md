@@ -31,7 +31,7 @@
 4. 迁移五个依赖 DSH 的内容创作包，重跑精确版本安装、回放、真实 agent 和浏览器检查。独立 testkit 和不可改写的历史证据分别保留。
 5. 获取真实 VoiceOver／NVDA 及残障开发者任务观察。真人记录仍为零，26 项要求未满足；自动化测试不能填充这些记录。
 
-[rc.2 记录](COMPATIBILITY-0.2.0-rc.2.zh.md)及已合并的[核心 #7](https://github.com/omdsh-dev/deepseek-harness/pull/7)／[插件 #31](https://github.com/omdsh-dev/dsh-accessibility/pull/31)保持独立。其最终 CI 有九个成功任务，包括 32 项原生 Windows ACL 测试；alpha.5 不继承这些通过结果。
+[rc.2 记录](COMPATIBILITY-0.2.0-rc.2.zh.md)及已合并的[核心 #7](https://github.com/omdsh-dev/dsh-accessibility-core/pull/7)／[插件 #31](https://github.com/omdsh-dev/dsh-accessibility/pull/31)保持独立。其最终 CI 有九个成功任务，包括 32 项原生 Windows ACL 测试；alpha.5 不继承这些通过结果。
 
 ## 复现本地候选检查
 

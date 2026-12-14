@@ -19,10 +19,10 @@
 请使用 Node.js `^24.22.3 || >=26.13.1` 和 pnpm `11.28.5` 构建补丁核心与主分支上的实验室。已有首轮 AT 活动仍固定到原始修订；在本候选上运行属于独立观察，不能填入旧活动的证据行。
 
 ```sh
-git clone https://github.com/omdsh-dev/deepseek-harness.git
+git clone https://github.com/omdsh-dev/dsh-accessibility-core.git
 git clone https://github.com/omdsh-dev/dsh-accessibility.git
 
-cd deepseek-harness
+cd dsh-accessibility-core
 git checkout --detach 36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61
 pnpm install --frozen-lockfile
 pnpm run build:official
@@ -38,18 +38,18 @@ pnpm install --frozen-lockfile
 
 ```sh
 # 不打开浏览器，只打印一次性本地登录地址。
-pnpm run lab:at:core ../deepseek-harness none
+pnpm run lab:at:core ../dsh-accessibility-core none
 
 # 在 macOS、Windows 或 Linux 打开系统默认浏览器。
-pnpm run lab:at:core ../deepseek-harness system
+pnpm run lab:at:core ../dsh-accessibility-core system
 
 # 在 macOS 打开 Safari。该模式可能复用既有浏览器上下文，因此必须使用
 # 专门的干净 profile；只要出现个人界面就立即停止。
-pnpm run lab:at:core ../deepseek-harness safari
+pnpm run lab:at:core ../dsh-accessibility-core safari
 
 # 在 macOS／Windows 打开 Google Chrome，或在 Linux 打开 Chrome／Chromium；
 # 都使用全新临时 profile。后台联网会被禁用，非 loopback 主机解析也会被阻止。
-pnpm run lab:at:core ../deepseek-harness chrome
+pnpm run lab:at:core ../dsh-accessibility-core chrome
 ```
 
 启动器会打印版本化 JSON 就绪记录，其中包含精确 DSH 与实验室 revision、操作系统信息和浏览器上下文隔离状态。临时一次性登录地址会单独打印：只在本机使用，不要粘贴进公开结果。启动器不会创建截图、录屏、上传或公开 artifact。跨平台 `chrome` 模式会寻找已安装的 Chrome／Chromium，且不会打开测试者日常 profile，因此是本机测试中最安全的默认选项；`system` 与 `safari` 可能复用既有浏览器上下文，只能配合专门的干净 profile 使用。
@@ -59,7 +59,7 @@ pnpm run lab:at:core ../deepseek-harness chrome
 仅用于自动检查启动与清理：
 
 ```sh
-pnpm run lab:at:core ../deepseek-harness none 1000
+pnpm run lab:at:core ../dsh-accessibility-core none 1000
 ```
 
 该结果只证明实验室能够启动和清理，不是 AT 证据。
