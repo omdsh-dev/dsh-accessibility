@@ -43,6 +43,8 @@ describe('authoring assistive-technology lab', () => {
     expect(template).toContain("evidence: 'host-terminal-boundary-not-at-evidence'")
     expect(template).toContain("evidence: 'automated-product-verification-not-at-evidence'")
     expect(template).toContain('actual speech or braille')
+    expect(template).toContain("getByRole('menuitem', { name: 'Read Only', exact: true }).press('Enter')")
+    expect(template).toContain("name: decision === 'allow' ? 'Allow once' : 'Reject' }).press('Enter')")
     expect(template).toContain("browserMode === 'verify-reject' ? 'reject' : 'allow'")
     expect(template).toContain("sourceUnchanged: decision === 'reject'")
     expect(template).toContain("kind: 'fresh-local-tarball-consumer'")
