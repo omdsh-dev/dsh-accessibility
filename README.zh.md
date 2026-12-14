@@ -10,7 +10,7 @@
 
 ## 兼容性
 
-当前候选版 `0.1.4-alpha.2` 适配 **DSH `0.3.0-rc.1`**，需配合[指定的无障碍补丁与验证步骤](COMPATIBILITY-0.3.0-rc.1.zh.md)。npm 原版 DSH 未包含这些核心改动。候选版暂未发布，下方安装示例对应历史发行版。当前组合仍需 VoiceOver、NVDA 及残障开发者任务验证。
+当前候选版 `0.1.4-alpha.3` 适配 **DSH `0.3.0-rc.2`**，需配合[指定的无障碍补丁与验证步骤](COMPATIBILITY-0.3.0-rc.2.zh.md)。npm 原版 DSH 未包含这些核心改动。候选版暂未发布，下方安装示例对应历史发行版。当前组合仍需 VoiceOver、NVDA 及残障开发者任务验证。
 
 `0.1.0-beta.8` 仅面向 `@deepseek-ai/dsh@0.1.2-rc.1` 与无障碍核心候选 [`dsh-v0.1.2-rc.1-a11y.5`](https://github.com/omdsh-dev/deepseek-harness/releases/tag/dsh-v0.1.2-rc.1-a11y.5)。插件已从被移除的 `dsh-client-runtime` 迁移到 rc1 的 `ui-session` 与 `ui-chat` projection，所有 DSH peer 仍精确固定；`0.1.0-beta.6` 继续作为 DSH `0.1.1-rc.2` 的维护版本。插件能报告核心语义缺失，但无法从外部可靠替代组件本身的焦点陷阱、复合控件键盘操作、页面地标或 live region 策略。
 
@@ -70,7 +70,7 @@ MVP 仍以阅读为主。发送、停止、批准、编辑排队任务或使用�
 
 ## CLI 无障碍候选
 
-`0.3.0-rc.1` 无障碍核心候选保留了最初在 alpha.2 上开发的显式低噪声 headless 展示与版本化最终 JSON 结果。本仓库负责 draft `dsh-cli-accessibility/1.0.0-draft` 符合性规程；已经归档的 alpha.2 replay 不会自动转移成本轮证据。自动进程输出不属于读屏证据，人工启动器仍须补充人类实际观察的语音或盲文记录。详见 [CLI-ACCESSIBILITY.zh.md](CLI-ACCESSIBILITY.zh.md)。
+`0.3.0-rc.2` 无障碍核心候选保留了最初在 alpha.2 上开发的显式低噪声 headless 展示与版本化最终 JSON 结果。本仓库负责 draft `dsh-cli-accessibility/1.0.0-draft` 符合性规程；已经归档的 alpha.2 replay 不会自动转移成本轮证据。自动进程输出不属于读屏证据，人工启动器仍须补充人类实际观察的语音或盲文记录。详见 [CLI-ACCESSIBILITY.zh.md](CLI-ACCESSIBILITY.zh.md)。
 
 ## 无障碍创作候选
 

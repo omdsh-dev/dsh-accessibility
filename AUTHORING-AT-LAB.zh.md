@@ -24,7 +24,7 @@ readiness JSON、Host 终端输出、字幕、DOM 文本、截图和自动 Chrom
 
 ## 前置条件
 
-- 已安装依赖的 DSH `0.3.0-rc.1` 与 `@oh-my-dsh/dsh-a11y-local-preview@0.1.0-alpha.2` 本地 checkout；
+- 已安装依赖的 DSH `0.3.0-rc.2` 与 `@oh-my-dsh/dsh-a11y-local-preview@0.1.0-alpha.3` 本地 checkout；
 - 在 DSH 目录运行 `pnpm run build:official` 生成 Web 构建产物；
 - local-preview checkout 已构建（在其中运行 `pnpm run build`）；
 - local-preview 所需的 Playwright Chromium；
@@ -133,4 +133,4 @@ readiness JSON 包含 DSH、实验室与组合的版本和 revision、精确 tar
 
 ## 历史证据与当前候选版
 
-旧版 `0.1.2-alpha.2` 的证据与原 schema 保持不变，不证明本候选版通过。当前 launcher 固定要求 DSH `0.3.0-rc.1`、local-preview `0.1.0-alpha.2` 与实验室 `0.1.4-alpha.2`，并拒绝旧版本组合。发布元数据不是创建公开仓库或公共 npm 包的授权；发布须满足当前可见性授权和全部门禁。
+旧版 `0.1.2-alpha.2` 的证据与原 schema 保持不变，不证明本候选版通过。当前 launcher 固定要求 DSH `0.3.0-rc.2`、local-preview `0.1.0-alpha.3` 与实验室 `0.1.4-alpha.3`，并拒绝旧版本组合。发布元数据不是创建公开仓库或公共 npm 包的授权；发布须满足当前可见性授权和全部门禁。

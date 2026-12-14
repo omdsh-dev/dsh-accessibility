@@ -2,7 +2,7 @@
 
 [简体中文](AUTHORING-AGENT-LAB.zh.md) | English
 
-Protocol: `dsh-a11y-authoring-agent-lab/0.1.2-draft`. Machine-readable contract: [AUTHORING-AGENT-LAB-0.3.0.schema.json](AUTHORING-AGENT-LAB-0.3.0.schema.json).
+Protocol: `dsh-a11y-authoring-agent-lab/0.1.2-draft`. Machine-readable contract: [AUTHORING-AGENT-LAB-0.3.0-rc.2.schema.json](AUTHORING-AGENT-LAB-0.3.0-rc.2.schema.json).
 
 This disposable lab verifies one bounded DSH authoring task: inspect a rendered local preview, read its source, repair a missing image alternative and empty button name through DSH's existing filesystem tools, and audit the repaired page. It exercises the installed product composition instead of importing its adapter directly.
 
@@ -12,7 +12,7 @@ Follow the [AT lab setup](AT-LAB.md) to prepare the patched core and companion f
 
 A passing replay run proves all of the following for the exact revisions in its output:
 
-- the real DSH `0.3.0-rc.1` product entry and plugin manager load a freshly packed `@oh-my-dsh/dsh-a11y-local-preview@0.1.0-alpha.2` tarball whose complete six-package internal graph also resolves from fresh tarballs;
+- the real DSH `0.3.0-rc.2` product entry and plugin manager load a freshly packed `@oh-my-dsh/dsh-a11y-local-preview@0.1.0-alpha.3` tarball whose complete six-package internal graph also resolves from fresh tarballs;
 - a real literal-loopback HTTP page is audited in a fresh real Chromium context;
 - the real DSH agent loop executes exactly `a11y_check → read → edit → a11y_check`;
 - every durable tool call has one matching successful result, both audits remain scoped to `main` and the approved opaque handle, and filesystem access remains limited to `index.html`;
@@ -40,7 +40,7 @@ Never promote a replay result into model evidence, or either automated mode into
 Prerequisites:
 
 - Node.js and pnpm versions accepted by the repositories;
-- local checkouts of DSH `0.3.0-rc.1` and `dsh-a11y-local-preview@0.1.0-alpha.2` with their dependencies installed;
+- local checkouts of DSH `0.3.0-rc.2` and `dsh-a11y-local-preview@0.1.0-alpha.3` with their dependencies installed;
 - the Playwright Chromium binary required by the local-preview package; and
 - npm access when the replay plugin is not already cached.
 
@@ -82,4 +82,4 @@ The next evidence tier must use the complete interactive DSH surface, not this h
 
 ## Historical evidence and current candidate
 
-Historical `0.1.2-alpha.2` evidence and its original schema are preserved; they do not prove this candidate passes. Current launchers require DSH `0.3.0-rc.1`, local-preview `0.1.0-alpha.2`, and lab `0.1.4-alpha.2`, rejecting old combinations. Publication metadata is not authorization to create public repositories or npm packages; publication must satisfy current visibility authorization and all release gates.
+Historical `0.1.2-alpha.2` evidence and its original schema are preserved; they do not prove this candidate passes. Current launchers require DSH `0.3.0-rc.2`, local-preview `0.1.0-alpha.3`, and lab `0.1.4-alpha.3`, rejecting old combinations. Publication metadata is not authorization to create public repositories or npm packages; publication must satisfy current visibility authorization and all release gates.
