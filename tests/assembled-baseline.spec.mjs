@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { assertCompanionBaseline } from '../scripts/verify-assembled-baseline.mjs'
+import { assertCompanionBaseline, PATCHED_DSH_REVISION } from '../scripts/verify-assembled-baseline.mjs'
 
 function companion(privateBuild = false) {
   return {
@@ -13,8 +13,8 @@ function companion(privateBuild = false) {
 
 function expectPinnedCoreRevision(workflow) {
   const normalized = workflow.replaceAll('\r\n', '\n')
-  expect(normalized).toContain('repository: omdsh-dev/deepseek-harness\n          ref: bc345ae4124f35560276b3666130d7e6dd6ee19a')
-  expect(normalized).not.toContain('ref: feat/a11y-core-0.2.0-rc.2')
+  expect(normalized).toContain('repository: omdsh-dev/deepseek-harness\n          ref: e8e70f16fad2bd37b8d1415030f178ef67ac5fc4')
+  expect(normalized).not.toContain('ref: feat/a11y-core-0.3.0-rc.1')
 }
 
 function expectNativeWindowsGate(workflow) {
@@ -22,14 +22,48 @@ function expectNativeWindowsGate(workflow) {
   const nativeJob = normalized.split('\n  core-windows-acl:\n')[1]?.split('\n  ci:\n')[0]
   expect(nativeJob).toBeDefined()
   expect(nativeJob).toContain('runs-on: windows-latest')
-  expect(nativeJob).toContain('repository: omdsh-dev/deepseek-harness\n          ref: bc345ae4124f35560276b3666130d7e6dd6ee19a')
+  expect(nativeJob).toContain('repository: omdsh-dev/deepseek-harness\n          ref: e8e70f16fad2bd37b8d1415030f178ef67ac5fc4')
   expect(nativeJob).toContain('pnpm exec vitest run packages/sandbox/sandbox-windows-acl/tests/diagnose-script.spec.ts --maxWorkers=2')
   expect(normalized).toContain('needs: [validate, assembled-browser, core-windows-acl]')
   expect(normalized).toContain('WINDOWS_ACL_RESULT: ${{ needs.core-windows-acl.result }}')
   expect(normalized).toContain('test "$WINDOWS_ACL_RESULT" = success')
 }
 
+function expectEarlyIntegrationPreflight(workflow) {
+  const preflight = workflow.indexOf('run: node scripts/verify-assembled-baseline.mjs .assembled/dsh .')
+  expect(preflight).toBeGreaterThanOrEqual(0)
+  expect(preflight).toBeLessThan(workflow.indexOf('name: Install and build companion'))
+  expect(preflight).toBeLessThan(workflow.indexOf('name: Install and build DSH baseline'))
+}
+
 describe('assembled baseline preflight', () => {
+  it.each(['.md', '.zh.md'])('keeps the active lab instructions on the tested candidate (%s)', (suffix) => {
+    const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+    for (const name of ['AT-LAB', 'AT-CORE-LAB', 'AT-LIVE-LAB', 'CLI-ACCESSIBILITY', 'AUTHORING-AT-LAB', 'AUTHORING-AGENT-LAB']) {
+      const guide = readFileSync(new URL('../' + name + suffix, import.meta.url), 'utf8')
+      expect(guide, name).toContain(manifest.engines.dsh)
+      if (name === 'AT-LAB' || name === 'AT-CORE-LAB') {
+        expect(guide, name).toContain('git checkout --detach ' + PATCHED_DSH_REVISION)
+        expect(guide, name).toContain('pnpm run build:official')
+      }
+      if (name === 'AT-LAB' || name.startsWith('AUTHORING-')) {
+        expect(guide, name).toContain(manifest.version)
+      }
+      for (const line of guide.split(/\r?\n/u).filter(line => line.startsWith('pnpm run lab:'))) {
+        expect(line, name).toMatch(/ \.\.\/deepseek-harness(?: |$)/u)
+      }
+    }
+  })
+
+  it('rejects a held or mismatched CI integration before installing and building the two graphs', () => {
+    expectEarlyIntegrationPreflight(readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8'))
+  })
+
+  it('rejects removing the early integration preflight', () => {
+    const workflow = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8')
+      .replace('run: node scripts/verify-assembled-baseline.mjs .assembled/dsh .', 'run: true')
+    expect(() => expectEarlyIntegrationPreflight(workflow)).toThrow()
+  })
   it.each(['\n', '\r\n'])('requires an independent native Windows fixture verdict with %j line endings', (lineEnding) => {
     const workflow = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8')
     expectNativeWindowsGate(workflow.replaceAll('\r\n', '\n').replaceAll('\n', lineEnding))
@@ -42,19 +76,21 @@ describe('assembled baseline preflight', () => {
     const workflow = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8').replaceAll(source, replacement)
     expect(() => expectNativeWindowsGate(workflow)).toThrow()
   })
-  it.each(['\n', '\r\n'])('pins assembled CI to the exact patched rc.2 core revision with %j line endings', (lineEnding) => {
+  it.each(['\n', '\r\n'])('pins assembled CI to the exact patched 0.3.0-rc.1 core revision with %j line endings', (lineEnding) => {
     const workflow = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8')
     expectPinnedCoreRevision(workflow.replaceAll('\r\n', '\n').replaceAll('\n', lineEnding))
   })
-  it.each(['0'.repeat(40), 'feat/a11y-core-0.2.0-rc.2'])('still rejects a wrong or moving CI core ref %s', (ref) => {
+  it.each(['0'.repeat(40), 'feat/a11y-core-0.3.0-rc.1'])('still rejects a wrong or moving CI core ref %s', (ref) => {
     const workflow = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8')
-      .replaceAll('bc345ae4124f35560276b3666130d7e6dd6ee19a', ref)
+      .replaceAll('e8e70f16fad2bd37b8d1415030f178ef67ac5fc4', ref)
     expect(() => expectPinnedCoreRevision(workflow)).toThrow()
   })
   it.each(['run-at-lab.mjs', 'run-core-at-lab.mjs', 'run-live-at-lab.mjs', 'run-cli-conformance.mjs', 'run-assembled-browser.mjs'])('%s checks the exact companion target before creating state', (launcher) => {
     const source = readFileSync(new URL(`../scripts/${launcher}`, import.meta.url), 'utf8')
     expect(source).toContain('assertCompanionBaseline(dshManifest,')
-    expect(source.indexOf('assertCompanionBaseline(dshManifest,')).toBeLessThan(source.indexOf('exactGitRevision(dshRoot,'))
+    expect(source).toContain("const dshRevision = exactGitRevision(dshRoot, 'DSH checkout')")
+    expect(source).toMatch(/assertCompanionBaseline\(dshManifest, \w+, dshRevision\)/u)
+    expect(source.indexOf('assertCompanionBaseline(dshManifest,')).toBeLessThan(source.indexOf('await writeFile('))
   })
   it.each(['0.1.2-rc.1', '0.1.7-alpha.1', '0.1.7-rc.2', '0.2.0-rc.1', '0.2.1-alpha.1'])('rejects the unvalidated %s checkout', (version) => {
     expect(() => assertCompanionBaseline({ version }, companion()))
@@ -76,5 +112,35 @@ describe('assembled baseline preflight', () => {
   it('admits a matching target after the explicit hold is removed', () => {
     expect(() => assertCompanionBaseline({ version: '0.2.0-rc.2' }, companion()))
       .not.toThrow()
+  })
+
+  it.each([null, '0.2.0-rc.2', [], { dsh: undefined }, { dsh: '*' }, { dsh: '0.3.0-rc.1' }])('rejects malformed or overriding engines %j before creating lab state', (engines) => {
+    expect(() => assertCompanionBaseline({ version: '0.2.0-rc.2' }, { ...companion(), engines }))
+      .toThrow('exact matching engines.dsh target')
+  })
+
+  it('admits the consistent primary compatibility declaration but retains the publication hold', () => {
+    const candidate = { ...companion(), engines: { node: '^22.19.0 || >=24.0.0', dsh: '0.2.0-rc.2' } }
+    expect(() => assertCompanionBaseline({ version: '0.2.0-rc.2' }, candidate)).not.toThrow()
+    expect(() => assertCompanionBaseline({ version: '0.2.0-rc.2' }, { ...candidate, private: true }))
+      .toThrow('Companion integration is blocked')
+  })
+
+  it('only accepts the exact patched core while keeping publication disabled', () => {
+    const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+    expect(manifest.engines.dsh).toBe('0.3.0-rc.1')
+    expect(manifest.private).toBe(true)
+    const dsh = { version: manifest.engines.dsh }
+    expect(() => assertCompanionBaseline(dsh, manifest, PATCHED_DSH_REVISION)).not.toThrow()
+    for (const revision of ['bb6cdc38265d7e445b9ae6e18ff025cc918a9b87', 'feat/a11y-core-0.3.0-rc.1']) {
+      expect(() => assertCompanionBaseline(dsh, manifest, revision)).toThrow('exact patched DSH revision')
+    }
+    const mixed = { ...manifest.peerDependencies, '@deepseek-ai/dsh-client-store': '*' }
+    expect(() => assertCompanionBaseline(dsh, { ...manifest, peerDependencies: mixed }, PATCHED_DSH_REVISION))
+      .toThrow('matching engines.dsh and DSH peers')
+    expect(() => assertCompanionBaseline({ version: '0.3.0-rc.1' }, manifest))
+      .toThrow('Companion integration is blocked')
+    expect(() => assertCompanionBaseline({ version: '0.2.0-rc.2' }, manifest))
+      .toThrow('requires DSH 0.3.0-rc.1')
   })
 })

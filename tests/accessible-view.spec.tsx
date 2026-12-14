@@ -138,6 +138,21 @@ afterEach(() => {
 })
 
 describe('AccessibleView', () => {
+  it('shows only available checkpoint metadata after explicit loading', () => {
+    const checkpoint = { kind: 'compaction', seq: 5, time: 1, summaryEventSeq: 4, shadowedItemCount: 0, shadowedTokenCount: 23 } as const
+    const fixture = viewProps(conversationSnapshot({ nodes: [
+      checkpoint,
+      { ...checkpoint, seq: 6, summaryEventSeq: null },
+      { ...checkpoint, seq: 7, shadowedItemCount: null },
+    ] }))
+    render(<AccessibleView {...fixture.props} />)
+    expect(screen.queryByText(/checkpoint in Chat/)).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: 'Load reading view' }))
+    expect(screen.getByText(/Compacted 0 items, about 23 tokens/)).toBeTruthy()
+    expect(screen.getByText(/Context compacted\./)).toBeTruthy()
+    expect(screen.getByText(/outside the currently loaded history window/)).toBeTruthy()
+  })
+
   it('reads queued activity from the current input projection only after explicit loading', () => {
     const fixture = viewProps(conversationSnapshot(), undefined, sessionSnapshot(), 2)
     render(<AccessibleView {...fixture.props} />)
@@ -199,6 +214,28 @@ describe('AccessibleView', () => {
     expect(screen.queryByText('Visible prompt')).toBeNull()
     expect(fixture.selectedSession.at(-1)).toBeNull()
     expect(fixture.selectedChat.at(-1)).toBeNull()
+  })
+
+  it('reveals keyboard focus behind the sticky composer without moving a visible control', () => {
+    render(<AccessibleView {...viewProps(conversationSnapshot()).props} />)
+    const load = screen.getByRole('button', { name: 'Load reading view' })
+    const scrollIntoView = vi.fn()
+    const hit = vi.fn().mockReturnValueOnce(load).mockReturnValueOnce(document.body)
+    const previous = Object.getOwnPropertyDescriptor(document, 'elementFromPoint')
+    Object.defineProperty(document, 'elementFromPoint', { configurable: true, value: hit })
+    try {
+      vi.spyOn(load, 'matches').mockImplementation(selector => selector === ':focus-visible')
+      load.scrollIntoView = scrollIntoView
+      vi.spyOn(load, 'getBoundingClientRect').mockReturnValue(new DOMRect(10, 30, 90, 36))
+      load.focus()
+      expect(scrollIntoView).not.toHaveBeenCalled()
+      load.blur()
+      load.focus()
+      expect(scrollIntoView).toHaveBeenCalledWith({ block: 'center', inline: 'nearest', behavior: 'instant' })
+    } finally {
+      if (previous) Object.defineProperty(document, 'elementFromPoint', previous)
+      else Reflect.deleteProperty(document, 'elementFromPoint')
+    }
   })
 
   it('mounts context, reasoning, tool arguments, and tool output only after separate disclosures', async () => {

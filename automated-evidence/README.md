@@ -4,6 +4,8 @@
 
 This directory archives reviewed, exact-revision machine evidence. It is intentionally separate from [`evidence/`](../evidence/README.md), which is reserved for consented, de-identified human records.
 
+The [DSH 0.3.0-rc.1 replay](authoring-agent/2026-12-14-dsh-0.3.0-rc.1-e8e70f16fa-lab-255e835f92.json) uses its [versioned schema](../AUTHORING-AGENT-LAB-0.3.0.schema.json). In a disposable page the repair addressed a missing button name and image alternative. The second automated audit reported zero failures. All 11 manual review items remain open.
+
 `core-browser/` contains `dsh-core-browser-non-at` records validated by [`CORE-BROWSER-EVIDENCE.schema.json`](../CORE-BROWSER-EVIDENCE.schema.json) and the repository test suite. A `pass` proves only the recorded headless browser checks on the exact DSH revision and environment. It is not assistive-technology, real zoom, Windows High Contrast, WCAG conformance, or disabled-user evidence.
 
 `authoring-agent/` contains `dsh-a11y-authoring-agent-lab` records. The historical DSH alpha.2 record uses [`AUTHORING-AGENT-LAB.schema.json`](../AUTHORING-AGENT-LAB.schema.json); the current DSH `0.2.0-rc.2` record uses the separate [`AUTHORING-AGENT-LAB-0.2.0.schema.json`](../AUTHORING-AGENT-LAB-0.2.0.schema.json). Both retain the `0.1.2-draft` evidence protocol. Each binds a six-fresh-tarball real product replay to exact DSH, composition, and lab revisions and checks the eleven-row unresolved author-review plan in both persisted scans. Neither is model-reasoning, assistive-technology, disabled-author, or WCAG conformance evidence. The current record binds core `19ea4ee861`, lab `e0161fca0e`, and the unpublished alpha.1 composition; it does not imply that these packages are publicly released.

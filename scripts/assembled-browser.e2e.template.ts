@@ -7,7 +7,7 @@ import type { Browser, BrowserContext, BrowserType, Page } from 'playwright'
 import { chromium, firefox, webkit } from 'playwright'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 import {
-  fixtureUserPrompts, launchWebScaffold, seedSession, type WebScaffold,
+  fixtureUserPrompts, launchWebScaffold, seedSession, selectedSessionFixture, type WebScaffold,
 } from './scaffold.ts'
 import {
   NON_AT_BROWSER_PROTOCOL,
@@ -43,7 +43,7 @@ if (evidenceBrowsers.length === 0
 const dshRevision = process.env.DSH_ACCESSIBILITY_DSH_REVISION ?? 'unavailable'
 const pluginRevision = process.env.DSH_ACCESSIBILITY_PLUGIN_REVISION ?? 'unavailable'
 
-const fixturePath = join(process.cwd(), 'snapshots/web/seeded-history/session.v3.jsonl')
+const fixturePath = await selectedSessionFixture(join(process.cwd(), 'snapshots/web/seeded-history/session.jsonl'))
 const fixture = await readFile(fixturePath, 'utf8')
 const [prompt] = fixtureUserPrompts(fixture)
 if (prompt === undefined || prompt === '') throw new Error('assembled browser fixture has no user prompt')
@@ -98,10 +98,12 @@ describe('external dsh-accessibility Accessible View', () => {
   it('gates content and preserves keyboard, semantics, copy, and clear behavior in Chromium', async () => {
     const groupRow = page.locator('[role="treeitem"]').first()
     await groupRow.waitFor({ state: 'visible', timeout: 30_000 })
-    await groupRow.click()
+    await groupRow.press('ArrowRight')
     const sessionRow = page.locator('[role="treeitem"]').nth(1)
     await sessionRow.waitFor({ state: 'visible', timeout: 15_000 })
-    await sessionRow.click()
+    await groupRow.press('ArrowDown')
+    await expect.poll(() => sessionRow.evaluate(row => row === document.activeElement)).toBe(true)
+    await page.keyboard.press('Enter')
     await page.getByText(prompt, { exact: true }).waitFor({ state: 'visible', timeout: 20_000 })
 
     const accessibleTab = page.getByRole('tab', { name: 'Accessible view' })
@@ -168,7 +170,7 @@ describe('external dsh-accessibility Accessible View', () => {
     process.stdout.write(`${JSON.stringify({
       protocol: 'dsh-accessible-view/1.0.0-draft',
       evidence: 'assembled-browser',
-      dsh: '0.2.0-rc.2',
+      dsh: process.env.DSH_ACCESSIBILITY_DSH_VERSION ?? 'unavailable',
       plugin: pluginManifest.version,
       engine: 'chromium',
       idleAxeViolations: idleAxe.violations.length,
@@ -180,10 +182,11 @@ describe('external dsh-accessibility Accessible View', () => {
   }, 120_000)
 
   it('runs contextual diagnostics, focus inspection, and strict redacted export in real DSH', async () => {
-    await page.getByRole('button', { name: 'Settings', exact: true }).click()
+    await page.getByRole('button', { name: 'Account menu', exact: true }).press('Enter')
+    await page.getByRole('menuitem', { name: 'Settings', exact: true }).press('Enter')
     const dialog = page.getByRole('dialog', { name: 'Settings' })
     await dialog.waitFor({ state: 'visible', timeout: 15_000 })
-    await dialog.getByRole('button', { name: 'Accessibility', exact: true }).click()
+    await dialog.getByRole('button', { name: 'Accessibility', exact: true }).press('Enter')
     const heading = dialog.getByRole('heading', { level: 2, name: 'Accessibility and screen readers' })
     await heading.waitFor({ state: 'visible', timeout: 15_000 })
     const section = heading.locator('..').locator('..')
@@ -197,8 +200,15 @@ describe('external dsh-accessibility Accessible View', () => {
       await section.getByText(/Inspect control names in the browser accessibility tree/u)
         .waitFor({ state: 'visible' })
 
-      await section.getByRole('button', { name: 'Check current page' }).click()
-      await section.getByText('All 17 checks passed.', { exact: true }).waitFor({ state: 'visible' })
+      const auditButton = section.getByRole('button', { name: 'Check current page' })
+      await auditButton.press('Enter')
+      const audit = auditButton.locator('..')
+      const currentChecks = audit.locator(':scope > ul')
+      await currentChecks.getByRole('listitem').nth(16).waitFor({ state: 'visible' })
+      const failures = await currentChecks.getByRole('listitem').filter({ hasText: 'Needs attention' })
+        .locator('strong').allTextContents()
+      expect(failures, 'Current page diagnostic checks').toEqual([])
+      await audit.getByText('All 17 checks passed.', { exact: true }).waitFor({ state: 'visible' })
       await section.getByRole('button', { name: 'Start tracking focus' }).click()
       await dialog.getByRole('button', { name: 'Accessibility', exact: true }).focus()
       await section.getByRole('button', { name: 'Stop tracking focus' }).focus()
@@ -239,7 +249,7 @@ describe('external dsh-accessibility Accessible View', () => {
       process.stdout.write(`${JSON.stringify({
         protocol: 'dsh-accessibility-diagnostic/1.0.0-draft',
         evidence: 'assembled-browser-not-at-or-disabled-user-evidence',
-        dsh: '0.2.0-rc.2',
+        dsh: process.env.DSH_ACCESSIBILITY_DSH_VERSION ?? 'unavailable',
         plugin: pluginManifest.version,
         contextualGuidance: true,
         focusInspection: true,
@@ -301,10 +311,12 @@ describe.each(evidenceBrowsers)('external non-AT browser contract: %s', (browser
   it('reflows and preserves focus, forced-color participation, and reduced motion', async () => {
     const groupRow = page.locator('[role="treeitem"]').first()
     await groupRow.waitFor({ state: 'visible', timeout: 30_000 })
-    await groupRow.click()
+    await groupRow.press('ArrowRight')
     const sessionRow = page.locator('[role="treeitem"]').nth(1)
     await sessionRow.waitFor({ state: 'visible', timeout: 15_000 })
-    await sessionRow.click()
+    await groupRow.press('ArrowDown')
+    await expect.poll(() => sessionRow.evaluate(row => row === document.activeElement)).toBe(true)
+    await page.keyboard.press('Enter')
     await page.getByText(prompt, { exact: true }).waitFor({ state: 'visible', timeout: 20_000 })
 
     const accessibleTab = page.getByRole('tab', { name: 'Accessible view' })
@@ -358,7 +370,7 @@ describe.each(evidenceBrowsers)('external non-AT browser contract: %s', (browser
       protocol: NON_AT_BROWSER_PROTOCOL,
       evidence: 'assembled-browser-non-at',
       standards: ['WCAG-2.2:1.4.10', 'WCAG-2.2:2.4.11', 'WCAG-2.2:2.3.3', 'CSS-COLOR-ADJUST-1'],
-      dsh: { version: '0.2.0-rc.2', revision: dshRevision },
+      dsh: { version: process.env.DSH_ACCESSIBILITY_DSH_VERSION ?? 'unavailable', revision: dshRevision },
       plugin: { version: pluginManifest.version, revision: pluginRevision },
       environment: {
         os: platform(),

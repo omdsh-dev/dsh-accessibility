@@ -224,8 +224,8 @@ async function verifyProductFlow(
     await page.waitForSelector('[class*="frame"]', { timeout: 30_000 })
     const input = page.locator('[data-composer-input][contenteditable="true"]').first()
     await input.waitFor({ timeout: 15_000 })
-    await page.locator('[aria-label^="Access mode"]').click()
-    await page.getByRole('menuitemradio', { name: 'Read Only' }).click()
+    await page.locator('[aria-label^="Access mode"]').press('Enter')
+    await page.getByRole('menuitem', { name: 'Read Only', exact: true }).press('Enter')
     await page.getByRole('button', { name: 'Access mode, current: Read Only' }).waitFor({ timeout: 15_000 })
 
     const settled = scaffold.whenTurnSettled(90_000)
@@ -235,7 +235,7 @@ async function verifyProductFlow(
     await panel.waitFor({ timeout: 60_000 })
     expect(await panel.getByRole('group', { name: 'Approval details' }).count()).toBe(1)
     expect(await panel.getByText(/one-time permission to update index\.html/i).count()).toBeGreaterThanOrEqual(1)
-    await panel.getByRole('button', { name: decision === 'allow' ? 'Allow once' : 'Reject' }).click()
+    await panel.getByRole('button', { name: decision === 'allow' ? 'Allow once' : 'Reject' }).press('Enter')
     await settled
 
     const expectedSource = decision === 'allow' ? expectedHtml : initialHtml

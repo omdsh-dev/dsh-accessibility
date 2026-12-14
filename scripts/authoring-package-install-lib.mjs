@@ -86,9 +86,9 @@ export async function installAuthoringPackageConsumer(packed, consumerRoot) {
     version: '0.0.0',
     private: true,
     type: 'module',
-    packageManager: 'pnpm@11.7.0',
+    packageManager: 'pnpm@11.28.5',
     dependencies: {
-      '@deepseek-ai/cordis': '4.0.4',
+      '@deepseek-ai/cordis': '4.2.0',
       '@deepseek-ai/dsh-system-prompt': AUTHORING_DSH_VERSION,
       '@deepseek-ai/dsh-tools': AUTHORING_DSH_VERSION,
       playwright: '1.61.1',

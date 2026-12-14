@@ -4,8 +4,8 @@ import type {
   AssistantBlock, ConversationNode, ToolCallBlock,
 } from '@deepseek-ai/dsh-client-ui-conversation/client'
 import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
-import { MarkdownText, writeClipboard } from '@deepseek-ai/dsh-client-ui-primitives'
-import type { MarkdownLabels } from '@deepseek-ai/dsh-client-ui-primitives'
+import { MarkdownText, writeClipboard } from '@deepseek-ai/dsh-client-ui-primitives/client'
+import type { MarkdownLabels } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import { conversationNodeKey, messageClipboardText } from './accessible-conversation.ts'
 import type { AccessibilityKey } from './locales.ts'
 
@@ -50,6 +50,17 @@ const buttonStyle: CSSProperties = {
   // inherited custom property. Include that occluding region in the button's
   // focus scroll area so keyboard focus never settles underneath the composer.
   scrollMarginBlock: 'calc(var(--dsh-composer-height, 152px) + 24px)',
+}
+
+// A sticky composer can cover a target that the browser still considers
+// inside its scrollport. Keep visible controls stationary on ordinary Tab.
+function revealFocus(target: HTMLElement): void {
+  const { left, top, width, height } = target.getBoundingClientRect()
+  if (width === 0 || height === 0 || !target.matches(':focus-visible')) return
+  const hit = target.ownerDocument.elementFromPoint(left + width / 2, top + height / 2)
+  if (hit === null || !target.contains(hit)) {
+    target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'instant' })
+  }
 }
 
 const messageListStyle: CSSProperties = {
@@ -322,9 +333,11 @@ function ConversationEntry({ index, node, idPrefix, t, onCopy }: ConversationEnt
       )
       break
     case 'compaction':
-      content = node.summary === null
+      content = node.summaryEventSeq === null
         ? <p>{t('view.compaction.unavailable')}</p>
-        : <AccessibleMarkdown text={node.summary} t={t} />
+        : <p>{node.shadowedItemCount !== null && node.shadowedTokenCount !== null
+          ? t('view.compaction.counts', { items: node.shadowedItemCount, tokens: node.shadowedTokenCount })
+          : t('view.compaction.checkpoint')}</p>
       break
     case 'model-retry':
       content = <p>{t(`view.retry.${node.retryState}`)}</p>
@@ -458,7 +471,11 @@ export function AccessibleView({ useSession, useChat, useInput, loadOlder, t }: 
           : t('view.summary.ready', { count: recordCount })
 
   return (
-    <section style={viewStyle} aria-labelledby={`${baseId}-title`}>
+    <section
+      style={viewStyle}
+      aria-labelledby={`${baseId}-title`}
+      onFocus={event => revealFocus(event.target)}
+    >
       <h2 id={`${baseId}-title`} ref={headingRef} tabIndex={-1} style={{ marginTop: 0 }}>
         {t('view.title')}
       </h2>

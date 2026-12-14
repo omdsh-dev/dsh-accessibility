@@ -16,20 +16,20 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        node: [22.19.0, 24.x]
+        node: [24.22.3, 26.x]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.7.0
+          version: 11.28.5
       - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm run check:peers
-      - if: matrix.os == 'ubuntu-latest' && matrix.node == '24.x'
+      - if: matrix.os == 'ubuntu-latest' && matrix.node == '24.22.3'
         run: pnpm run evidence:validate
       - run: pnpm run typecheck
       - run: pnpm test
@@ -47,11 +47,13 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: omdsh-dev/deepseek-harness
-          ref: bc345ae4124f35560276b3666130d7e6dd6ee19a
+          ref: e8e70f16fad2bd37b8d1415030f178ef67ac5fc4
           path: .assembled/dsh
+      - name: Reject a mismatched DSH revision before installing either graph
+        run: node scripts/verify-assembled-baseline.mjs .assembled/dsh .
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.7.0
+          version: 11.28.5
       - uses: actions/setup-node@v7
         with:
           node-version: 24.x
@@ -73,6 +75,8 @@ jobs:
         run: pnpm run test:assembled .assembled/dsh . chromium,firefox,webkit
       - name: Smoke-test disposable AT lab startup and cleanup
         run: pnpm run lab:at .assembled/dsh . none 500
+      - name: Verify headless output and exit status
+        run: pnpm run lab:cli .assembled/dsh
 
   core-windows-acl:
     name: Core Windows ACL fixture contract
@@ -83,10 +87,10 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: omdsh-dev/deepseek-harness
-          ref: bc345ae4124f35560276b3666130d7e6dd6ee19a
+          ref: e8e70f16fad2bd37b8d1415030f178ef67ac5fc4
       - uses: pnpm/action-setup@v6
         with:
-          version: 11.7.0
+          version: 11.28.5
       - uses: actions/setup-node@v7
         with:
           node-version: 24.x

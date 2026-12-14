@@ -5,7 +5,7 @@ import { arch, platform, release, tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { it } from 'vitest'
 import {
-  fixtureUserPrompts, launchWebScaffold, seedSession, type WebScaffold,
+  fixtureUserPrompts, launchWebScaffold, seedSession, selectedSessionFixture, type WebScaffold,
 } from './scaffold.ts'
 
 const protocol = 'dsh-at-lab/1.0.0-draft'
@@ -25,7 +25,7 @@ const pluginManifest = JSON.parse(await readFile(join(pluginRoot, 'package.json'
 }
 if (pluginManifest.name !== '@oh-my-dsh/dsh-accessibility') throw new Error('external package identity mismatch')
 
-const fixturePath = join(process.cwd(), 'snapshots/web/seeded-history/session.v3.jsonl')
+const fixturePath = await selectedSessionFixture(join(process.cwd(), 'snapshots/web/seeded-history/session.jsonl'))
 const fixture = await readFile(fixturePath, 'utf8')
 if (fixtureUserPrompts(fixture).length === 0) throw new Error('AT lab fixture has no synthetic user prompt')
 
@@ -183,7 +183,7 @@ it('boots a disposable synthetic world for human AT observation', async () => {
       protocol,
       evidence: 'lab-ready',
       dsh: {
-        version: '0.2.0-rc.2',
+        version: process.env.DSH_ACCESSIBILITY_DSH_VERSION ?? 'unavailable',
         revision: process.env.DSH_ACCESSIBILITY_DSH_REVISION ?? 'unavailable',
       },
       companion: {

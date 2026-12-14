@@ -27,9 +27,10 @@ const dshRoot = resolve(invocationCwd, dshArgument)
 const pluginRoot = resolve(invocationCwd, pluginArgument)
 const dshManifest = JSON.parse(await readFile(join(dshRoot, 'package.json'), 'utf8'))
 const pluginManifest = JSON.parse(await readFile(join(pluginRoot, 'package.json'), 'utf8'))
-assertCompanionBaseline(dshManifest, pluginManifest)
-await readFile(join(pluginRoot, 'lib/client.js'), 'utf8')
 const dshRevision = exactGitRevision(dshRoot, 'DSH checkout')
+assertCompanionBaseline(dshManifest, pluginManifest, dshRevision)
+await readFile(join(pluginRoot, 'lib/client.js'), 'utf8')
+
 const pluginRevision = exactGitRevision(pluginRoot, 'Accessibility companion checkout')
 
 const template = await readFile(join(pluginRoot, 'scripts/at-lab.template.ts'), 'utf8')
@@ -61,6 +62,7 @@ try {
         ...process.env,
         DSH_SNAPSHOT: 'replay',
         DSH_ACCESSIBILITY_PLUGIN_ROOT: pluginRoot,
+        DSH_ACCESSIBILITY_DSH_VERSION: String(dshManifest.version),
         DSH_ACCESSIBILITY_DSH_REVISION: dshRevision,
         DSH_ACCESSIBILITY_PLUGIN_REVISION: pluginRevision,
         DSH_ACCESSIBILITY_AT_LAB_BROWSER: browserArgument,

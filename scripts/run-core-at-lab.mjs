@@ -26,11 +26,12 @@ const invocationCwd = process.cwd()
 const dshRoot = resolve(invocationCwd, dshArgument)
 const dshManifest = JSON.parse(await readFile(join(dshRoot, 'package.json'), 'utf8'))
 const labManifest = JSON.parse(await readFile(join(invocationCwd, 'package.json'), 'utf8'))
-assertCompanionBaseline(dshManifest, labManifest)
+const dshRevision = exactGitRevision(dshRoot, 'DSH checkout')
+assertCompanionBaseline(dshManifest, labManifest, dshRevision)
 if (labManifest.name !== '@oh-my-dsh/dsh-accessibility') {
   throw new Error('Core AT lab must run from the @oh-my-dsh/dsh-accessibility checkout')
 }
-const dshRevision = exactGitRevision(dshRoot, 'DSH checkout')
+
 const labRevision = exactGitRevision(invocationCwd, 'Accessibility lab checkout')
 
 const template = await readFile(join(invocationCwd, 'scripts/core-at-lab.template.ts'), 'utf8')
