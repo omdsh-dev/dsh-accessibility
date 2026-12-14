@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4-alpha.3 (unpublished)
+
+- Target DSH `0.3.0-rc.2` with exact client dependencies and a reviewed accessibility core revision.
+- Reject same-version stock core sources in both authoring labs. Keep the rc.1 schema and evidence intact.
+- Update bilingual test instructions and retain the npm publication hold pending human verification.
+
 ## 0.1.4-alpha.2 (unpublished)
 
 - Target DSH `0.3.0-rc.1` with its Node, Cordis, React and client entry points.

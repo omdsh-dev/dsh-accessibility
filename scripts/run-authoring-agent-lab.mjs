@@ -40,12 +40,12 @@ const labRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const dshManifest = JSON.parse(await readFile(join(dshRoot, 'package.json'), 'utf8'))
 const localPreviewManifest = JSON.parse(await readFile(join(localPreviewRoot, 'package.json'), 'utf8'))
 const labManifest = JSON.parse(await readFile(join(labRoot, 'package.json'), 'utf8'))
-assertAuthoringBaseline(dshManifest, localPreviewManifest, labManifest)
 const [dshRevision, compositionRevision, labRevision] = await Promise.all([
   exactGitRevision(dshRoot, 'DSH authoring source'),
   exactGitRevision(localPreviewRoot, 'DSH accessibility authoring composition source'),
   exactGitRevision(labRoot, 'DSH accessibility authoring agent lab source'),
 ])
+assertAuthoringBaseline(dshManifest, localPreviewManifest, labManifest, dshRevision)
 
 let activeChild
 let forwardedSignal

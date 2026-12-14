@@ -34,7 +34,8 @@ const packageRoot = resolve(import.meta.dirname, '..')
 const dshManifest = JSON.parse(await readFile(join(dshRoot, 'package.json'), 'utf8'))
 const localPreviewManifest = JSON.parse(await readFile(join(localPreviewRoot, 'package.json'), 'utf8'))
 const labManifest = JSON.parse(await readFile(join(packageRoot, 'package.json'), 'utf8'))
-assertAuthoringBaseline(dshManifest, localPreviewManifest, labManifest)
+const dshRevision = exactGitRevision(dshRoot, 'DSH checkout')
+assertAuthoringBaseline(dshManifest, localPreviewManifest, labManifest, dshRevision)
 await readFile(join(dshRoot, 'apps/web/dist/index.html'), 'utf8').catch(() => {
   throw new Error('DSH Web dist is missing; run `pnpm run build` in the DSH checkout first')
 })
@@ -44,7 +45,6 @@ await readFile(join(localPreviewRoot, 'lib/index.js'), 'utf8').catch(() => {
 if (labManifest.name !== '@oh-my-dsh/dsh-accessibility') {
   throw new Error('authoring AT lab must run from the @oh-my-dsh/dsh-accessibility checkout')
 }
-const dshRevision = exactGitRevision(dshRoot, 'DSH checkout')
 const localPreviewRevision = exactGitRevision(localPreviewRoot, 'Local preview checkout')
 const labRevision = exactGitRevision(packageRoot, 'Accessibility lab checkout')
 
@@ -122,7 +122,7 @@ try {
   try {
     await Promise.all([
       wroteTarget ? rm(target, { force: true }) : undefined,
-      labTemp?.remove(),
+      labTemp?.remove({ interruptedChrome: browserArgument === 'chrome' && forwardedSignal !== undefined }),
       packageTemporaryRoot === undefined ? undefined : rm(packageTemporaryRoot, { force: true, recursive: true }),
     ])
   } finally {

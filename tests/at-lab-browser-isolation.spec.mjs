@@ -1,6 +1,8 @@
 import { readFileSync, existsSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { join } from 'node:path'
+import { mkdir, writeFile } from 'node:fs/promises'
+import { setTimeout as delay } from 'node:timers/promises'
 import { createLabTemp } from '../scripts/lab-temp.mjs'
 import { describe, expect, it } from 'vitest'
 
@@ -43,13 +45,29 @@ describe('human AT lab browser isolation', () => {
     }
   })
 
+  it('removes late Chrome profile writes after an interrupted worker exits', async () => {
+    const lab = await createLabTemp()
+    const profile = join(lab.env.TMPDIR, 'session', 'chrome-profile')
+    try {
+      const lateFlush = async () => {
+        await delay(150)
+        await mkdir(profile, { recursive: true })
+        await writeFile(join(profile, 'Local State'), 'synthetic')
+      }
+      await Promise.all([lab.remove({ interruptedChrome: true }), lateFlush()])
+      expect(existsSync(lab.env.TMPDIR)).toBe(false)
+    } finally {
+      await lab.remove()
+    }
+  })
+
   it.each(templates)('%s has parent cleanup even when the worker is interrupted', (template) => {
     const runner = 'run-' + template.replace('.template.ts', '.mjs')
     const source = readFileSync(new URL(`../scripts/${runner}`, import.meta.url), 'utf8')
     expect(source).toContain('await createLabTemp()')
     expect(source).toContain('...labTemp.env,')
     const cleanup = source.slice(source.indexOf('} finally {'))
-    expect(cleanup).toContain('labTemp?.remove()')
+    expect(cleanup).toContain("labTemp?.remove({ interruptedChrome: browserArgument === 'chrome' && forwardedSignal !== undefined })")
     expect(cleanup).toContain('wroteTarget ? rm(target, { force: true }) : undefined')
   })
 

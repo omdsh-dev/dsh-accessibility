@@ -1,11 +1,16 @@
-/** Current authoring candidate; historical evidence keeps its original versions. */
-export const AUTHORING_DSH_VERSION = '0.3.0-rc.1'
-export const AUTHORING_COMPOSITION_VERSION = '0.1.0-alpha.2'
-export const AUTHORING_LAB_VERSION = '0.1.4-alpha.2'
+import { PATCHED_DSH_REVISION } from './verify-assembled-baseline.mjs'
 
-export function assertAuthoringBaseline(dsh, composition, lab) {
+/** Current authoring candidate; historical evidence keeps its original versions. */
+export const AUTHORING_DSH_VERSION = '0.3.0-rc.2'
+export const AUTHORING_COMPOSITION_VERSION = '0.1.0-alpha.3'
+export const AUTHORING_LAB_VERSION = '0.1.4-alpha.3'
+
+export function assertAuthoringBaseline(dsh, composition, lab, coreRevision) {
   if (dsh.version !== AUTHORING_DSH_VERSION) {
     throw new Error('authoring lab requires DSH ' + AUTHORING_DSH_VERSION)
+  }
+  if (coreRevision !== PATCHED_DSH_REVISION) {
+    throw new Error('authoring lab requires the patched DSH revision ' + PATCHED_DSH_REVISION)
   }
   if (composition.name !== '@oh-my-dsh/dsh-a11y-local-preview'
     || composition.version !== AUTHORING_COMPOSITION_VERSION) {

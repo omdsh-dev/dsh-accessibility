@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import Ajv2020 from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
+import { PATCHED_DSH_REVISION } from '../scripts/verify-assembled-baseline.mjs'
 import {
   assertAuthoringBaseline, AUTHORING_DSH_VERSION,
   AUTHORING_COMPOSITION_VERSION, AUTHORING_LAB_VERSION,
@@ -12,6 +13,7 @@ function manifests() {
     { version: AUTHORING_DSH_VERSION },
     { name: '@oh-my-dsh/dsh-a11y-local-preview', version: AUTHORING_COMPOSITION_VERSION },
     { name: '@oh-my-dsh/dsh-accessibility', version: AUTHORING_LAB_VERSION },
+    PATCHED_DSH_REVISION,
   ]
 }
 
@@ -19,15 +21,24 @@ describe('current authoring compatibility baseline', () => {
   it('accepts the exact current candidate without changing historical contracts', () => {
     expect(() => assertAuthoringBaseline(...manifests())).not.toThrow()
     const historical = JSON.parse(readFileSync(new URL('../AUTHORING-AGENT-LAB.schema.json', import.meta.url), 'utf8'))
-    const current = JSON.parse(readFileSync(new URL('../AUTHORING-AGENT-LAB-0.3.0.schema.json', import.meta.url), 'utf8'))
+    const current = JSON.parse(readFileSync(new URL('../AUTHORING-AGENT-LAB-0.3.0-rc.2.schema.json', import.meta.url), 'utf8'))
     expect(historical.properties.dsh.properties.version.const).toBe('0.1.2-alpha.2')
     expect(current.properties.dsh.properties.version.const).toBe(AUTHORING_DSH_VERSION)
+    expect(current.properties.dsh.properties.revision.const).toBe(PATCHED_DSH_REVISION)
     expect(current.properties.composition.properties.version.const).toBe(AUTHORING_COMPOSITION_VERSION)
     expect(current.properties.lab.properties.version.const).toBe(AUTHORING_LAB_VERSION)
     const ajv = new Ajv2020({ allErrors: true, strict: true })
     addFormats(ajv)
     expect(() => ajv.compile(current)).not.toThrow()
   })
+
+  it.each([undefined, '3c8592f5417a5cb74e52832ac656260f3a3b58ee', 'e8e70f16fad2bd37b8d1415030f178ef67ac5fc4'])(
+    'rejects a missing, unpatched or previous core revision %s even with matching package versions',
+    (revision) => {
+      const [dsh, composition, lab] = manifests()
+      expect(() => assertAuthoringBaseline(dsh, composition, lab, revision)).toThrow('patched DSH revision')
+    },
+  )
 
   it('rejects old, mixed, missing, or wrong-package candidates before launch', () => {
     for (const mutate of [

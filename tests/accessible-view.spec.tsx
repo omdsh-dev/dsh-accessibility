@@ -238,6 +238,35 @@ describe('AccessibleView', () => {
     }
   })
 
+  it('rechecks late scroll anchoring only while the control retains focus', () => {
+    render(<AccessibleView {...viewProps(conversationSnapshot()).props} />)
+    const load = screen.getByRole('button', { name: 'Load reading view' })
+    const frames: FrameRequestCallback[] = []
+    const frame = vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => frames.push(callback))
+    const previous = Object.getOwnPropertyDescriptor(document, 'elementFromPoint')
+    const hit = vi.fn().mockReturnValueOnce(load).mockReturnValueOnce(document.body).mockReturnValueOnce(load)
+    Object.defineProperty(document, 'elementFromPoint', { configurable: true, value: hit })
+    try {
+      vi.spyOn(load, 'matches').mockImplementation(selector => selector === ':focus-visible')
+      vi.spyOn(load, 'getBoundingClientRect').mockReturnValue(new DOMRect(10, 30, 90, 36))
+      load.scrollIntoView = vi.fn()
+      load.focus()
+      expect(load.scrollIntoView).not.toHaveBeenCalled()
+      frames.splice(0).forEach(callback => callback(16))
+      expect(load.scrollIntoView).toHaveBeenCalledTimes(1)
+      load.blur()
+      load.focus()
+      load.blur()
+      frames.splice(0).forEach(callback => callback(32))
+      expect(hit).toHaveBeenCalledTimes(3)
+      expect(load.scrollIntoView).toHaveBeenCalledTimes(1)
+    } finally {
+      frame.mockRestore()
+      if (previous) Object.defineProperty(document, 'elementFromPoint', previous)
+      else Reflect.deleteProperty(document, 'elementFromPoint')
+    }
+  })
+
   it('mounts context, reasoning, tool arguments, and tool output only after separate disclosures', async () => {
     const fixture = viewProps(conversationSnapshot())
     render(<AccessibleView {...fixture.props} />)
