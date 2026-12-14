@@ -127,3 +127,22 @@ describe.each([
     expect(evidence.limitations.join(' ')).toMatch(/not model reasoning.*No assistive technology.*not a WCAG/iu)
   })
 })
+
+describe('archived DSH 0.3.0-rc.1 authoring repair', () => {
+  it('validates the pinned replay while preserving unresolved manual checks', async () => {
+    const record = JSON.parse(await readFile(new URL(
+      '../automated-evidence/authoring-agent/2026-12-14-dsh-0.3.0-rc.1-e8e70f16fa-lab-255e835f92.json', import.meta.url,
+    ), 'utf8'))
+    const schema = JSON.parse(await readFile(new URL('../AUTHORING-AGENT-LAB-0.3.0.schema.json', import.meta.url), 'utf8'))
+    const ajv = new Ajv2020({ allErrors: true, strict: true })
+    addFormats(ajv)
+    const validate = ajv.compile(schema)
+    expect(validate(record), JSON.stringify(validate.errors)).toBe(true)
+    expect(record.dsh.revision).toBe('e8e70f16fad2bd37b8d1415030f178ef67ac5fc4')
+    expect(record.lab.revision).toBe('255e835f9259c5f34a9e33dec95d28166e6883cb')
+    expect(record.composition.revision).toBe('2952b393739d9a47213bc4deddb82e33f150a54c')
+    expect(record.task.authorReviewPlan).toMatchObject({ status: 'unresolved', claim: 'none', unresolvedRows: 11 })
+    expect(record.before.ruleIds).toEqual(['button-name', 'image-alt'])
+    expect(record.after.failed).toBe(0)
+  })
+})

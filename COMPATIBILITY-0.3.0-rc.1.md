@@ -20,6 +20,13 @@ pnpm run lab:at ../deepseek-harness . none 500
 pnpm run lab:cli ../deepseek-harness
 ```
 
+## Verified scope
+
+- The official build passed 11 gates. Across 59 affected Web test files, 325 tests passed and 5 were skipped.
+- Five assembled tests passed across Chromium, Firefox and WebKit. Chromium exercised 17 settings checks, redacted export and explicit reading-view loading and clearing. All three engines exercised 320 and 640 CSS pixel widths, focus visibility and reduced motion.
+- The CLI ran success, failure, invalid argument, JSON and terminal output checks with a mock server. Completion, stop, failure, question, plan and approval labs passed startup and cleanup checks.
+- The [authoring replay](automated-evidence/authoring-agent/2026-12-14-dsh-0.3.0-rc.1-e8e70f16fa-lab-255e835f92.json) used six locally packed modules. Separate keyboard-driven browser checks confirmed the exact edit on one-time approval and an unchanged file on rejection. The five DSH-dependent authoring packages are local candidates with no public installation target.
+
 ## Evidence limits
 
 Browser checks use synthetic history for keyboard selection and the reading view. The lab smoke test covers startup and cleanup only. CLI tests use a local mock server. VoiceOver, NVDA and disabled-developer task results remain open. Keep sign-in URLs, tokens, personal paths and real sessions out of public reports. Authoring tools have a separate baseline and evidence record.

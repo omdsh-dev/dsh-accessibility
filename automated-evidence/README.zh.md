@@ -4,6 +4,8 @@
 
 本目录归档经过评审、固定到精确 revision 的机器证据。它与只保留经过同意和去标识真人记录的 [`evidence/`](../evidence/README.md) 有意分离。
 
+[DSH 0.3.0-rc.1 自动回放](authoring-agent/2026-12-14-dsh-0.3.0-rc.1-e8e70f16fa-lab-255e835f92.json) 使用[对应的结构定义](../AUTHORING-AGENT-LAB-0.3.0.schema.json)。在一次性示例页中，工具修复了按钮名称和图片替代文本，两次检查之间的自动失败项从 2 个降到 0 个。11 项人工复核仍未完成。
+
 `core-browser/` 保存由 [`CORE-BROWSER-EVIDENCE.schema.json`](../CORE-BROWSER-EVIDENCE.schema.json) 和仓库测试套件校验的 `dsh-core-browser-non-at` 记录。`pass` 只证明精确 DSH revision 与环境中已登记的无头浏览器检查，不属于辅助技术、真实缩放、Windows 高对比度、WCAG 符合性或残障用户证据。
 
 `authoring-agent/` 保存 `dsh-a11y-authoring-agent-lab` 记录。历史 DSH alpha.2 记录使用 [`AUTHORING-AGENT-LAB.schema.json`](../AUTHORING-AGENT-LAB.schema.json)，当前 DSH `0.2.0-rc.2` 记录使用独立的 [`AUTHORING-AGENT-LAB-0.2.0.schema.json`](../AUTHORING-AGENT-LAB-0.2.0.schema.json)；两者均保持 `0.1.2-draft` 证据协议。每份记录将六个全新 tarball 组装的真实产品回放固定到精确 DSH、组合及实验室 revision，并检查两次持久化扫描中的十一项未解决作者复核计划；均不属于模型推理、辅助技术、残障作者或 WCAG 符合性证据。当前记录绑定核心 `19ea4ee861`、实验室 `e0161fca0e` 和未发布 alpha.1 组合，不代表这些包已公开发布。
