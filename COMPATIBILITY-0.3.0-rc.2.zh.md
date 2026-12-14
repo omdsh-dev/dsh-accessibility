@@ -2,7 +2,7 @@
 
 [English](COMPATIBILITY-0.3.0-rc.2.md)
 
-插件 `0.1.4-alpha.3` 保留 npm 发布锁。核心基于上游 `dsh-v0.3.0-rc.2`，验证须使用 omdsh-dev/deepseek-harness 的补丁提交 [8dfcda44a980de8e3d02367c7fe75d299798d409](https://github.com/omdsh-dev/deepseek-harness/commit/8dfcda44a980de8e3d02367c7fe75d299798d409)。原版 npm 包与补丁版的版本号相同，验证前会核对 Git 提交和工作区状态。
+插件 `0.1.4-alpha.3` 保留 npm 发布锁。核心基于上游 `dsh-v0.3.0-rc.2`，验证须使用 omdsh-dev/deepseek-harness 的补丁提交 [36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61](https://github.com/omdsh-dev/deepseek-harness/commit/36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61)。原版 npm 包与补丁版的版本号相同，验证前会核对 Git 提交和工作区状态。
 
 ## 复现
 

@@ -23,7 +23,7 @@ git clone https://github.com/omdsh-dev/deepseek-harness.git
 git clone https://github.com/omdsh-dev/dsh-accessibility.git
 
 cd deepseek-harness
-git checkout --detach 8dfcda44a980de8e3d02367c7fe75d299798d409
+git checkout --detach 36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61
 pnpm install --frozen-lockfile
 pnpm run build:official
 

@@ -2,7 +2,7 @@
 
 [简体中文](COMPATIBILITY-0.3.0-rc.2.zh.md)
 
-The `0.1.4-alpha.3` companion stays private in npm metadata. Use omdsh-dev/deepseek-harness at [8dfcda44a980de8e3d02367c7fe75d299798d409](https://github.com/omdsh-dev/deepseek-harness/commit/8dfcda44a980de8e3d02367c7fe75d299798d409), based on the upstream `dsh-v0.3.0-rc.2` tag. The stock package has the same version. The labs check Git identity and reject modified sources.
+The `0.1.4-alpha.3` companion stays private in npm metadata. Use omdsh-dev/deepseek-harness at [36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61](https://github.com/omdsh-dev/deepseek-harness/commit/36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61), based on the upstream `dsh-v0.3.0-rc.2` tag. The stock package has the same version. The labs check Git identity and reject modified sources.
 
 ## Reproduce
 
