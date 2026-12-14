@@ -128,6 +128,7 @@
     "scripts/primary-at-public-readiness-lib.mjs",
     "scripts/primary-at-publication-preflight-lib.mjs",
     "scripts/lab-source-state.mjs",
+    "scripts/lab-temp.mjs",
     "scripts/create-human-evidence-template.mjs",
     "scripts/report-human-evidence-coverage.mjs",
     "scripts/verify-primary-at-campaign-public.mjs",

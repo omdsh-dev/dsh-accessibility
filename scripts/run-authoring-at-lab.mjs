@@ -4,6 +4,7 @@ import { spawn } from 'node:child_process'
 import { join, resolve } from 'node:path'
 import { tmpdir } from 'node:os'
 import { assertAuthoringBaseline } from './authoring-baseline.mjs'
+import { createLabTemp } from './lab-temp.mjs'
 import { exactGitRevision } from './lab-source-state.mjs'
 import { installAuthoringPackageConsumer, packAuthoringPackages } from './authoring-package-install-lib.mjs'
 
@@ -64,6 +65,7 @@ process.on('SIGTERM', onTerminate)
 
 let exitCode = 1
 let wroteTarget = false
+let labTemp
 let packageTemporaryRoot
 try {
   packageTemporaryRoot = await mkdtemp(join(tmpdir(), 'dsh-a11y-authoring-at-packages-'))
@@ -79,6 +81,7 @@ try {
   await installAuthoringPackageConsumer(packedAuthoringPackages, installRoot)
   const compositionTarball = packedAuthoringPackages.find(item => item.name === localPreviewManifest.name)
   if (compositionTarball === undefined) throw new Error('authoring AT lab did not pack the local-preview composition')
+  labTemp = await createLabTemp()
   await writeFile(target, template, { flag: 'wx' })
   wroteTarget = true
   const childEnvironment = { ...process.env }
@@ -91,6 +94,7 @@ try {
       stdio: 'inherit',
       env: {
         ...childEnvironment,
+        ...labTemp.env,
         DSH_SNAPSHOT: 'replay',
         DSH_ACCESSIBILITY_DSH_VERSION: dshManifest.version,
         DSH_ACCESSIBILITY_DSH_REVISION: dshRevision,
@@ -115,10 +119,16 @@ try {
     })
   })
 } finally {
-  process.off('SIGINT', onInterrupt)
-  process.off('SIGTERM', onTerminate)
-  if (wroteTarget) await rm(target, { force: true })
-  if (packageTemporaryRoot !== undefined) await rm(packageTemporaryRoot, { force: true, recursive: true })
+  try {
+    await Promise.all([
+      wroteTarget ? rm(target, { force: true }) : undefined,
+      labTemp?.remove(),
+      packageTemporaryRoot === undefined ? undefined : rm(packageTemporaryRoot, { force: true, recursive: true }),
+    ])
+  } finally {
+    process.off('SIGINT', onInterrupt)
+    process.off('SIGTERM', onTerminate)
+  }
 }
 
 if (exitCode !== 0) process.exitCode = exitCode
