@@ -216,6 +216,28 @@ describe('AccessibleView', () => {
     expect(fixture.selectedChat.at(-1)).toBeNull()
   })
 
+  it('reveals keyboard focus behind the sticky composer without moving a visible control', () => {
+    render(<AccessibleView {...viewProps(conversationSnapshot()).props} />)
+    const load = screen.getByRole('button', { name: 'Load reading view' })
+    const scrollIntoView = vi.fn()
+    const hit = vi.fn().mockReturnValueOnce(load).mockReturnValueOnce(document.body)
+    const previous = Object.getOwnPropertyDescriptor(document, 'elementFromPoint')
+    Object.defineProperty(document, 'elementFromPoint', { configurable: true, value: hit })
+    try {
+      vi.spyOn(load, 'matches').mockImplementation(selector => selector === ':focus-visible')
+      load.scrollIntoView = scrollIntoView
+      vi.spyOn(load, 'getBoundingClientRect').mockReturnValue(new DOMRect(10, 30, 90, 36))
+      load.focus()
+      expect(scrollIntoView).not.toHaveBeenCalled()
+      load.blur()
+      load.focus()
+      expect(scrollIntoView).toHaveBeenCalledWith({ block: 'center', inline: 'nearest', behavior: 'instant' })
+    } finally {
+      if (previous) Object.defineProperty(document, 'elementFromPoint', previous)
+      else Reflect.deleteProperty(document, 'elementFromPoint')
+    }
+  })
+
   it('mounts context, reasoning, tool arguments, and tool output only after separate disclosures', async () => {
     const fixture = viewProps(conversationSnapshot())
     render(<AccessibleView {...fixture.props} />)
