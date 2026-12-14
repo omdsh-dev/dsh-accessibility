@@ -401,10 +401,21 @@ describe.each(evidenceBrowsers)('external non-AT browser contract: %s', (browser
       await expect.poll(() => controls.nth(index).evaluate(element => {
         const rect = element.getBoundingClientRect()
         const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
-        return document.activeElement === element && element.matches(':focus-visible') && element.contains(hit)
-      }), { timeout: 2_000, message: `${engine} ${key} at reading control ${index + 1} of ${count}` }).toBe(true)
+        return {
+          focused: document.activeElement === element,
+          focusVisible: element.matches(':focus-visible'),
+          unobscured: element.contains(hit),
+        }
+      }), { timeout: 2_000, message: `${engine} ${key} at reading control ${index + 1} of ${count}` })
+        .toEqual({ focused: true, focusVisible: true, unobscured: true })
     }
+    // A change to innerWidth can precede the responsive shell's next layout.
+    // Begin the Tab walk from the heading, with the new viewport painted.
+    await viewHeading.evaluate(() => new Promise<void>(resolve => {
+      requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+    }))
     await viewHeading.focus()
+    await expect.poll(() => viewHeading.evaluate(el => el === document.activeElement)).toBe(true)
     for (let index = 0; index < count; index++) await visit(index, next)
     for (let index = count - 2; index >= 0; index--) await visit(index, `Shift+${next}`)
 

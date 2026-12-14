@@ -56,11 +56,15 @@ const buttonStyle: CSSProperties = {
 // inside its scrollport. Keep visible controls stationary on ordinary Tab.
 function revealFocus(target: HTMLElement): void {
   revealIfCovered(target)
-  // WebKit can finish anchoring the resized conversation after the focus event.
-  // Never scroll back to a control the user has already left.
-  target.ownerDocument.defaultView?.requestAnimationFrame?.(() => {
-    if (target.isConnected && target.ownerDocument.activeElement === target) revealIfCovered(target)
-  })
+  // The first frame can still precede WebKit's scroll anchoring on a resized
+  // conversation. Check the next paint too, without following later user scrolls.
+  const view = target.ownerDocument.defaultView
+  const afterLayout = (last: boolean) => {
+    if (!target.isConnected || target.ownerDocument.activeElement !== target) return
+    revealIfCovered(target)
+    if (!last) view?.requestAnimationFrame?.(() => afterLayout(true))
+  }
+  view?.requestAnimationFrame?.(() => afterLayout(false))
 }
 
 function revealIfCovered(target: HTMLElement): void {

@@ -281,7 +281,7 @@ describe('AccessibleView', () => {
     const frames: FrameRequestCallback[] = []
     const frame = vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => frames.push(callback))
     const previous = Object.getOwnPropertyDescriptor(document, 'elementFromPoint')
-    const hit = vi.fn().mockReturnValueOnce(load).mockReturnValueOnce(document.body).mockReturnValueOnce(load)
+    const hit = vi.fn().mockReturnValueOnce(load).mockReturnValueOnce(document.body).mockReturnValue(load)
     Object.defineProperty(document, 'elementFromPoint', { configurable: true, value: hit })
     try {
       vi.spyOn(load, 'matches').mockImplementation(selector => selector === ':focus-visible')
@@ -291,11 +291,15 @@ describe('AccessibleView', () => {
       expect(load.scrollIntoView).not.toHaveBeenCalled()
       frames.splice(0).forEach(callback => callback(16))
       expect(load.scrollIntoView).toHaveBeenCalledTimes(1)
+      frames.splice(0).forEach(callback => callback(32))
+      expect(hit).toHaveBeenCalledTimes(3)
+      expect(load.scrollIntoView).toHaveBeenCalledTimes(1)
+      expect(frames).toHaveLength(0)
       load.blur()
       load.focus()
       load.blur()
-      frames.splice(0).forEach(callback => callback(32))
-      expect(hit).toHaveBeenCalledTimes(3)
+      frames.splice(0).forEach(callback => callback(48))
+      expect(hit).toHaveBeenCalledTimes(4)
       expect(load.scrollIntoView).toHaveBeenCalledTimes(1)
     } finally {
       frame.mockRestore()
