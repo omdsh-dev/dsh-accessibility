@@ -68,7 +68,9 @@ const messageListStyle: CSSProperties = {
   flexDirection: 'column',
   gap: 16,
   margin: '20px 0 0',
-  padding: 0,
+  // Leave enough scroll range to center the last button above the sticky
+  // composer and its first-use notice. Scroll margins alone stop at the end.
+  padding: '0 0 max(0px, calc(var(--dsh-conversation-viewport-height, 100dvh) / 2 - var(--dsh-composer-height, 152px)))',
   listStyle: 'none',
 }
 
