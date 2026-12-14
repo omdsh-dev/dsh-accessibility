@@ -182,10 +182,11 @@ describe('external dsh-accessibility Accessible View', () => {
   }, 120_000)
 
   it('runs contextual diagnostics, focus inspection, and strict redacted export in real DSH', async () => {
-    await page.getByRole('button', { name: 'Settings', exact: true }).click()
+    await page.getByRole('button', { name: 'Account menu', exact: true }).press('Enter')
+    await page.getByRole('menuitem', { name: 'Settings', exact: true }).press('Enter')
     const dialog = page.getByRole('dialog', { name: 'Settings' })
     await dialog.waitFor({ state: 'visible', timeout: 15_000 })
-    await dialog.getByRole('button', { name: 'Accessibility', exact: true }).click()
+    await dialog.getByRole('button', { name: 'Accessibility', exact: true }).press('Enter')
     const heading = dialog.getByRole('heading', { level: 2, name: 'Accessibility and screen readers' })
     await heading.waitFor({ state: 'visible', timeout: 15_000 })
     const section = heading.locator('..').locator('..')
