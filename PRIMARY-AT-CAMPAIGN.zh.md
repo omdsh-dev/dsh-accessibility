@@ -26,10 +26,10 @@ pnpm run campaign:public:require
 ## 本次开放活动的精确配置
 
 ```sh
-git clone https://github.com/omdsh-dev/deepseek-harness.git
-git -C deepseek-harness checkout 5803bfcfdd502adac26ae9b8eec12d6aed263ec6
-pnpm --dir deepseek-harness install --frozen-lockfile
-pnpm --dir deepseek-harness run build
+git clone https://github.com/omdsh-dev/dsh-accessibility-core.git
+git -C dsh-accessibility-core checkout 5803bfcfdd502adac26ae9b8eec12d6aed263ec6
+pnpm --dir dsh-accessibility-core install --frozen-lockfile
+pnpm --dir dsh-accessibility-core run build
 
 git clone https://github.com/omdsh-dev/dsh-accessibility.git
 git -C dsh-accessibility checkout 6aed71615edd1db1ec5b12897e1ad40b79294c78
@@ -39,13 +39,13 @@ pnpm --dir dsh-accessibility install --frozen-lockfile
 VoiceOver + Safari 使用专门的干净 profile：
 
 ```sh
-pnpm --dir dsh-accessibility run lab:at:core ../deepseek-harness safari
+pnpm --dir dsh-accessibility run lab:at:core ../dsh-accessibility-core safari
 ```
 
 物理 Windows 上的 NVDA + Chrome 使用跨平台隔离 profile：
 
 ```sh
-pnpm --dir dsh-accessibility run lab:at:core ../deepseek-harness chrome
+pnpm --dir dsh-accessibility run lab:at:core ../dsh-accessibility-core chrome
 ```
 
 启动器必须报告上面两个精确 revision。任一 checkout 不干净、revision 不一致、出现个人浏览器界面或一次性 fixture 以外内容时，立即停止。按 [AT-CORE-LAB.zh.md](AT-CORE-LAB.zh.md) 执行，然后每个环境／语言组合通过辅助技术表单单独提交。残障开发者使用同一精确实验室和专用结果表单；只有真实使用专门辅助技术时才记录。

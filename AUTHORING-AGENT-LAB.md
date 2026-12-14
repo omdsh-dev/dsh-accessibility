@@ -47,7 +47,7 @@ Prerequisites:
 From this repository, with the three checkouts as siblings:
 
 ```sh
-pnpm run lab:authoring -- ../deepseek-harness ../dsh-a11y-local-preview replay
+pnpm run lab:authoring -- ../dsh-accessibility-core ../dsh-a11y-local-preview replay
 ```
 
 Replay mode is keyless. The runner builds DSH host libraries and the composition, creates a disposable page and DSH home, freshly packs the exact six-package authoring graph, installs it through the real `dsh plugin` command with profile-local tarball overrides, runs the task, validates the durable session, emits one JSON evidence object, and cleans up.
@@ -57,7 +57,7 @@ Before creating any disposable state, the runner requires clean DSH, composition
 For a live-model run, place `DEEPSEEK_API_KEY` in the process environment through the operator's normal secret-management mechanism, then run:
 
 ```sh
-pnpm run lab:authoring -- ../deepseek-harness ../dsh-a11y-local-preview live
+pnpm run lab:authoring -- ../dsh-accessibility-core ../dsh-a11y-local-preview live
 ```
 
 Do not use real product data or a normal authenticated preview in live mode. The task, tool descriptions, page findings and tool results may be sent to the configured model provider. The runner refuses live mode without the key, removes the key from build and plugin-install subprocesses, supplies it only to the final DSH agent process, and never prints or stores it in evidence.

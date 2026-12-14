@@ -9,6 +9,10 @@ describe('client registration', () => {
     const localeRegister = vi.fn(() => () => {})
     const loadOlder = vi.fn(async () => {})
     const ctx = {
+      inject: vi.fn((services, setup) => {
+        expect(services).toEqual(['uiWorkspace', 'workspaces'])
+        setup(ctx)
+      }),
       effect: vi.fn((setup: () => unknown) => setup()),
       locale: {
         register: localeRegister,
@@ -16,7 +20,7 @@ describe('client registration', () => {
       },
       slots: {
         inject: vi.fn((name: string, setup: () => unknown) => {
-          expect(['settings.section', 'conversation.view']).toContain(name)
+          expect(['settings.section', 'conversation.view', 'sidebar.footer.action']).toContain(name)
           return setup()
         }),
         register,
@@ -43,6 +47,12 @@ describe('client registration', () => {
       order: 40,
       label: expect.any(Function),
       locale: 'accessibility',
+      inject: expect.any(Function),
+    }), expect.any(Function))
+
+    expect(register).toHaveBeenCalledWith(expect.objectContaining({
+      name: 'sidebar.footer.action',
+      id: 'accessibility.sessions',
       inject: expect.any(Function),
     }), expect.any(Function))
 

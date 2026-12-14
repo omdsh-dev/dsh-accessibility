@@ -21,10 +21,10 @@ Starting the lab, inspecting the accessibility tree, or showing a VoiceOver capt
 Use Node.js `^24.22.3 || >=26.13.1` and pnpm `11.28.5`. Build the patched core and the companion from the companion’s `main` branch.
 
 ```sh
-git clone https://github.com/omdsh-dev/deepseek-harness.git
+git clone https://github.com/omdsh-dev/dsh-accessibility-core.git
 git clone https://github.com/omdsh-dev/dsh-accessibility.git
 
-cd deepseek-harness
+cd dsh-accessibility-core
 git checkout --detach 36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61
 pnpm install --frozen-lockfile
 pnpm run build:official
@@ -41,18 +41,18 @@ From the companion checkout, start one of these modes:
 
 ```sh
 # Print the local URL without opening a browser (all platforms).
-pnpm run lab:at ../deepseek-harness . none
+pnpm run lab:at ../dsh-accessibility-core . none
 
 # Open the system default browser (all platforms).
-pnpm run lab:at ../deepseek-harness . system
+pnpm run lab:at ../dsh-accessibility-core . system
 
 # Open Safari on macOS. Use a dedicated clean browser profile.
-pnpm run lab:at ../deepseek-harness . safari
+pnpm run lab:at ../dsh-accessibility-core . safari
 
 # Open Chrome on macOS or Windows, or Chrome/Chromium on Linux, with a fresh
 # temporary profile, blocked background networking, and non-loopback host
 # resolution disabled.
-pnpm run lab:at ../deepseek-harness . chrome
+pnpm run lab:at ../dsh-accessibility-core . chrome
 ```
 
 The launcher prints a versioned JSON readiness record with exact Git revisions, OS information, browser-context isolation, the local origin, and explicit limitations. It prints the temporary local sign-in URL separately: use it locally, but do not paste it into a public result while the lab is active. It creates no screenshot, recording, upload, or public artifact. The cross-platform `chrome` mode is the safest local default because it finds an installed Chrome/Chromium executable and never opens the tester's ordinary profile. `system` and `safari` may reuse an existing browser context and require a dedicated clean profile. Return to the terminal and press Ctrl+C to request cleanup. The launcher closes isolated Chrome and removes its temporary profile, disposable DSH home, session persistence, workspace, and temporary plugin link. Close an inactive `system` or `safari` tab manually.
@@ -60,7 +60,7 @@ The launcher prints a versioned JSON readiness record with exact Git revisions, 
 For an automated startup-and-cleanup smoke check only, pass a timeout in milliseconds:
 
 ```sh
-pnpm run lab:at ../deepseek-harness . none 1000
+pnpm run lab:at ../dsh-accessibility-core . none 1000
 ```
 
 That smoke result proves only that the lab booted and cleaned up; it is not AT evidence.

@@ -2,7 +2,7 @@
 
 [English](COMPATIBILITY-0.3.0-rc.1.md)
 
-插件 `0.1.4-alpha.2` 保留 npm 发布锁。核心基于上游 `dsh-v0.3.0-rc.1`，验证须使用 omdsh-dev/deepseek-harness 的补丁提交 [e8e70f16fad2bd37b8d1415030f178ef67ac5fc4](https://github.com/omdsh-dev/deepseek-harness/commit/e8e70f16fad2bd37b8d1415030f178ef67ac5fc4)。原版 npm 包与补丁版的版本号相同，验证前会核对 Git 提交和工作区状态。
+插件 `0.1.4-alpha.2` 保留 npm 发布锁。核心基于上游 `dsh-v0.3.0-rc.1`，验证须使用 omdsh-dev/dsh-accessibility-core 的补丁提交 [e8e70f16fad2bd37b8d1415030f178ef67ac5fc4](https://github.com/omdsh-dev/dsh-accessibility-core/commit/e8e70f16fad2bd37b8d1415030f178ef67ac5fc4)。原版 npm 包与补丁版的版本号相同，验证前会核对 Git 提交和工作区状态。
 
 ## 复现
 
@@ -14,10 +14,10 @@ pnpm run check:peers
 pnpm run typecheck
 pnpm test
 pnpm run build
-node scripts/verify-assembled-baseline.mjs ../deepseek-harness .
-pnpm run test:assembled ../deepseek-harness . chromium,firefox,webkit
-pnpm run lab:at ../deepseek-harness . none 500
-pnpm run lab:cli ../deepseek-harness
+node scripts/verify-assembled-baseline.mjs ../dsh-accessibility-core .
+pnpm run test:assembled ../dsh-accessibility-core . chromium,firefox,webkit
+pnpm run lab:at ../dsh-accessibility-core . none 500
+pnpm run lab:cli ../dsh-accessibility-core
 ```
 
 ## 已验证的范围

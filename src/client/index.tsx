@@ -8,6 +8,7 @@ import type {} from '@deepseek-ai/dsh-client-ui-session/client'
 import type {} from '@deepseek-ai/dsh-client-ui-settings/client'
 import { AccessibilitySection } from './AccessibilitySection.tsx'
 import { AccessibleView, type AccessibleViewInjected } from './AccessibleView.tsx'
+import { pickerActions, SessionPicker } from './SessionPicker.tsx'
 import { en, zh, type AccessibilityKey } from './locales.ts'
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {
@@ -50,6 +51,16 @@ export function apply(ctx: ClientContext): void {
     label: () => t('nav'),
     locale: 'accessibility',
   }, AccessibilitySection))
+
+  // Settings and reading continue to work in profiles without a sidebar.
+  ctx.inject(['uiWorkspace', 'workspaces'], scope => {
+    scope.slots.inject('sidebar.footer.action', () => scope.slots.register({
+      name: 'sidebar.footer.action',
+      id: 'accessibility.sessions',
+      locale: 'accessibility',
+      inject: () => pickerActions(scope),
+    }, SessionPicker))
+  })
 
   ctx.slots.inject('conversation.view', () => ctx.slots.register({
     name: 'conversation.view',

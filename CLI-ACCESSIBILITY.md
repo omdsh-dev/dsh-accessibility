@@ -36,7 +36,7 @@ A missing task or unsupported output format must fail before a model request. De
 From this repository, run:
 
 ```console
-pnpm run lab:cli -- ../deepseek-harness automated
+pnpm run lab:cli -- ../dsh-accessibility-core automated
 ```
 
 The launcher first refuses tracked, staged, or untracked changes in either the DSH or accessibility-lab checkout. It then verifies the exact DSH package version, builds the local product, injects one disposable product-entry E2E test into the DSH checkout, runs it, and removes it. The result records the full DSH and lab Git revisions and checks help discovery, fail-closed argument handling, successful accessible text and JSON, and failed accessible text and JSON.
@@ -50,7 +50,7 @@ Run this check locally before a release candidate and in CI when the CLI output 
 Run:
 
 ```console
-pnpm run lab:cli -- ../deepseek-harness manual
+pnpm run lab:cli -- ../dsh-accessibility-core manual
 ```
 
 The launcher builds the same local DSH revision, creates a disposable DSH home, and starts local synthetic model servers. It uses no real API key or personal workspace. Two commands run with inherited terminal I/O. The backticked names are stable evidence-catalog task IDs:

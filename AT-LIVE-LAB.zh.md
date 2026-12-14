@@ -21,12 +21,12 @@
 按照[核心 AT 实验室](AT-CORE-LAB.zh.md)构建当前候选并安装本工具，然后在 companion checkout 中一次运行一个场景：
 
 ```sh
-pnpm run lab:at:live ../deepseek-harness complete system
-pnpm run lab:at:live ../deepseek-harness stop system
-pnpm run lab:at:live ../deepseek-harness fail system
-pnpm run lab:at:live ../deepseek-harness question system
-pnpm run lab:at:live ../deepseek-harness plan system
-pnpm run lab:at:live ../deepseek-harness approval system
+pnpm run lab:at:live ../dsh-accessibility-core complete system
+pnpm run lab:at:live ../dsh-accessibility-core stop system
+pnpm run lab:at:live ../dsh-accessibility-core fail system
+pnpm run lab:at:live ../dsh-accessibility-core question system
+pnpm run lab:at:live ../dsh-accessibility-core plan system
+pnpm run lab:at:live ../dsh-accessibility-core approval system
 ```
 
 共享的来源门禁会在创建状态前拒绝脏的 DSH 或无障碍实验室 checkout。macOS、Windows 或 Linux 都应优先用 `chrome` 代替 `system`：它会寻找已安装的 Chrome／Chromium，创建全新临时 profile、禁用后台联网并阻断非 loopback 主机解析。`safari` 只能配合专门的干净 profile；`system` 可能复用当前默认浏览器上下文。使用 `none` 时只打印一次性本地登录地址，不打开浏览器。不得公开该地址。就绪 JSON 会记录浏览器上下文隔离、精确 DSH 与实验室 revision、场景、操作系统、合成 Session id 和 `taskInput`。
@@ -38,7 +38,7 @@ pnpm run lab:at:live ../deepseek-harness approval system
 带时限命令仅用于启动／清理冒烟：
 
 ```sh
-pnpm run lab:at:live ../deepseek-harness complete none 500
+pnpm run lab:at:live ../dsh-accessibility-core complete none 500
 ```
 
 带时限冒烟会解析所选 fixture 并创建一次性 Workspace／Session，但因为没有人消费 replay，所以有意不挂载可调用脚本。它不是实时状态或 AT 证据。

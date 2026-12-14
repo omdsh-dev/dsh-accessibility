@@ -309,6 +309,17 @@ describe.each(evidenceBrowsers)('external non-AT browser contract: %s', (browser
   })
 
   it('reflows and preserves focus, forced-color participation, and reduced motion', async () => {
+    const picker = page.getByRole('button', { name: 'Choose a session', exact: true })
+    await picker.press('Enter')
+    const dialog = page.getByRole('dialog', { name: 'Choose a session' })
+    const sessions = dialog.getByRole('listbox', { name: 'Unarchived main sessions' })
+    await dialog.waitFor({ timeout: 5000 })
+    await sessions.waitFor({ timeout: 5000 })
+    await expect.poll(() => sessions.evaluate(el => el === document.activeElement)).toBe(true)
+    await page.keyboard.press('Escape')
+    await dialog.waitFor({ state: 'hidden' })
+    await expect.poll(() => picker.evaluate(el => el === document.activeElement)).toBe(true)
+
     const groupRow = page.locator('[role="treeitem"]').first()
     await groupRow.waitFor({ state: 'visible', timeout: 30_000 })
     await groupRow.press('ArrowRight')

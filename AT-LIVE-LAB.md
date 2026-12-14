@@ -21,12 +21,12 @@ The launcher checks the companion manifest's exact DSH target. Existing campaign
 Build the current candidate and install this tooling as described in [the Core AT Lab](AT-CORE-LAB.md). Then run one scenario at a time from the companion checkout:
 
 ```sh
-pnpm run lab:at:live ../deepseek-harness complete system
-pnpm run lab:at:live ../deepseek-harness stop system
-pnpm run lab:at:live ../deepseek-harness fail system
-pnpm run lab:at:live ../deepseek-harness question system
-pnpm run lab:at:live ../deepseek-harness plan system
-pnpm run lab:at:live ../deepseek-harness approval system
+pnpm run lab:at:live ../dsh-accessibility-core complete system
+pnpm run lab:at:live ../dsh-accessibility-core stop system
+pnpm run lab:at:live ../dsh-accessibility-core fail system
+pnpm run lab:at:live ../dsh-accessibility-core question system
+pnpm run lab:at:live ../dsh-accessibility-core plan system
+pnpm run lab:at:live ../dsh-accessibility-core approval system
 ```
 
 The shared launcher provenance gate rejects a dirty DSH or accessibility-lab checkout before it creates state. Prefer `chrome` to `system` on macOS, Windows, or Linux for a fresh temporary Chrome/Chromium profile with background networking disabled and non-loopback host resolution blocked. `safari` may be used only with a dedicated clean profile. `system` may reuse the current default-browser context. Use `none` to print the one-use local sign-in URL without opening a browser. Do not publish that URL. The readiness JSON records browser-context isolation, the exact DSH and lab revisions, scenario, operating system, synthetic Session id, and `taskInput`.
@@ -38,7 +38,7 @@ Return to the terminal and press Ctrl+C after the scenario. The launcher closes 
 A bounded command is startup/cleanup smoke only:
 
 ```sh
-pnpm run lab:at:live ../deepseek-harness complete none 500
+pnpm run lab:at:live ../dsh-accessibility-core complete none 500
 ```
 
 Bounded smoke parses the selected fixture and builds the disposable Workspace/Session, but deliberately does not mount a callable replay because no human is present to consume it. It is not live-state or AT evidence.

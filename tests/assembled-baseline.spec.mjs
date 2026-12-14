@@ -13,7 +13,7 @@ function companion(privateBuild = false) {
 
 function expectPinnedCoreRevision(workflow) {
   const normalized = workflow.replaceAll('\r\n', '\n')
-  expect(normalized).toContain('repository: omdsh-dev/deepseek-harness\n          ref: 36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61')
+  expect(normalized).toContain('repository: omdsh-dev/dsh-accessibility-core\n          ref: 36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61')
   expect(normalized).not.toContain('ref: feat/a11y-core-0.3.0-rc.2')
 }
 
@@ -22,7 +22,7 @@ function expectNativeWindowsGate(workflow) {
   const nativeJob = normalized.split('\n  core-windows-acl:\n')[1]?.split('\n  ci:\n')[0]
   expect(nativeJob).toBeDefined()
   expect(nativeJob).toContain('runs-on: windows-latest')
-  expect(nativeJob).toContain('repository: omdsh-dev/deepseek-harness\n          ref: 36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61')
+  expect(nativeJob).toContain('repository: omdsh-dev/dsh-accessibility-core\n          ref: 36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61')
   expect(nativeJob).toContain('pnpm exec vitest run packages/sandbox/sandbox-windows-acl/tests/diagnose-script.spec.ts --maxWorkers=2')
   expect(normalized).toContain('needs: [validate, assembled-browser, core-windows-acl]')
   expect(normalized).toContain('WINDOWS_ACL_RESULT: ${{ needs.core-windows-acl.result }}')
@@ -50,7 +50,7 @@ describe('assembled baseline preflight', () => {
         expect(guide, name).toContain(manifest.version)
       }
       for (const line of guide.split(/\r?\n/u).filter(line => line.startsWith('pnpm run lab:'))) {
-        expect(line, name).toMatch(/ \.\.\/deepseek-harness(?: |$)/u)
+        expect(line, name).toMatch(/ \.\.\/dsh-accessibility-core(?: |$)/u)
       }
     }
   })

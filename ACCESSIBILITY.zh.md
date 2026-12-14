@@ -7,7 +7,7 @@
 ## 支持的核心版本
 
 - 官方基线：`@deepseek-ai/dsh@0.1.2-rc.1`。
-- 完整候选构建：[`dsh-v0.1.2-rc.1-a11y.5`](https://github.com/omdsh-dev/deepseek-harness/releases/tag/dsh-v0.1.2-rc.1-a11y.5)。
+- 完整候选构建：[`dsh-v0.1.2-rc.1-a11y.5`](https://github.com/omdsh-dev/dsh-accessibility-core/releases/tag/dsh-v0.1.2-rc.1-a11y.5)。
 - Companion 候选：`@oh-my-dsh/dsh-accessibility@0.1.0-beta.8`。
 - 上游跟踪：[deepseek-ai/deepseek-harness Discussion #4546](https://github.com/deepseek-ai/deepseek-harness/discussions/4546)。
 

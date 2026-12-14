@@ -18,7 +18,7 @@ The previous candidate text in this Issue is superseded. Historical comments rem
 - a dedicated clean Safari profile. Stop immediately if Safari exposes personal tabs, history, bookmarks, accounts, extensions, or autofill.
 
 ```sh
-pnpm --dir dsh-accessibility run lab:at:core ../deepseek-harness safari
+pnpm --dir dsh-accessibility run lab:at:core ../dsh-accessibility-core safari
 ```
 
 Use [AT-CORE-LAB.md](https://github.com/omdsh-dev/dsh-accessibility/blob/main/AT-CORE-LAB.md). Record these nine claim-eligible task IDs without renaming them:

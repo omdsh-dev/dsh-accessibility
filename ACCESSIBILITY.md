@@ -7,7 +7,7 @@ This project targets operable, understandable DeepSeek Harness Web and CLI workf
 ## Supported core
 
 - Official baseline: `@deepseek-ai/dsh@0.1.2-rc.1`.
-- Complete candidate build: [`dsh-v0.1.2-rc.1-a11y.5`](https://github.com/omdsh-dev/deepseek-harness/releases/tag/dsh-v0.1.2-rc.1-a11y.5).
+- Complete candidate build: [`dsh-v0.1.2-rc.1-a11y.5`](https://github.com/omdsh-dev/dsh-accessibility-core/releases/tag/dsh-v0.1.2-rc.1-a11y.5).
 - Companion candidate: `@oh-my-dsh/dsh-accessibility@0.1.0-beta.8`.
 - Upstream tracking: [deepseek-ai/deepseek-harness Discussion #4546](https://github.com/deepseek-ai/deepseek-harness/discussions/4546).
 

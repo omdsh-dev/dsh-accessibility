@@ -34,6 +34,11 @@ jobs:
       - run: pnpm run typecheck
       - run: pnpm test
       - run: pnpm run build
+      - name: Test packaged plugin on stock npm DSH without the core checkout
+        if: matrix.os == 'ubuntu-latest' && matrix.node == '24.22.3'
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm run test:stock
       - run: npm pack --dry-run --json
 
   assembled-browser:
@@ -46,7 +51,7 @@ jobs:
       - name: Check out exact patched DSH baseline
         uses: actions/checkout@v7
         with:
-          repository: omdsh-dev/deepseek-harness
+          repository: omdsh-dev/dsh-accessibility-core
           ref: 36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61
           path: .assembled/dsh
       - name: Reject a mismatched DSH revision before installing either graph
@@ -86,7 +91,7 @@ jobs:
       - name: Check out exact patched DSH baseline
         uses: actions/checkout@v7
         with:
-          repository: omdsh-dev/deepseek-harness
+          repository: omdsh-dev/dsh-accessibility-core
           ref: 36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61
       - uses: pnpm/action-setup@v6
         with:

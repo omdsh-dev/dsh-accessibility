@@ -2,9 +2,30 @@
 
 [English](COMPATIBILITY-0.3.0-rc.2.md)
 
-插件 `0.1.4-alpha.3` 保留 npm 发布锁。核心基于上游 `dsh-v0.3.0-rc.2`，验证须使用 omdsh-dev/deepseek-harness 的补丁提交 [36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61](https://github.com/omdsh-dev/deepseek-harness/commit/36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61)。原版 npm 包与补丁版的版本号相同，验证前会核对 Git 提交和工作区状态。
+## 只用原版 DSH 和插件
 
-## 复现
+准备 Node.js `^24.22.3 || >=26.13.1` 和 pnpm `11.28.5`，在插件仓库执行以下命令。此流程不需要下载核心仓库。
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build
+pnpm exec playwright install chromium
+pnpm run test:stock
+```
+
+该测试把本地构建打成压缩包，调用 npm 原版 DSH 的插件管理器安装到临时 Web 配置。它通过本机模拟模型生成合成会话，在 Chromium 检查诊断练习、键盘选会话、Esc 返回、主动加载、跳转和清除，随后删除临时目录。不会使用日常账号、密钥或会话。此结果只覆盖自动化操作，真人读屏结果仍待提交。
+
+日常使用时，按 [README 中的本地安装步骤](README.zh.md#从本地-checkout-安装)操作。用 Tab 找到侧栏“选择会话”，按 Enter，方向键选择主会话，Tab 到“打开会话”后按 Enter。按 Esc 取消可回到入口。会话名可能含敏感文字，分享屏幕前请留意。插件只在打开选择器后列出未归档、非空的主会话，含未分组会话。列表有变时可刷新重选。
+
+会话打开后，用 Tab 到“无障碍视图”，按 Enter，再选择“加载阅读视图”。按标题逐条浏览，或用“跳到最新一条完整助手回复”。选择“清除阅读视图并返回”后，焦点回到加载按钮。清除只影响插件视图，原会话保留。
+
+## 需要核心补丁的检查
+
+原生会话树的方向键操作、宿主标签页的键盘与 ARIA 关联、页面地标、分隔器、实时播报和 CLI 输出由 DSH 控制。插件通过公开接口增加操作入口，不接管宿主键盘事件。以下检查保留补丁基线要求。
+
+插件 `0.1.4-alpha.3` 保留 npm 发布锁。核心基于上游 `dsh-v0.3.0-rc.2`，验证须使用 omdsh-dev/dsh-accessibility-core 的补丁提交 [36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61](https://github.com/omdsh-dev/dsh-accessibility-core/commit/36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61)。原版 npm 包与补丁版的版本号相同，验证前会核对 Git 提交和工作区状态。
+
+### 复现补丁版
 
 使用 Node.js `^24.22.3 || >=26.13.1` 和 pnpm `11.28.5`。将两个仓库放在同一目录中，保持工作区干净。先在核心目录检出上述提交，依次运行 `pnpm install --frozen-lockfile`、`pnpm run build:official` 和 `pnpm --dir apps/web exec playwright install chromium firefox webkit`。然后在插件目录依次执行以下命令。
 
@@ -14,10 +35,10 @@ pnpm run check:peers
 pnpm run typecheck
 pnpm test
 pnpm run build
-node scripts/verify-assembled-baseline.mjs ../deepseek-harness .
-pnpm run test:assembled ../deepseek-harness . chromium,firefox,webkit
-pnpm run lab:at ../deepseek-harness . none 500
-pnpm run lab:cli ../deepseek-harness
+node scripts/verify-assembled-baseline.mjs ../dsh-accessibility-core .
+pnpm run test:assembled ../dsh-accessibility-core . chromium,firefox,webkit
+pnpm run lab:at ../dsh-accessibility-core . none 500
+pnpm run lab:cli ../dsh-accessibility-core
 ```
 
 ## 验证要求
