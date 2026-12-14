@@ -122,7 +122,7 @@ try {
   try {
     await Promise.all([
       wroteTarget ? rm(target, { force: true }) : undefined,
-      labTemp?.remove(),
+      labTemp?.remove({ interruptedChrome: browserArgument === 'chrome' && forwardedSignal !== undefined }),
       packageTemporaryRoot === undefined ? undefined : rm(packageTemporaryRoot, { force: true, recursive: true }),
     ])
   } finally {
