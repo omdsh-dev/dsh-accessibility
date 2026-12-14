@@ -13,7 +13,7 @@ function companion(privateBuild = false) {
 
 function expectPinnedCoreRevision(workflow) {
   const normalized = workflow.replaceAll('\r\n', '\n')
-  expect(normalized).toContain('repository: omdsh-dev/deepseek-harness\n          ref: e88b38155d13df569d3e53894271c35234c1ed67')
+  expect(normalized).toContain('repository: omdsh-dev/deepseek-harness\n          ref: c70305efab33255d4970498892a4f2497d0ca460')
   expect(normalized).not.toContain('ref: feat/a11y-core-0.3.0-rc.1')
 }
 
@@ -22,7 +22,7 @@ function expectNativeWindowsGate(workflow) {
   const nativeJob = normalized.split('\n  core-windows-acl:\n')[1]?.split('\n  ci:\n')[0]
   expect(nativeJob).toBeDefined()
   expect(nativeJob).toContain('runs-on: windows-latest')
-  expect(nativeJob).toContain('repository: omdsh-dev/deepseek-harness\n          ref: e88b38155d13df569d3e53894271c35234c1ed67')
+  expect(nativeJob).toContain('repository: omdsh-dev/deepseek-harness\n          ref: c70305efab33255d4970498892a4f2497d0ca460')
   expect(nativeJob).toContain('pnpm exec vitest run packages/sandbox/sandbox-windows-acl/tests/diagnose-script.spec.ts --maxWorkers=2')
   expect(normalized).toContain('needs: [validate, assembled-browser, core-windows-acl]')
   expect(normalized).toContain('WINDOWS_ACL_RESULT: ${{ needs.core-windows-acl.result }}')
@@ -64,7 +64,7 @@ describe('assembled baseline preflight', () => {
   })
   it.each(['0'.repeat(40), 'feat/a11y-core-0.3.0-rc.1'])('still rejects a wrong or moving CI core ref %s', (ref) => {
     const workflow = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8')
-      .replaceAll('e88b38155d13df569d3e53894271c35234c1ed67', ref)
+      .replaceAll('c70305efab33255d4970498892a4f2497d0ca460', ref)
     expect(() => expectPinnedCoreRevision(workflow)).toThrow()
   })
   it.each(['run-at-lab.mjs', 'run-core-at-lab.mjs', 'run-live-at-lab.mjs', 'run-cli-conformance.mjs', 'run-assembled-browser.mjs'])('%s checks the exact companion target before creating state', (launcher) => {

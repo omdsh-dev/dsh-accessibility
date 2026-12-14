@@ -47,7 +47,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: omdsh-dev/deepseek-harness
-          ref: e88b38155d13df569d3e53894271c35234c1ed67
+          ref: c70305efab33255d4970498892a4f2497d0ca460
           path: .assembled/dsh
       - name: Reject a mismatched DSH revision before installing either graph
         run: node scripts/verify-assembled-baseline.mjs .assembled/dsh .
@@ -87,7 +87,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: omdsh-dev/deepseek-harness
-          ref: e88b38155d13df569d3e53894271c35234c1ed67
+          ref: c70305efab33255d4970498892a4f2497d0ca460
       - uses: pnpm/action-setup@v6
         with:
           version: 11.28.5
