@@ -4,7 +4,7 @@ import { resolve, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { exactGitRevision } from './lab-source-state.mjs'
 
-export const PATCHED_DSH_REVISION = 'c70305efab33255d4970498892a4f2497d0ca460'
+export const PATCHED_DSH_REVISION = 'e8e70f16fad2bd37b8d1415030f178ef67ac5fc4'
 
 export function assertCompanionBaseline(dshManifest, pluginManifest, coreRevision) {
   if (pluginManifest.name !== '@oh-my-dsh/dsh-accessibility') {
