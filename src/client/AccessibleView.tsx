@@ -6,7 +6,7 @@ import type {
 import type { PropsRuntime } from '@deepseek-ai/dsh-client-ui-slots'
 import { MarkdownText, writeClipboard } from '@deepseek-ai/dsh-client-ui-primitives/client'
 import type { MarkdownLabels } from '@deepseek-ai/dsh-client-ui-primitives/client'
-import { conversationNodeKey, messageClipboardText } from './accessible-conversation.ts'
+import { completedReplyIndex, conversationNodeKey, messageClipboardText } from './accessible-conversation.ts'
 import type { AccessibilityKey } from './locales.ts'
 
 export interface AccessibleViewInjected {
@@ -410,6 +410,7 @@ export function AccessibleView({ useSession, useChat, useInput, loadOlder, t }: 
   const baseId = useId()
   const session = useSession(value => loaded ? value : null)
   const conversation = useChat(value => loaded ? value.legacy : null)
+  const latestReply = useChat(value => loaded ? completedReplyIndex(value) : null)
   const queuedCount = useInput(value => loaded ? value.queue.length : 0)
 
   useEffect(() => {
@@ -470,8 +471,6 @@ export function AccessibleView({ useSession, useChat, useInput, loadOlder, t }: 
     }
   }
 
-  const latestReply = conversation?.nodes.reduce((last, node, index) =>
-    node.kind === 'assistant' ? index : last, -1) ?? -1
   const recordCount = conversation === null
     ? 0
     : conversation.nodes.length + Number(conversation.partial != null)
@@ -520,7 +519,7 @@ export function AccessibleView({ useSession, useChat, useInput, loadOlder, t }: 
             </button>
           )}
           <button type="button" style={buttonStyle} onClick={clear}>{t('view.clear')}</button>
-          {latestReply >= 0 && (
+          {latestReply !== null && latestReply >= 0 && session?.openState === 'open' && !session.removed && (
             <button type="button" style={buttonStyle} onClick={() => latestReplyRef.current?.focus()}>
               {t('view.latest')}
             </button>
@@ -528,9 +527,8 @@ export function AccessibleView({ useSession, useChat, useInput, loadOlder, t }: 
         </div>
       )}
 
-      <p role="status" aria-live="polite" aria-atomic="true">
-        {feedback ?? summary}
-      </p>
+      <p role="status" aria-live="polite" aria-atomic="true">{summary}</p>
+      <p aria-live="polite" aria-atomic="true" style={{ margin: 0 }}>{feedback}</p>
 
       {session !== null && conversation !== null && (
         <>

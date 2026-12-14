@@ -330,6 +330,42 @@ describe.each(evidenceBrowsers)('external non-AT browser contract: %s', (browser
     await page.keyboard.press('Enter')
     await page.getByText(prompt, { exact: true }).waitFor({ state: 'visible', timeout: 20_000 })
 
+    // The default conversation must work before opening or loading the companion.
+    const userHeading = page.getByRole('heading', { level: 2, name: 'Turn 1, user message', exact: true })
+    const replyHeading = page.getByRole('heading', { level: 2, name: 'Turn 1, assistant response', exact: true })
+    await userHeading.waitFor({ state: 'attached' })
+    const inlineJump = page.getByRole('button', { name: 'Jump to latest completed assistant response' })
+    const originalSize = page.viewportSize()!
+    await page.setViewportSize({ width: 320, height: 900 })
+    const next = engine === 'webkit' && platform() === 'darwin' ? 'Alt+Tab' : 'Tab'
+    const composer = page.locator('[data-composer-input]').first()
+    await composer.fill('draft for keyboard navigation')
+    await inlineJump.focus()
+    await page.keyboard.press(engine === 'webkit' && platform() === 'darwin' ? 'Alt+Shift+Tab' : 'Shift+Tab')
+    await page.keyboard.press(next)
+    await expect.poll(() => inlineJump.evaluate(button => {
+      const box = button.getBoundingClientRect()
+      const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+      return button === document.activeElement && button.contains(hit)
+        && box.width > 1 && box.height > 1 && box.left >= 0 && box.right <= innerWidth
+        && box.top >= 0 && box.bottom <= innerHeight
+    })).toBe(true)
+    await page.keyboard.press('Enter')
+    await expect.poll(() => replyHeading.evaluate(node => node === document.activeElement)).toBe(true)
+    expect(await page.getByRole('tab', { name: 'Chat', exact: true }).getAttribute('aria-selected')).toBe('true')
+    await page.setViewportSize(originalSize)
+    let returned = false
+    for (let step = 0; step < 16; step++) {
+      await page.keyboard.press(next)
+      if (await composer.evaluate(node => node === document.activeElement)) {
+        returned = true
+        break
+      }
+    }
+    expect(returned, 'the original composer must remain reachable after reading').toBe(true)
+    expect(await composer.innerText()).toContain('draft for keyboard navigation')
+    await composer.fill('')
+
     const accessibleTab = page.getByRole('tab', { name: 'Accessible view' })
     await accessibleTab.focus()
     await accessibleTab.press('Enter')
@@ -357,8 +393,6 @@ describe.each(evidenceBrowsers)('external non-AT browser contract: %s', (browser
     }).first()
     const outputDisclosure = toolArticle.getByRole('button', { name: 'Show tool output' })
     // Exercise native sequential navigation before the direct focus samples below.
-    // On macOS WebKit, Option+Tab includes buttons in the tab order.
-    const next = engine === 'webkit' && platform() === 'darwin' ? 'Alt+Tab' : 'Tab'
     const controls = viewRoot.getByRole('button')
     const count = await controls.count()
     expect(count).toBeGreaterThan(3)

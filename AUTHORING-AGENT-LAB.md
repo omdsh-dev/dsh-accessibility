@@ -2,7 +2,7 @@
 
 [简体中文](AUTHORING-AGENT-LAB.zh.md) | English
 
-Protocol: `dsh-a11y-authoring-agent-lab/0.1.2-draft`. Machine-readable contract: [AUTHORING-AGENT-LAB-0.3.0-rc.2.schema.json](AUTHORING-AGENT-LAB-0.3.0-rc.2.schema.json).
+Protocol: `dsh-a11y-authoring-agent-lab/0.1.2-draft`. Machine-readable contract: [AUTHORING-AGENT-LAB-0.3.0-rc.2-inline.schema.json](AUTHORING-AGENT-LAB-0.3.0-rc.2-inline.schema.json).
 
 This disposable lab verifies one bounded DSH authoring task: inspect a rendered local preview, read its source, repair a missing image alternative and empty button name through DSH's existing filesystem tools, and audit the repaired page. It exercises the installed product composition instead of importing its adapter directly.
 

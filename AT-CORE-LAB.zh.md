@@ -23,7 +23,7 @@ git clone https://github.com/omdsh-dev/dsh-accessibility-core.git
 git clone https://github.com/omdsh-dev/dsh-accessibility.git
 
 cd dsh-accessibility-core
-git checkout --detach 36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61
+git checkout --detach 8c65cadd0d6d2a4edb0e01a63284833e8d82bffa
 pnpm install --frozen-lockfile
 pnpm run build:official
 

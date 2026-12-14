@@ -21,7 +21,7 @@ describe('current authoring compatibility baseline', () => {
   it('accepts the exact current candidate without changing historical contracts', () => {
     expect(() => assertAuthoringBaseline(...manifests())).not.toThrow()
     const historical = JSON.parse(readFileSync(new URL('../AUTHORING-AGENT-LAB.schema.json', import.meta.url), 'utf8'))
-    const current = JSON.parse(readFileSync(new URL('../AUTHORING-AGENT-LAB-0.3.0-rc.2.schema.json', import.meta.url), 'utf8'))
+    const current = JSON.parse(readFileSync(new URL('../AUTHORING-AGENT-LAB-0.3.0-rc.2-inline.schema.json', import.meta.url), 'utf8'))
     expect(historical.properties.dsh.properties.version.const).toBe('0.1.2-alpha.2')
     expect(current.properties.dsh.properties.version.const).toBe(AUTHORING_DSH_VERSION)
     expect(current.properties.dsh.properties.revision.const).toBe(PATCHED_DSH_REVISION)
@@ -32,7 +32,7 @@ describe('current authoring compatibility baseline', () => {
     expect(() => ajv.compile(current)).not.toThrow()
   })
 
-  it.each([undefined, '3c8592f5417a5cb74e52832ac656260f3a3b58ee', 'e8e70f16fad2bd37b8d1415030f178ef67ac5fc4'])(
+  it.each([undefined, '36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61', '3c8592f5417a5cb74e52832ac656260f3a3b58ee', 'e8e70f16fad2bd37b8d1415030f178ef67ac5fc4'])(
     'rejects a missing, unpatched or previous core revision %s even with matching package versions',
     (revision) => {
       const [dsh, composition, lab] = manifests()

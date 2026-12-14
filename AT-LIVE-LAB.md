@@ -84,7 +84,7 @@ Submit the printed `/plan ...` input. Record response/tool activity and the plan
 
 ### 6. `approval`
 
-Before submitting, set **Access mode** to **Read Only** so the synthetic write command requires approval. Submit `taskInput`, locate the approval request, read its bounded command details, approve it, and record response/tool/request transitions. Verify that the action and risk are understandable, controls remain reachable, the approved tool settles, and the final response completes. The command writes only into the disposable Workspace.
+Before submitting, set **Access mode** to **Read Only** so the synthetic write command requires approval. Submit `taskInput`, locate the approval request, read its bounded command details, press Enter and Escape with the details focused, and verify the request stays pending. Switch between Chat and Trajectory and verify that the prompt remains available without repeated announcements. Activate **Allow once** on the button, and record response/tool/request transitions. Verify that the action and risk are understandable, controls remain reachable, the approved tool settles, and the final response completes. The command writes only into the disposable Workspace.
 
 ## Copyable result template
 

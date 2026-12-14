@@ -2,7 +2,7 @@
 
 简体中文 | [English](AUTHORING-AGENT-LAB.md)
 
-规程：`dsh-a11y-authoring-agent-lab/0.1.2-draft`。机器可读契约：[AUTHORING-AGENT-LAB-0.3.0-rc.2.schema.json](AUTHORING-AGENT-LAB-0.3.0-rc.2.schema.json)。
+规程：`dsh-a11y-authoring-agent-lab/0.1.2-draft`。机器可读契约：[AUTHORING-AGENT-LAB-0.3.0-rc.2-inline.schema.json](AUTHORING-AGENT-LAB-0.3.0-rc.2-inline.schema.json)。
 
 这个一次性实验室验证一项受限 DSH 创作任务：检查渲染后的本地预览，读取源码，通过 DSH 既有文件系统工具修复缺失的图片替代文本与空按钮名称，再审计修复后的页面。它会安装并运行产品组合，而不是直接 import 适配器来绕过产品生命周期。
 
