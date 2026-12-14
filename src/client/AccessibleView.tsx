@@ -55,6 +55,15 @@ const buttonStyle: CSSProperties = {
 // A sticky composer can cover a target that the browser still considers
 // inside its scrollport. Keep visible controls stationary on ordinary Tab.
 function revealFocus(target: HTMLElement): void {
+  revealIfCovered(target)
+  // WebKit can finish anchoring the resized conversation after the focus event.
+  // Never scroll back to a control the user has already left.
+  target.ownerDocument.defaultView?.requestAnimationFrame?.(() => {
+    if (target.isConnected && target.ownerDocument.activeElement === target) revealIfCovered(target)
+  })
+}
+
+function revealIfCovered(target: HTMLElement): void {
   const { left, top, width, height } = target.getBoundingClientRect()
   if (width === 0 || height === 0 || !target.matches(':focus-visible')) return
   const hit = target.ownerDocument.elementFromPoint(left + width / 2, top + height / 2)
