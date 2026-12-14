@@ -2,6 +2,8 @@
 
 ## 0.1.4-alpha.3 (unpublished)
 
+- Add an on-demand keyboard session picker, record headings and a jump to the latest completed reply.
+- Install and test the packed companion on stock npm DSH without a core checkout. Keep host-only checks on the pinned [accessibility core](https://github.com/omdsh-dev/dsh-accessibility-core).
 - Target DSH `0.3.0-rc.2` with exact client dependencies and a reviewed accessibility core revision.
 - Reject same-version stock core sources in both authoring labs. Keep the rc.1 schema and evidence intact.
 - Update bilingual test instructions and retain the npm publication hold pending human verification.

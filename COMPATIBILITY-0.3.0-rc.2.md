@@ -2,9 +2,30 @@
 
 [简体中文](COMPATIBILITY-0.3.0-rc.2.zh.md)
 
+## Stock DSH with just the plugin
+
+Use Node.js `^24.22.3 || >=26.13.1` and pnpm `11.28.5` in the plugin checkout. No core checkout is required.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run build
+pnpm exec playwright install chromium
+pnpm run test:stock
+```
+
+The test packs the local build and uses the npm DSH CLI to install the archive in a temporary Web profile. A loopback model creates a synthetic conversation. Chromium checks diagnostic practice, keyboard session selection, Escape, opt-in reading, jump and clear. The test removes its temporary directory and uses no personal accounts, keys or sessions. Human screen-reader results remain pending.
+
+For daily use follow [Install from a checkout](README.md#install-from-a-checkout). Tab to Choose a session in the sidebar and press Enter. Use the arrow keys, Tab to Open session, then press Enter. Escape cancels and restores focus. Titles may be sensitive when sharing a screen. The picker lists nonempty, unarchived main sessions in workspaces only on request. Refresh and select again if a session changes.
+
+Tab to Accessible view and press Enter, then activate Load reading view. Browse record headings or use Jump to latest completed assistant response. Clear reading view and return restores focus to the load button and leaves the original session intact.
+
+## Checks that require the core patch
+
+DSH owns arrow navigation in its tree, keyboard and ARIA relationships in the tab strip, landmarks, splitters, announcements and CLI output. The plugin adds controls through public APIs and leaves host keyboard events alone. The following checks retain the patched baseline.
+
 The `0.1.4-alpha.3` companion stays private in npm metadata. Use omdsh-dev/dsh-accessibility-core at [36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61](https://github.com/omdsh-dev/dsh-accessibility-core/commit/36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61), based on the upstream `dsh-v0.3.0-rc.2` tag. The stock package has the same version. The labs check Git identity and reject modified sources.
 
-## Reproduce
+### Reproduce the patched checks
 
 Use Node.js `^24.22.3 || >=26.13.1` and pnpm `11.28.5` with clean sibling checkouts. In the core checkout select the commit above, then run `pnpm install --frozen-lockfile`, `pnpm run build:official` and `pnpm --dir apps/web exec playwright install chromium firefox webkit`. In the companion checkout run these commands in order.
 

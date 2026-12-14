@@ -270,6 +270,7 @@ function roleLabel(node: ConversationNode, t: Translate): string {
 }
 
 interface ConversationEntryProps {
+  headingRef?: React.Ref<HTMLHeadingElement>
   index: number
   node: ConversationNode
   idPrefix: string
@@ -277,7 +278,7 @@ interface ConversationEntryProps {
   onCopy: (node: ConversationNode, index: number) => Promise<void>
 }
 
-function ConversationEntry({ index, node, idPrefix, t, onCopy }: ConversationEntryProps) {
+function ConversationEntry({ headingRef, index, node, idPrefix, t, onCopy }: ConversationEntryProps) {
   const headingId = `${idPrefix}-heading`
   const time = timestamp(node.time)
   const clipboardText = messageClipboardText(node)
@@ -377,7 +378,7 @@ function ConversationEntry({ index, node, idPrefix, t, onCopy }: ConversationEnt
 
   return (
     <article style={articleStyle} aria-labelledby={headingId}>
-      <p id={headingId} style={{ marginTop: 0 }}><strong>{title}</strong></p>
+      <h2 id={headingId} ref={headingRef} tabIndex={-1} style={{ marginTop: 0 }}>{title}</h2>
       {time !== null && <p><time dateTime={time.dateTime}>{time.label}</time></p>}
       {content}
       {clipboardText !== null && (
@@ -399,6 +400,7 @@ export function AccessibleView({ useSession, useChat, useInput, loadOlder, t }: 
   const [loaded, setLoaded] = useState(false)
   const [requestingOlder, setRequestingOlder] = useState(false)
   const [feedback, setFeedback] = useState<string | null>(null)
+  const latestReplyRef = useRef<HTMLHeadingElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
   const loadButtonRef = useRef<HTMLButtonElement>(null)
   const focusOnLoadRef = useRef(false)
@@ -468,6 +470,8 @@ export function AccessibleView({ useSession, useChat, useInput, loadOlder, t }: 
     }
   }
 
+  const latestReply = conversation?.nodes.reduce((last, node, index) =>
+    node.kind === 'assistant' ? index : last, -1) ?? -1
   const recordCount = conversation === null
     ? 0
     : conversation.nodes.length + Number(conversation.partial != null)
@@ -516,6 +520,11 @@ export function AccessibleView({ useSession, useChat, useInput, loadOlder, t }: 
             </button>
           )}
           <button type="button" style={buttonStyle} onClick={clear}>{t('view.clear')}</button>
+          {latestReply >= 0 && (
+            <button type="button" style={buttonStyle} onClick={() => latestReplyRef.current?.focus()}>
+              {t('view.latest')}
+            </button>
+          )}
         </div>
       )}
 
@@ -550,6 +559,7 @@ export function AccessibleView({ useSession, useChat, useInput, loadOlder, t }: 
               {conversation.nodes.map((node, offset) => (
                 <li key={conversationNodeKey(node)}>
                   <ConversationEntry
+                    headingRef={offset === latestReply ? latestReplyRef : undefined}
                     index={offset + 1}
                     node={node}
                     idPrefix={`${baseId}-item-${offset + 1}`}
