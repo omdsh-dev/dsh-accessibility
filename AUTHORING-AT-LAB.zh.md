@@ -8,6 +8,8 @@
 
 实验通过**不代表** DSH 已“完全无障碍”。一条通过记录只适用于测试者记录的精确 DSH revision、组合 revision、操作系统、浏览器、辅助技术、语言、设置、场景和任务。
 
+请先按[读屏实验室的构建步骤](AT-LAB.zh.md)准备核心和插件。创作任务还需要在同级目录放置 [清单](AUTHORING-PACKAGES.json) 中的六个本地包并安装依赖。当前候选包尚未发布。
+
 ## 证据边界
 
 | 证据 | 能证明什么 | 单独绝不能证明什么 |
@@ -22,8 +24,8 @@ readiness JSON、Host 终端输出、字幕、DOM 文本、截图和自动 Chrom
 
 ## 前置条件
 
-- 已安装依赖的 DSH `0.2.0-rc.2` 与 `@oh-my-dsh/dsh-a11y-local-preview@0.1.0-alpha.1` 本地 checkout；
-- DSH checkout 已生成 Web 构建产物（在其中运行 `pnpm run build`）；
+- 已安装依赖的 DSH `0.3.0-rc.1` 与 `@oh-my-dsh/dsh-a11y-local-preview@0.1.0-alpha.2` 本地 checkout；
+- 在 DSH 目录运行 `pnpm run build:official` 生成 Web 构建产物；
 - local-preview checkout 已构建（在其中运行 `pnpm run build`）；
 - local-preview 所需的 Playwright Chromium；
 - 真人记录所需的系统浏览器与辅助技术。可使用专门的辅助技术测试账号，但不要使用常用 DSH home 或真实产品内容。
@@ -37,9 +39,9 @@ launcher 会在启动子进程前移除 `DEEPSEEK_API_KEY`。本场景使用固�
 当三个 checkout 互为同级目录时，在本仓库运行：
 
 ```sh
-pnpm run lab:at:authoring -- ../deepseek-harness-alpha17 ../dsh-a11y-local-preview verify 0
-pnpm run lab:at:authoring -- ../deepseek-harness-alpha17 ../dsh-a11y-local-preview verify-reject 0
-pnpm run lab:at:authoring -- ../deepseek-harness-alpha17 ../dsh-a11y-local-preview none 1000
+pnpm run lab:at:authoring -- ../deepseek-harness ../dsh-a11y-local-preview verify 0
+pnpm run lab:at:authoring -- ../deepseek-harness ../dsh-a11y-local-preview verify-reject 0
+pnpm run lab:at:authoring -- ../deepseek-harness ../dsh-a11y-local-preview none 1000
 ```
 
 这三条命令是开发门禁，不是真人证据。`verify` 必须报告 `allowed-once`、`exactRepair: true` 和精确四工具序列。`verify-reject` 必须报告 `rejected`、`exactRepair: false`、`sourceUnchanged: true` 以及失败的 edit。一秒 `none` 运行只证明有界启动和清理，不挂载真人驱动的 replay。
@@ -49,13 +51,13 @@ pnpm run lab:at:authoring -- ../deepseek-harness-alpha17 ../dsh-a11y-local-previ
 macOS 上的 VoiceOver + Safari：
 
 ```sh
-pnpm run lab:at:authoring -- ../deepseek-harness-alpha17 ../dsh-a11y-local-preview safari 0
+pnpm run lab:at:authoring -- ../deepseek-harness ../dsh-a11y-local-preview safari 0
 ```
 
 macOS、Windows 或 Linux 上，使用隔离 Chrome／Chromium profile 的 VoiceOver／NVDA／JAWS／Narrator／Orca：
 
 ```sh
-pnpm run lab:at:authoring -- ../deepseek-harness-alpha17 ../dsh-a11y-local-preview chrome 0
+pnpm run lab:at:authoring -- ../deepseek-harness ../dsh-a11y-local-preview chrome 0
 ```
 
 跨平台 Chrome 模式会寻找已安装的 Chrome／Chromium，创建全新临时 profile、禁用后台联网、阻断非 loopback 主机解析，并在退出时关闭隔离浏览器和删除 profile。Windows 上的 NVDA／JAWS／Narrator 与 Linux 上的 Orca 应优先使用此路线。Safari 可能复用既有浏览器上下文，因此只能使用专门的干净 profile；出现个人界面就立即停止。只有找不到可隔离的 Chrome／Chromium 时才使用 `none 0`，把另行打印的一次性登录 URL 复制到专门的干净浏览器 profile，且绝不能公开。默认浏览器就是被测浏览器且已经使用专门干净 profile 时，也可使用 `system 0`。
@@ -131,4 +133,4 @@ readiness JSON 包含 DSH、实验室与组合的版本和 revision、精确 tar
 
 ## 历史证据与当前候选版
 
-旧版 `0.1.2-alpha.2` 的证据与原 schema 保持不变，不证明本候选版通过。当前 launcher 固定要求 DSH `0.2.0-rc.2`、local-preview `0.1.0-alpha.1` 与实验室 `0.1.3-rc.1`，并拒绝旧版本组合。发布元数据不是创建公开仓库或公共 npm 包的授权；发布须满足当前可见性授权和全部门禁。
+旧版 `0.1.2-alpha.2` 的证据与原 schema 保持不变，不证明本候选版通过。当前 launcher 固定要求 DSH `0.3.0-rc.1`、local-preview `0.1.0-alpha.2` 与实验室 `0.1.4-alpha.2`，并拒绝旧版本组合。发布元数据不是创建公开仓库或公共 npm 包的授权；发布须满足当前可见性授权和全部门禁。

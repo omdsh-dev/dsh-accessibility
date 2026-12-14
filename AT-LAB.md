@@ -8,7 +8,7 @@ Protocol: `dsh-at-lab/1.0.0-draft`
 
 Tracking: [VoiceOver #2](https://github.com/omdsh-dev/dsh-accessibility/issues/2), [NVDA #1](https://github.com/omdsh-dev/dsh-accessibility/issues/1), and [Accessible View #10](https://github.com/omdsh-dev/dsh-accessibility/issues/10)
 
-This launcher tests the unpublished `0.1.3-rc.1` companion, Accessible View, and diagnostic feedback loop on DSH `0.2.0-rc.2` plus the matching accessibility core candidate. The [DSH core AT lab](AT-CORE-LAB.md) and [live-announcement lab](AT-LIVE-LAB.md) cover separate core tasks. The first human campaign, older compatibility records, and published npm `0.1.0-beta.8` retain their original revisions; none of those results transfers to this candidate.
+This launcher tests the unpublished `0.1.4-alpha.2` companion, Accessible View, and diagnostic feedback loop on DSH `0.3.0-rc.1` plus the matching accessibility core candidate. The [DSH core AT lab](AT-CORE-LAB.md) and [live-announcement lab](AT-LIVE-LAB.md) cover separate core tasks. The first human campaign, older compatibility records, and published npm `0.1.0-beta.8` retain their original revisions; none of those results transfers to this candidate.
 
 ## Purpose and evidence boundary
 
@@ -18,19 +18,20 @@ Starting the lab, inspecting the accessibility tree, or showing a VoiceOver capt
 
 ## Exact candidate setup
 
-Build the matching candidate branches first:
+Use Node.js `^24.22.3 || >=26.13.1` and pnpm `11.28.5`. Build the patched core and the companion from PR #32.
 
 ```sh
 git clone https://github.com/omdsh-dev/deepseek-harness.git
 git clone https://github.com/omdsh-dev/dsh-accessibility.git
 
 cd deepseek-harness
-git checkout feat/a11y-core-0.2.0-rc.2
+git checkout --detach e8e70f16fad2bd37b8d1415030f178ef67ac5fc4
 pnpm install --frozen-lockfile
-pnpm run build
+pnpm run build:official
 
 cd ../dsh-accessibility
-git checkout feat/compat-0.2.0-rc.2
+git fetch origin refs/pull/32/head
+git checkout --detach FETCH_HEAD
 pnpm install --frozen-lockfile
 pnpm run build
 ```

@@ -8,6 +8,8 @@ This disposable lab lets a human use a real assistive technology to operate one 
 
 The lab does **not** make DSH “fully accessible.” A passing row applies only to the exact DSH revision, composition revision, OS, browser, AT, language, settings, scenario, and task recorded by the tester.
 
+Follow the [AT lab setup](AT-LAB.md) to prepare the patched core and companion first. Authoring tasks also need all six [local packages](AUTHORING-PACKAGES.json) as sibling directories with dependencies installed. These candidates are unpublished.
+
 ## Evidence boundaries
 
 | Evidence | What it proves | What it never proves by itself |
@@ -22,8 +24,8 @@ Readiness JSON, Host terminal output, captions, DOM text, screenshots, and autom
 
 ## Prerequisites
 
-- local checkouts of DSH `0.2.0-rc.2` and `@oh-my-dsh/dsh-a11y-local-preview@0.1.0-alpha.1` with dependencies installed;
-- built DSH Web output (`pnpm run build` in the DSH checkout);
+- local checkouts of DSH `0.3.0-rc.1` and `@oh-my-dsh/dsh-a11y-local-preview@0.1.0-alpha.2` with dependencies installed;
+- built DSH Web output (`pnpm run build:official` in the DSH checkout);
 - built local-preview output (`pnpm run build` in its checkout);
 - the Playwright Chromium binary required by local-preview; and
 - a system browser and AT for the human row. Use a normal AT test account, but do not use a normal DSH home or real product content.
@@ -37,9 +39,9 @@ Before it creates state, the launcher also requires clean Git state for the DSH,
 From this repository, when the checkouts are siblings:
 
 ```sh
-pnpm run lab:at:authoring -- ../deepseek-harness-alpha17 ../dsh-a11y-local-preview verify 0
-pnpm run lab:at:authoring -- ../deepseek-harness-alpha17 ../dsh-a11y-local-preview verify-reject 0
-pnpm run lab:at:authoring -- ../deepseek-harness-alpha17 ../dsh-a11y-local-preview none 1000
+pnpm run lab:at:authoring -- ../deepseek-harness ../dsh-a11y-local-preview verify 0
+pnpm run lab:at:authoring -- ../deepseek-harness ../dsh-a11y-local-preview verify-reject 0
+pnpm run lab:at:authoring -- ../deepseek-harness ../dsh-a11y-local-preview none 1000
 ```
 
 These three commands are development gates, not human evidence. `verify` must report `allowed-once`, `exactRepair: true`, and the exact four-tool sequence. `verify-reject` must report `rejected`, `exactRepair: false`, `sourceUnchanged: true`, and a failed edit. The one-second `none` run proves bounded boot and cleanup without mounting the human-driven replay.
@@ -49,13 +51,13 @@ These three commands are development gates, not human evidence. `verify` must re
 VoiceOver with Safari on macOS:
 
 ```sh
-pnpm run lab:at:authoring -- ../deepseek-harness-alpha17 ../dsh-a11y-local-preview safari 0
+pnpm run lab:at:authoring -- ../deepseek-harness ../dsh-a11y-local-preview safari 0
 ```
 
 VoiceOver/NVDA/JAWS/Narrator/Orca with an isolated Chrome/Chromium profile on macOS, Windows, or Linux:
 
 ```sh
-pnpm run lab:at:authoring -- ../deepseek-harness-alpha17 ../dsh-a11y-local-preview chrome 0
+pnpm run lab:at:authoring -- ../deepseek-harness ../dsh-a11y-local-preview chrome 0
 ```
 
 Cross-platform Chrome mode finds an installed Chrome/Chromium executable, creates a fresh temporary profile, disables background networking, blocks non-loopback host resolution, closes the isolated browser on exit, and removes the profile. It is the preferred Windows NVDA/JAWS/Narrator and Linux Orca route. Safari can reuse its existing browser context, so use it only with a dedicated clean profile and stop immediately if personal UI appears. Use `none 0` only when an isolated Chrome/Chromium executable is unavailable, then copy the separately printed one-use sign-in URL into a dedicated clean browser profile and never publish it. `system 0` may be used when the default browser is the intended browser and already has a dedicated clean profile.
@@ -131,4 +133,4 @@ Use [RESEARCH.md](RESEARCH.md) for consent, de-identification, severity, assista
 
 ## Historical evidence and current candidate
 
-Historical `0.1.2-alpha.2` evidence and its original schema are preserved; they do not prove this candidate passes. Current launchers require DSH `0.2.0-rc.2`, local-preview `0.1.0-alpha.1`, and lab `0.1.3-rc.1`, rejecting old combinations. Publication metadata is not authorization to create public repositories or npm packages; publication must satisfy current visibility authorization and all release gates.
+Historical `0.1.2-alpha.2` evidence and its original schema are preserved; they do not prove this candidate passes. Current launchers require DSH `0.3.0-rc.1`, local-preview `0.1.0-alpha.2`, and lab `0.1.4-alpha.2`, rejecting old combinations. Publication metadata is not authorization to create public repositories or npm packages; publication must satisfy current visibility authorization and all release gates.

@@ -37,6 +37,24 @@ function expectEarlyIntegrationPreflight(workflow) {
 }
 
 describe('assembled baseline preflight', () => {
+  it.each(['.md', '.zh.md'])('keeps the active lab instructions on the tested candidate (%s)', (suffix) => {
+    const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+    for (const name of ['AT-LAB', 'AT-CORE-LAB', 'AT-LIVE-LAB', 'CLI-ACCESSIBILITY', 'AUTHORING-AT-LAB', 'AUTHORING-AGENT-LAB']) {
+      const guide = readFileSync(new URL('../' + name + suffix, import.meta.url), 'utf8')
+      expect(guide, name).toContain(manifest.engines.dsh)
+      if (name === 'AT-LAB' || name === 'AT-CORE-LAB') {
+        expect(guide, name).toContain('git checkout --detach ' + PATCHED_DSH_REVISION)
+        expect(guide, name).toContain('pnpm run build:official')
+      }
+      if (name === 'AT-LAB' || name.startsWith('AUTHORING-')) {
+        expect(guide, name).toContain(manifest.version)
+      }
+      for (const line of guide.split(/\r?\n/u).filter(line => line.startsWith('pnpm run lab:'))) {
+        expect(line, name).toMatch(/ \.\.\/deepseek-harness(?: |$)/u)
+      }
+    }
+  })
+
   it('rejects a held or mismatched CI integration before installing and building the two graphs', () => {
     expectEarlyIntegrationPreflight(readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8'))
   })

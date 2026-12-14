@@ -8,7 +8,7 @@
 
 跟踪：[VoiceOver #2](https://github.com/omdsh-dev/dsh-accessibility/issues/2)、[NVDA #1](https://github.com/omdsh-dev/dsh-accessibility/issues/1)及 [Accessible View #10](https://github.com/omdsh-dev/dsh-accessibility/issues/10)
 
-本启动器验证尚未发布的 `0.1.3-rc.1` companion、Accessible View 与诊断反馈闭环，目标环境为 DSH `0.2.0-rc.2` 加对应无障碍核心候选。[DSH 核心 AT 实验室](AT-CORE-LAB.zh.md)与 [live 播报实验室](AT-LIVE-LAB.zh.md)覆盖独立的核心任务。首轮真人活动、旧兼容性记录及已发布 npm `0.1.0-beta.8` 保留原有版本和提交；这些结果均不会转移到本候选。
+本启动器验证尚未发布的 `0.1.4-alpha.2` companion、Accessible View 与诊断反馈闭环，目标环境为 DSH `0.3.0-rc.1` 加对应无障碍核心候选。[DSH 核心 AT 实验室](AT-CORE-LAB.zh.md)与 [live 播报实验室](AT-LIVE-LAB.zh.md)覆盖独立的核心任务。首轮真人活动、旧兼容性记录及已发布 npm `0.1.0-beta.8` 保留原有版本和提交；这些结果均不会转移到本候选。
 
 ## 目的与证据边界
 
@@ -18,19 +18,20 @@
 
 ## 精确候选环境
 
-先构建对应的候选分支：
+使用 Node.js `^24.22.3 || >=26.13.1` 和 pnpm `11.28.5`，构建补丁核心和 PR #32 中的插件。
 
 ```sh
 git clone https://github.com/omdsh-dev/deepseek-harness.git
 git clone https://github.com/omdsh-dev/dsh-accessibility.git
 
 cd deepseek-harness
-git checkout feat/a11y-core-0.2.0-rc.2
+git checkout --detach e8e70f16fad2bd37b8d1415030f178ef67ac5fc4
 pnpm install --frozen-lockfile
-pnpm run build
+pnpm run build:official
 
 cd ../dsh-accessibility
-git checkout feat/compat-0.2.0-rc.2
+git fetch origin refs/pull/32/head
+git checkout --detach FETCH_HEAD
 pnpm install --frozen-lockfile
 pnpm run build
 ```
