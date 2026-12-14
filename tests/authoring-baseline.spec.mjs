@@ -19,7 +19,7 @@ describe('current authoring compatibility baseline', () => {
   it('accepts the exact current candidate without changing historical contracts', () => {
     expect(() => assertAuthoringBaseline(...manifests())).not.toThrow()
     const historical = JSON.parse(readFileSync(new URL('../AUTHORING-AGENT-LAB.schema.json', import.meta.url), 'utf8'))
-    const current = JSON.parse(readFileSync(new URL('../AUTHORING-AGENT-LAB-0.2.0.schema.json', import.meta.url), 'utf8'))
+    const current = JSON.parse(readFileSync(new URL('../AUTHORING-AGENT-LAB-0.3.0.schema.json', import.meta.url), 'utf8'))
     expect(historical.properties.dsh.properties.version.const).toBe('0.1.2-alpha.2')
     expect(current.properties.dsh.properties.version.const).toBe(AUTHORING_DSH_VERSION)
     expect(current.properties.composition.properties.version.const).toBe(AUTHORING_COMPOSITION_VERSION)
@@ -33,6 +33,8 @@ describe('current authoring compatibility baseline', () => {
     for (const mutate of [
       items => { items[0].version = '0.1.2-alpha.2' },
       items => { items[0].version = '0.2.1-alpha.1' },
+      items => { items[0].version = '0.2.0-rc.2' },
+      items => { items[1].version = '0.1.0-alpha.1' },
       items => { items[1].version = '0.1.0-alpha.0' },
       items => { items[1].name = '@untrusted/other' },
       items => { items[2].version = '0.1.0-beta.6' },

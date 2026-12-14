@@ -1,9 +1,15 @@
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
+import { en, zh } from '../src/client/locales.ts'
 import configs from '../tsdown.config.ts'
 
 describe('browser bundle registration', () => {
+  it('shows the current DSH requirement in both settings locales', () => {
+    const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
+    for (const locale of [en, zh]) expect(locale.compatibility).toContain(manifest.engines.dsh)
+  })
+
   it('resolves the entire DSH lockfile graph to the exact target', () => {
     const lockfile = readFileSync(new URL('../pnpm-lock.yaml', import.meta.url), 'utf8')
     const packages = lockfile.split('\nsnapshots:')[0]!
