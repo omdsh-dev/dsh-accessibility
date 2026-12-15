@@ -7,6 +7,7 @@ import type { ChatSnapshot, LegacyConversationSlice } from '@deepseek-ai/dsh-cli
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AccessibleView } from '../src/client/AccessibleView.tsx'
 import { en } from '../src/client/locales.ts'
+import { completedReplyIndex } from '../src/client/accessible-conversation.ts'
 
 const userNode = {
   kind: 'user',
@@ -31,6 +32,7 @@ const contextNode = {
 
 const assistantNode = {
   kind: 'assistant',
+  messageId: 'reply-3',
   seq: 3,
   time: Date.UTC(2026, 7, 30, 1, 2, 5),
   turn: 1,
@@ -108,7 +110,13 @@ function viewProps(
     selectedSession.push(selection)
     return selection
   }
-  const chat = { legacy: conversation } as unknown as ChatSnapshot
+  const chat = {
+    legacy: conversation,
+    timeline: { turns: new Map([[1, {
+      status: 'closed', end: { data: { reason: { kind: 'completed' } } },
+      data: { get: () => ({ branchUnavailable: false, closing: { finalNode: assistantNode, status: 'settled' } }) },
+    }]]) },
+  } as unknown as ChatSnapshot
   const useChat = <S,>(selector: (current: ChatSnapshot) => S): S => {
     const selection = selector(chat)
     selectedChat.push(selection)
@@ -121,6 +129,32 @@ function viewProps(
     loadOlder,
   }
 }
+
+describe('completed reply targets', () => {
+  it.each(['interrupted', 'tool-only', 'error', 'incomplete', 'other-step', 'superseded', 'blank', 'no-id'])(
+    'skips %s records and falls back only to a verified closing message', (scenario) => {
+      const later = {
+        ...assistantNode, turn: 2, seq: 8, messageId: scenario === 'no-id' ? undefined : 'reply-8',
+        interrupted: scenario === 'interrupted',
+        blocks: scenario === 'tool-only' ? [assistantNode.blocks[2]]
+          : [{ kind: 'text', text: scenario === 'blank' ? '  ' : 'Later' }],
+      }
+      const turn = (node: typeof assistantNode | typeof later, last: boolean) => ({
+        status: last && scenario === 'incomplete' ? 'open' : 'closed',
+        end: { data: { reason: { kind: last && scenario === 'error' ? 'error' : 'completed' } } },
+        data: { get: () => ({
+          branchUnavailable: last && scenario === 'superseded',
+          closing: { finalNode: last && scenario === 'other-step' ? assistantNode : node, status: 'settled' },
+        }) },
+      })
+      const turns = new Map([[1, turn(assistantNode, false)], [2, turn(later, true)]])
+      const chat = { legacy: { nodes: [assistantNode, later] }, timeline: { turns } } as unknown as ChatSnapshot
+      expect(completedReplyIndex(chat)).toBe(0)
+      turns.delete(1)
+      expect(completedReplyIndex(chat)).toBe(-1)
+    },
+  )
+})
 
 beforeEach(() => {
   document.documentElement.lang = 'en'
@@ -247,7 +281,7 @@ describe('AccessibleView', () => {
     const frames: FrameRequestCallback[] = []
     const frame = vi.spyOn(window, 'requestAnimationFrame').mockImplementation(callback => frames.push(callback))
     const previous = Object.getOwnPropertyDescriptor(document, 'elementFromPoint')
-    const hit = vi.fn().mockReturnValueOnce(load).mockReturnValueOnce(document.body).mockReturnValueOnce(load)
+    const hit = vi.fn().mockReturnValueOnce(load).mockReturnValueOnce(document.body).mockReturnValue(load)
     Object.defineProperty(document, 'elementFromPoint', { configurable: true, value: hit })
     try {
       vi.spyOn(load, 'matches').mockImplementation(selector => selector === ':focus-visible')
@@ -257,11 +291,15 @@ describe('AccessibleView', () => {
       expect(load.scrollIntoView).not.toHaveBeenCalled()
       frames.splice(0).forEach(callback => callback(16))
       expect(load.scrollIntoView).toHaveBeenCalledTimes(1)
+      frames.splice(0).forEach(callback => callback(32))
+      expect(hit).toHaveBeenCalledTimes(3)
+      expect(load.scrollIntoView).toHaveBeenCalledTimes(1)
+      expect(frames).toHaveLength(0)
       load.blur()
       load.focus()
       load.blur()
-      frames.splice(0).forEach(callback => callback(32))
-      expect(hit).toHaveBeenCalledTimes(3)
+      frames.splice(0).forEach(callback => callback(48))
+      expect(hit).toHaveBeenCalledTimes(4)
       expect(load.scrollIntoView).toHaveBeenCalledTimes(1)
     } finally {
       frame.mockRestore()
@@ -301,7 +339,8 @@ describe('AccessibleView', () => {
     await waitFor(() => {
       expect(navigator.clipboard.writeText).toHaveBeenCalledWith('# Visible prompt\n\nRun `pnpm test`.')
     })
-    expect((await screen.findByRole('status')).textContent).toBe('Message 1 was copied to the system clipboard.')
+    expect((await screen.findByText('Message 1 was copied to the system clipboard.')).getAttribute('aria-live')).toBe('polite')
+    expect(screen.getByRole('status').textContent).toContain('conversation records loaded')
   })
 
   it('renders the in-progress assistant record at the end without turning the transcript into a live region', async () => {
@@ -319,7 +358,7 @@ describe('AccessibleView', () => {
     expect(list.getAttribute('aria-live')).toBe('off')
     expect(screen.getByText('Assistant response in progress').closest('article')?.getAttribute('aria-busy')).toBe('true')
     expect(screen.getByText('Streaming answer in progress')).toBeTruthy()
-    expect(screen.getByRole('status').textContent).toContain('the assistant is responding')
+    expect(screen.getByText(/the assistant is responding/).getAttribute('role')).toBe('status')
   })
 
   it('supports history pagination and reports recoverable failures without raw error data', async () => {

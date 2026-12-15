@@ -8,6 +8,8 @@ describe('client registration', () => {
     const register = vi.fn(() => () => {})
     const localeRegister = vi.fn(() => () => {})
     const loadOlder = vi.fn(async () => {})
+    const snapshot = { openState: 'open', removed: false, historyLoadStatus: 'idle' }
+    const binding = { session: { loadOlder, getSnapshot: () => snapshot } }
     const ctx = {
       inject: vi.fn((services, setup) => {
         expect(services).toEqual(['uiWorkspace', 'workspaces'])
@@ -26,7 +28,7 @@ describe('client registration', () => {
         register,
       },
       sessions: {
-        binding: vi.fn(() => ({ session: { loadOlder } })),
+        binding: vi.fn(() => binding),
       },
     }
 
@@ -61,5 +63,15 @@ describe('client registration', () => {
     await injected.loadOlder()
     expect(ctx.sessions.binding).toHaveBeenCalledWith('session-1')
     expect(loadOlder).toHaveBeenCalledOnce()
+    for (const status of ['error', 'loading', 'pendingConsumption']) {
+      snapshot.historyLoadStatus = status
+      await expect(injected.loadOlder()).rejects.toThrow('older history unavailable')
+    }
+    snapshot.historyLoadStatus = 'idle'
+    snapshot.removed = true
+    await expect(injected.loadOlder()).rejects.toThrow('older history unavailable')
+    snapshot.removed = false
+    ctx.sessions.binding.mockReturnValueOnce(binding).mockReturnValueOnce({ ...binding })
+    await expect(injected.loadOlder()).rejects.toThrow('session changed')
   })
 })

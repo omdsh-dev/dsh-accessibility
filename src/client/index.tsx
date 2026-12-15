@@ -73,6 +73,11 @@ export function apply(ctx: ClientContext): void {
         const binding = ctx.sessions.binding(sessionId)
         if (binding === undefined) throw new Error('dsh-accessibility: session is unavailable')
         await binding.session.loadOlder()
+        if (ctx.sessions.binding(sessionId) !== binding) throw new Error('dsh-accessibility: session changed')
+        const snapshot = binding.session.getSnapshot()
+        if (snapshot.removed || snapshot.openState !== 'open' || snapshot.historyLoadStatus !== 'idle') {
+          throw new Error('dsh-accessibility: older history unavailable')
+        }
       },
     }),
   }, AccessibleView))

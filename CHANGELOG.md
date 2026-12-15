@@ -2,6 +2,9 @@
 
 ## 0.1.4-alpha.3 (unpublished)
 
+- Keep the original chat usable before loading the optional reading view on the patched core. Check keyboard navigation at 320 CSS pixels in three browser engines.
+- Restrict the latest-reply jump to the final text of a normally completed turn. Report history failures even when the host resolves its request.
+
 - Add an on-demand keyboard session picker, record headings and a jump to the latest completed reply.
 - Install and test the packed companion on stock npm DSH without a core checkout. Keep host-only checks on the pinned [accessibility core](https://github.com/omdsh-dev/dsh-accessibility-core).
 - Target DSH `0.3.0-rc.2` with exact client dependencies and a reviewed accessibility core revision.

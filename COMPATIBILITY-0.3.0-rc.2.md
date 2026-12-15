@@ -21,9 +21,13 @@ Tab to Accessible view and press Enter, then activate Load reading view. Browse 
 
 ## Checks that require the core patch
 
+Stay in Chat. Navigate by level-two headings for user messages and responses, or level-three headings for code cards. Tab to **Jump to latest completed assistant response** and press Enter to focus the final text of a completed turn in loaded history. Read an approval without answering it. Only activate a decision button after checking its scope and the remember option. The reading tab remains optional.
+
+On either build the companion skips interrupted, superseded and tool-only responses. If older messages fail to load, it reports the failure. The stock build keeps its own approval and keyboard behavior.
+
 DSH owns arrow navigation in its tree, keyboard and ARIA relationships in the tab strip, landmarks, splitters, announcements and CLI output. The plugin adds controls through public APIs and leaves host keyboard events alone. The following checks retain the patched baseline.
 
-The `0.1.4-alpha.3` companion stays private in npm metadata. Use omdsh-dev/dsh-accessibility-core at [36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61](https://github.com/omdsh-dev/dsh-accessibility-core/commit/36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61), based on the upstream `dsh-v0.3.0-rc.2` tag. The stock package has the same version. The labs check Git identity and reject modified sources.
+The `0.1.4-alpha.3` companion stays private in npm metadata. Use omdsh-dev/dsh-accessibility-core at [8c65cadd0d6d2a4edb0e01a63284833e8d82bffa](https://github.com/omdsh-dev/dsh-accessibility-core/commit/8c65cadd0d6d2a4edb0e01a63284833e8d82bffa), based on the upstream `dsh-v0.3.0-rc.2` tag. The stock package has the same version. The labs check Git identity and reject modified sources.
 
 ### Reproduce the patched checks
 
@@ -46,7 +50,7 @@ pnpm run lab:cli ../dsh-accessibility-core
 - Exercise session selection, explicit reading, focus restoration, narrow layouts and reduced motion across Chromium, Firefox and WebKit. Chromium also checks 17 diagnostics and redacted export. The reading view axe scan excludes color contrast.
 - Check the CLI with a local mock service for success, failure, invalid arguments, text and JSON. Launch each of the six [live scenarios](AT-LIVE-LAB.md) separately. Timed runs check setup and cleanup only.
 - [Authoring replay](AUTHORING-AGENT-LAB.md) and [edit approval](AUTHORING-AT-LAB.md) need six local packages. The five DSH-dependent packages target `0.1.0-alpha.3`. The independent testkit stays at `0.1.0-alpha.0`. The launchers reject stock builds with the same version. Test allow-once and rejection separately.
-- Preserve [previous results](COMPATIBILITY-0.3.0-rc.1.md) on their original commits. Use the [rc.2 authoring schema](AUTHORING-AGENT-LAB-0.3.0-rc.2.schema.json) for this run.
+- Preserve [previous results](COMPATIBILITY-0.3.0-rc.1.md) on their original commits. Use the [rc.2 authoring schema](AUTHORING-AGENT-LAB-0.3.0-rc.2-inline.schema.json) for this run.
 - At 320 CSS pixels, traverse all reading buttons with Tab and Shift+Tab. Include Option on macOS WebKit. Check that the composer notice leaves the focused control visible. Interrupt an isolated Chrome lab with Control+C and check that its temporary profile is removed.
 - [DSH 0.3.0-rc.2 replay](automated-evidence/authoring-agent/2026-12-14-dsh-0.3.0-rc.2-36d015e5a8-lab-722bf2423f.json). The fixture gained a button name and an image alternative. Automated findings fell from two to zero. All eleven manual checks remain open.
 

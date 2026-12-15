@@ -330,6 +330,58 @@ describe.each(evidenceBrowsers)('external non-AT browser contract: %s', (browser
     await page.keyboard.press('Enter')
     await page.getByText(prompt, { exact: true }).waitFor({ state: 'visible', timeout: 20_000 })
 
+    // The default conversation must work before opening or loading the companion.
+    const userHeading = page.getByRole('heading', { level: 2, name: 'Turn 1, user message', exact: true })
+    const replyHeading = page.getByRole('heading', { level: 2, name: 'Turn 1, assistant response', exact: true })
+    await userHeading.waitFor({ state: 'attached' })
+    const inlineJump = page.getByRole('button', { name: 'Jump to latest completed assistant response' })
+    const originalSize = page.viewportSize()!
+    await page.setViewportSize({ width: 320, height: 900 })
+    const next = engine === 'webkit' && platform() === 'darwin' ? 'Alt+Tab' : 'Tab'
+    const composer = page.locator('[data-composer-input]').first()
+    const waitForReflow = async () => {
+      await page.evaluate(() => new Promise<void>(resolve => {
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
+      }))
+    }
+    await composer.fill('draft for keyboard navigation')
+    await waitForReflow()
+    await inlineJump.focus()
+    await expect.poll(() => inlineJump.evaluate(button => button === document.activeElement)).toBe(true)
+    await page.keyboard.press(engine === 'webkit' && platform() === 'darwin' ? 'Alt+Shift+Tab' : 'Shift+Tab')
+    await expect.poll(() => inlineJump.evaluate(button => button !== document.activeElement)).toBe(true)
+    await page.keyboard.press(next)
+    await expect.poll(() => inlineJump.evaluate(button => {
+      const box = button.getBoundingClientRect()
+      const hit = document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2)
+      return {
+        focused: button === document.activeElement,
+        focusVisible: button.matches(':focus-visible'),
+        unobscured: button.contains(hit),
+        hasSize: box.width > 1 && box.height > 1,
+        fitsWidth: box.left >= 0 && box.right <= innerWidth,
+        fitsHeight: box.top >= 0 && box.bottom <= innerHeight,
+      }
+    }), { message: `${engine} inline jump at 320 CSS pixels` }).toEqual({
+      focused: true, focusVisible: true, unobscured: true, hasSize: true, fitsWidth: true, fitsHeight: true,
+    })
+    await page.keyboard.press('Enter')
+    await expect.poll(() => replyHeading.evaluate(node => node === document.activeElement)).toBe(true)
+    expect(await page.getByRole('tab', { name: 'Chat', exact: true }).getAttribute('aria-selected')).toBe('true')
+    await page.setViewportSize(originalSize)
+    await waitForReflow()
+    let returned = false
+    for (let step = 0; step < 16; step++) {
+      await page.keyboard.press(next)
+      if (await composer.evaluate(node => node === document.activeElement)) {
+        returned = true
+        break
+      }
+    }
+    expect(returned, 'the original composer must remain reachable after reading').toBe(true)
+    expect(await composer.innerText()).toContain('draft for keyboard navigation')
+    await composer.fill('')
+
     const accessibleTab = page.getByRole('tab', { name: 'Accessible view' })
     await accessibleTab.focus()
     await accessibleTab.press('Enter')
@@ -357,8 +409,6 @@ describe.each(evidenceBrowsers)('external non-AT browser contract: %s', (browser
     }).first()
     const outputDisclosure = toolArticle.getByRole('button', { name: 'Show tool output' })
     // Exercise native sequential navigation before the direct focus samples below.
-    // On macOS WebKit, Option+Tab includes buttons in the tab order.
-    const next = engine === 'webkit' && platform() === 'darwin' ? 'Alt+Tab' : 'Tab'
     const controls = viewRoot.getByRole('button')
     const count = await controls.count()
     expect(count).toBeGreaterThan(3)
@@ -367,10 +417,19 @@ describe.each(evidenceBrowsers)('external non-AT browser contract: %s', (browser
       await expect.poll(() => controls.nth(index).evaluate(element => {
         const rect = element.getBoundingClientRect()
         const hit = document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2)
-        return document.activeElement === element && element.matches(':focus-visible') && element.contains(hit)
-      }), { timeout: 2_000, message: `${engine} ${key} at reading control ${index + 1} of ${count}` }).toBe(true)
+        return {
+          focused: document.activeElement === element,
+          focusVisible: element.matches(':focus-visible'),
+          unobscured: element.contains(hit),
+        }
+      }), { timeout: 2_000, message: `${engine} ${key} at reading control ${index + 1} of ${count}` })
+        .toEqual({ focused: true, focusVisible: true, unobscured: true })
     }
+    // A change to innerWidth can precede the responsive shell's next layout.
+    // Begin the Tab walk from the heading, with the new viewport painted.
+    await waitForReflow()
     await viewHeading.focus()
+    await expect.poll(() => viewHeading.evaluate(el => el === document.activeElement)).toBe(true)
     for (let index = 0; index < count; index++) await visit(index, next)
     for (let index = count - 2; index >= 0; index--) await visit(index, `Shift+${next}`)
 

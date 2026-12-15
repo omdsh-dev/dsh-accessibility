@@ -142,6 +142,7 @@
     "AUTHORING-AGENT-LAB-0.2.0.schema.json",
     "AUTHORING-AGENT-LAB-0.3.0.schema.json",
     "AUTHORING-AGENT-LAB-0.3.0-rc.2.schema.json",
+    "AUTHORING-AGENT-LAB-0.3.0-rc.2-inline.schema.json",
     "scripts/authoring-baseline.mjs"
   ],
   "dsh": {

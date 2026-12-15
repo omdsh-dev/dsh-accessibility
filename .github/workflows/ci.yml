@@ -52,7 +52,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: omdsh-dev/dsh-accessibility-core
-          ref: 36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61
+          ref: 8c65cadd0d6d2a4edb0e01a63284833e8d82bffa
           path: .assembled/dsh
       - name: Reject a mismatched DSH revision before installing either graph
         run: node scripts/verify-assembled-baseline.mjs .assembled/dsh .
@@ -92,7 +92,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: omdsh-dev/dsh-accessibility-core
-          ref: 36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61
+          ref: 8c65cadd0d6d2a4edb0e01a63284833e8d82bffa
       - uses: pnpm/action-setup@v6
         with:
           version: 11.28.5

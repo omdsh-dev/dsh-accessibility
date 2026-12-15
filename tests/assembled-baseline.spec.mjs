@@ -13,7 +13,7 @@ function companion(privateBuild = false) {
 
 function expectPinnedCoreRevision(workflow) {
   const normalized = workflow.replaceAll('\r\n', '\n')
-  expect(normalized).toContain('repository: omdsh-dev/dsh-accessibility-core\n          ref: 36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61')
+  expect(normalized).toContain('repository: omdsh-dev/dsh-accessibility-core\n          ref: 8c65cadd0d6d2a4edb0e01a63284833e8d82bffa')
   expect(normalized).not.toContain('ref: feat/a11y-core-0.3.0-rc.2')
 }
 
@@ -22,7 +22,7 @@ function expectNativeWindowsGate(workflow) {
   const nativeJob = normalized.split('\n  core-windows-acl:\n')[1]?.split('\n  ci:\n')[0]
   expect(nativeJob).toBeDefined()
   expect(nativeJob).toContain('runs-on: windows-latest')
-  expect(nativeJob).toContain('repository: omdsh-dev/dsh-accessibility-core\n          ref: 36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61')
+  expect(nativeJob).toContain('repository: omdsh-dev/dsh-accessibility-core\n          ref: 8c65cadd0d6d2a4edb0e01a63284833e8d82bffa')
   expect(nativeJob).toContain('pnpm exec vitest run packages/sandbox/sandbox-windows-acl/tests/diagnose-script.spec.ts --maxWorkers=2')
   expect(normalized).toContain('needs: [validate, assembled-browser, core-windows-acl]')
   expect(normalized).toContain('WINDOWS_ACL_RESULT: ${{ needs.core-windows-acl.result }}')
@@ -82,7 +82,7 @@ describe('assembled baseline preflight', () => {
   })
   it.each(['0'.repeat(40), 'feat/a11y-core-0.3.0-rc.2'])('still rejects a wrong or moving CI core ref %s', (ref) => {
     const workflow = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8')
-      .replaceAll('36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61', ref)
+      .replaceAll('8c65cadd0d6d2a4edb0e01a63284833e8d82bffa', ref)
     expect(() => expectPinnedCoreRevision(workflow)).toThrow()
   })
   it.each(['run-at-lab.mjs', 'run-core-at-lab.mjs', 'run-live-at-lab.mjs', 'run-cli-conformance.mjs', 'run-assembled-browser.mjs'])('%s checks the exact companion target before creating state', (launcher) => {

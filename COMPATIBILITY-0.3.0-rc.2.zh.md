@@ -21,9 +21,13 @@ pnpm run test:stock
 
 ## 需要核心补丁的检查
 
+直接在聊天中按二级标题浏览提问和回复，按三级标题定位代码卡片。用 Tab 找到“跳到最新一条完整助手回复”，按 Enter 聚焦已加载记录中最近正常完成的回复。可以先阅读审批详情，核实范围及是否记住选择，再激活决定按钮。日常使用无需打开阅读视图。
+
+两个版本的插件都会跳过已中断、已被取代或只有工具活动的回复，并提示旧消息加载失败。原版 DSH 保留自身的审批和键盘行为。
+
 原生会话树的方向键操作、宿主标签页的键盘与 ARIA 关联、页面地标、分隔器、实时播报和 CLI 输出由 DSH 控制。插件通过公开接口增加操作入口，不接管宿主键盘事件。以下检查保留补丁基线要求。
 
-插件 `0.1.4-alpha.3` 保留 npm 发布锁。核心基于上游 `dsh-v0.3.0-rc.2`，验证须使用 omdsh-dev/dsh-accessibility-core 的补丁提交 [36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61](https://github.com/omdsh-dev/dsh-accessibility-core/commit/36d015e5a8f6f18fbe5fcf29bbf2759ae0554c61)。原版 npm 包与补丁版的版本号相同，验证前会核对 Git 提交和工作区状态。
+插件 `0.1.4-alpha.3` 保留 npm 发布锁。核心基于上游 `dsh-v0.3.0-rc.2`，验证须使用 omdsh-dev/dsh-accessibility-core 的补丁提交 [8c65cadd0d6d2a4edb0e01a63284833e8d82bffa](https://github.com/omdsh-dev/dsh-accessibility-core/commit/8c65cadd0d6d2a4edb0e01a63284833e8d82bffa)。原版 npm 包与补丁版的版本号相同，验证前会核对 Git 提交和工作区状态。
 
 ### 复现补丁版
 
@@ -46,7 +50,7 @@ pnpm run lab:cli ../dsh-accessibility-core
 - 在 Chromium、Firefox、WebKit 中检查键盘选取会话、阅读内容的加载与清除、焦点恢复、窄屏和减少动画。Chromium 还检查 17 项诊断及脱敏导出。阅读视图的 axe 检查排除颜色对比度。
 - 使用本地模拟服务检查命令行的成功、失败、参数错误、文本与 JSON。按[实时播报规程](AT-LIVE-LAB.zh.md)分别启动完成、停止、失败、提问、计划、审批场景。限时启动只验证环境建立与清理。
 - [创作回放](AUTHORING-AGENT-LAB.zh.md)和[创作审批](AUTHORING-AT-LAB.zh.md)需要六个本地包，其中五个依赖 DSH 的包为 `0.1.0-alpha.3`，testkit 保持 `0.1.0-alpha.0`。启动器会拒绝同版本的未打补丁核心。请分开验证允许一次和拒绝写入。
-- [上一候选版](COMPATIBILITY-0.3.0-rc.1.zh.md)的记录仅适用于其原始提交。当前验证须使用[本轮证据格式](AUTHORING-AGENT-LAB-0.3.0-rc.2.schema.json)。
+- [上一候选版](COMPATIBILITY-0.3.0-rc.1.zh.md)的记录仅适用于其原始提交。当前验证须使用[本轮证据格式](AUTHORING-AGENT-LAB-0.3.0-rc.2-inline.schema.json)。
 - 在 320 CSS 像素宽度下，用 Tab 和 Shift+Tab 双向遍历阅读视图的所有按钮，确认焦点可见且没有被输入区提示遮住。在 macOS WebKit 中加按 Option。用 Control+C 中断临时 Chrome 实验后，检查是否清除了临时配置。
 - [DSH 0.3.0-rc.2 自动回放](automated-evidence/authoring-agent/2026-12-14-dsh-0.3.0-rc.2-36d015e5a8-lab-722bf2423f.json)。修复示例页上的按钮名称和图片替代文本后，自动检查发现的问题从 2 项降到 0 项。11 项人工复核仍未完成。
 
