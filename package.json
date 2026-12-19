@@ -1,7 +1,7 @@
 {
   "name": "@oh-my-dsh/dsh-accessibility",
   "version": "0.1.4-alpha.4",
-  "private": true,
+  "private": false,
   "description": "Screen-reader guidance and in-app accessibility diagnostics for DeepSeek Harness",
   "type": "module",
   "main": "lib/index.js",
@@ -184,6 +184,7 @@
   },
   "license": "MIT",
   "publishConfig": {
+    "tag": "alpha",
     "access": "public"
   },
   "engines": {

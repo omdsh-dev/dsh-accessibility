@@ -60,18 +60,20 @@ describe('browser bundle registration', () => {
     expect(manifest.scripts?.['lab:cli']).toBe('node scripts/run-cli-conformance.mjs')
   })
 
-  it('pins the exact held DSH 0.3.0-rc.4 client graph and excludes the retired runtime package', () => {
+  it('pins the exact alpha DSH 0.3.0-rc.4 client graph and excludes the retired runtime package', () => {
     const manifestPath = fileURLToPath(new URL('../package.json', import.meta.url))
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as {
       version?: string
       private?: boolean
+      publishConfig?: { access?: string, tag?: string }
       engines?: Record<string, string>
       peerDependencies?: Record<string, string>
       dsh?: { client?: { inject?: string[] } }
     }
 
     expect(manifest.version).toBe('0.1.4-alpha.4')
-    expect(manifest.private).toBe(true)
+    expect(manifest.private).toBe(false)
+    expect(manifest.publishConfig).toEqual({ access: 'public', tag: 'alpha' })
     expect(manifest.engines?.dsh).toBe('0.3.0-rc.4')
     expect(manifest.peerDependencies?.['@deepseek-ai/cordis']).toBe('~4.2.1')
     expect(manifest.peerDependencies?.['@deepseek-ai/dsh-client-runtime']).toBeUndefined()

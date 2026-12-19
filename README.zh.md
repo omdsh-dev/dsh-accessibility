@@ -10,11 +10,20 @@
 
 ## 兼容性
 
-在 npm 原版 **DSH `0.3.0-rc.4`** 上即可使用侧栏“选择会话”、无障碍阅读视图、标题跳转和设置页诊断。候选插件 `0.1.4-alpha.4` 尚未发布到 npm，请[从本地构建安装](#从本地-checkout-安装)。[独立验证和核心补丁验证](COMPATIBILITY-0.3.0-rc.4.zh.md)分开执行。原生会话树、标签页、地标和 CLI 的修复仍需核心补丁。VoiceOver、NVDA 和残障开发者的任务证据仍待提交。
+在 npm 原版 **DSH `0.3.0-rc.4`** 上即可使用侧栏“选择会话”、无障碍阅读视图、标题跳转和设置页诊断。可[安装指定的 alpha 版本](#安装-rc4-对应的-alpha-版)，也可[从本地构建安装](#从本地-checkout-安装)。[独立验证和核心补丁验证](COMPATIBILITY-0.3.0-rc.4.zh.md)分开执行。原生会话树、标签页、地标和 CLI 的修复仍需核心补丁。VoiceOver、NVDA 和残障开发者的任务证据仍待提交。
 
 `0.1.0-beta.8` 仅面向 `@deepseek-ai/dsh@0.1.2-rc.1` 与无障碍核心候选 [`dsh-v0.1.2-rc.1-a11y.5`](https://github.com/omdsh-dev/dsh-accessibility-core/releases/tag/dsh-v0.1.2-rc.1-a11y.5)。插件已从被移除的 `dsh-client-runtime` 迁移到 rc1 的 `ui-session` 与 `ui-chat` projection，所有 DSH peer 仍精确固定；`0.1.0-beta.6` 继续作为 DSH `0.1.1-rc.2` 的维护版本。插件能报告核心语义缺失，但无法从外部可靠替代组件本身的焦点陷阱、复合控件键盘操作、页面地标或 live region 策略。
 
 [启动本轮读屏测试](AT-LAB.zh.md)可试用阅读视图和诊断，另有[核心键盘操作](AT-CORE-LAB.zh.md)与[实时播报](AT-LIVE-LAB.zh.md)的独立任务。请单独记录本轮结果，保留首轮活动的原始版本。
+
+## 安装 rc.4 对应的 alpha 版
+
+先用 `dsh --version` 确认宿主为 `0.3.0-rc.4`。请指定完整版本，`latest` 和 `beta` 面向旧版 DSH。此版本供试用，仍需真人读屏验证。
+
+```sh
+dsh plugin --profile web add @oh-my-dsh/dsh-accessibility@0.1.4-alpha.4 --ignore-scripts
+dsh --profile web
+```
 
 ## 从 npm 安装历史版本
 

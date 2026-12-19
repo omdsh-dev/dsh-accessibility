@@ -139,13 +139,14 @@ describe('assembled baseline preflight', () => {
       .toThrow('Companion integration is blocked')
   })
 
-  it('only accepts the exact patched core while keeping publication disabled', () => {
+  it('requires the exact patched core even for the public alpha', () => {
     const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
     expect(manifest.engines.dsh).toBe('0.3.0-rc.4')
     expect(PATCHED_DSH_REVISION).toMatch(/^[a-f0-9]{40}$/u)
     expect(() => assertCompanionBaseline({ version: '0.3.0-rc.2' }, manifest, PATCHED_DSH_REVISION))
       .toThrow('requires DSH 0.3.0-rc.4')
-    expect(manifest.private).toBe(true)
+    expect(manifest.private).toBe(false)
+    expect(manifest.publishConfig.tag).toBe('alpha')
     const dsh = { version: manifest.engines.dsh }
     expect(() => assertCompanionBaseline(dsh, manifest, PATCHED_DSH_REVISION)).not.toThrow()
     for (const revision of ['22a53e17f6b4c38096bfa655da76c46f2f9887b3', 'c84b648ba7b4bc07f97d91227130d52d44aebfb4', '3c8592f5417a5cb74e52832ac656260f3a3b58ee', 'e8e70f16fad2bd37b8d1415030f178ef67ac5fc4', 'feat/a11y-core-0.3.0-rc.4']) {

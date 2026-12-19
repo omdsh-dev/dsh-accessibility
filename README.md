@@ -10,11 +10,20 @@ Project links: [Accessibility statement](ACCESSIBILITY_STATEMENT.md) · [Roadmap
 
 ## Compatibility
 
-On stock npm **DSH `0.3.0-rc.4`**, use the sidebar session picker, opt-in reading, heading navigation and settings diagnostics. Candidate `0.1.4-alpha.4` is unpublished. [Install from a checkout](#install-from-a-checkout) and [verify the plugin independently](COMPATIBILITY-0.3.0-rc.4.md). Fixes for the native tree, tab strip, landmarks and CLI still require the separate core patch. VoiceOver, NVDA and disabled-developer task evidence remain pending.
+On stock npm **DSH `0.3.0-rc.4`**, use the sidebar session picker, opt-in reading, heading navigation and settings diagnostics. Use the [pinned alpha](#install-the-alpha-for-rc4) for this release. [Install from a checkout](#install-from-a-checkout) and [verify the plugin independently](COMPATIBILITY-0.3.0-rc.4.md). Fixes for the native tree, tab strip, landmarks and CLI still require the separate core patch. VoiceOver, NVDA and disabled-developer task evidence remain pending.
 
 `0.1.0-beta.8` targets exactly `@deepseek-ai/dsh@0.1.2-rc.1` plus accessibility core candidate [`dsh-v0.1.2-rc.1-a11y.5`](https://github.com/omdsh-dev/dsh-accessibility-core/releases/tag/dsh-v0.1.2-rc.1-a11y.5). The companion was migrated from the removed `dsh-client-runtime` package to rc1's `ui-session` and `ui-chat` projections, and its DSH peers are deliberately exact. `0.1.0-beta.6` remains the maintenance build for DSH `0.1.1-rc.2`. The companion reports missing core semantics; it cannot safely replace focus traps, composite-widget keyboard behavior, landmarks, or live-region policy from outside the owning components.
 
 [Start the current AT lab](AT-LAB.md) for Accessible View and diagnostics. Test [core keyboard tasks](AT-CORE-LAB.md) and [live announcements](AT-LIVE-LAB.md) separately. Keep results for this candidate separate from the original campaign.
+
+## Install the alpha for rc.4
+
+Check that `dsh --version` prints `0.3.0-rc.4`. Pin this experimental version because `latest` and `beta` target older DSH builds. Human screen-reader validation is pending.
+
+```sh
+dsh plugin --profile web add @oh-my-dsh/dsh-accessibility@0.1.4-alpha.4 --ignore-scripts
+dsh --profile web
+```
 
 ## Install the historical release from npm
 

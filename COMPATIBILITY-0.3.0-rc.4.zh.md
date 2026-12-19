@@ -13,7 +13,7 @@ pnpm exec playwright install chromium
 pnpm run test:stock
 ```
 
-测试会核对实际安装包的名称和版本，并检查 DSH 版本声明和客户端依赖是否与运行中的宿主一致。完成键盘操作后会停止 Web 服务，用 CLI 卸载插件，确认依赖和启用列表都已清理。验证对象是本地打包产物，仍保留 npm 暂缓发布的设置。
+测试会核对实际安装包的名称和版本，并检查 DSH 版本声明和客户端依赖是否与运行中的宿主一致。完成键盘操作后会停止 Web 服务，用 CLI 卸载插件，确认依赖和启用列表都已清理。此流程验证本地打包产物。复核 npm 版本时，请使用 README 中的完整版本号。
 
 该测试把本地构建打成压缩包，调用 npm 原版 DSH 的插件管理器安装到临时 Web 配置。它通过本机模拟模型生成合成会话，在 Chromium 检查诊断练习、键盘选会话、Esc 返回、主动加载、跳转和清除，随后删除临时目录。不会使用日常账号、密钥或会话。此结果只覆盖自动化操作，真人读屏结果仍待提交。
 
@@ -29,7 +29,7 @@ pnpm run test:stock
 
 原生会话树的方向键操作、宿主标签页的键盘与 ARIA 关联、页面地标、分隔器、实时播报和 CLI 输出由 DSH 控制。插件通过公开接口增加操作入口，不接管宿主键盘事件。以下检查保留补丁基线要求。
 
-插件 `0.1.4-alpha.4` 保留 npm 发布锁。核心基于上游 `dsh-v0.3.0-rc.4`，验证须使用 omdsh-dev/dsh-accessibility-core 的补丁提交 [a753b2feadda7124ed44547d4167f85ecf32d578](https://github.com/omdsh-dev/dsh-accessibility-core/commit/a753b2feadda7124ed44547d4167f85ecf32d578)。原版 npm 包与补丁版的版本号相同，验证前会核对 Git 提交和工作区状态。
+插件 `0.1.4-alpha.4` 采用 npm 的 `alpha` 试用通道。核心基于上游 `dsh-v0.3.0-rc.4`，验证须使用 omdsh-dev/dsh-accessibility-core 的补丁提交 [a753b2feadda7124ed44547d4167f85ecf32d578](https://github.com/omdsh-dev/dsh-accessibility-core/commit/a753b2feadda7124ed44547d4167f85ecf32d578)。原版 npm 包与补丁版的版本号相同，验证前会核对 Git 提交和工作区状态。
 
 在补丁版中，首次电脑操作提示正文上的回车和 Escape 都会保留提示。用 Tab 移到「知道了」，按回车或空格确认已阅读。该操作不会授权控制应用。继续核对应用、风险和记住选项，单独选择允许或拒绝。首次提示、应用访问和系统输入审批默认等待答复。在原版中，插件无法替换宿主审批逻辑。若需在原版中关闭倒计时，请将原生电脑操作提供方的 `approvalTimeoutMs` 设置为 `false`。显式设置正整数毫秒数仍会启用超时。
 

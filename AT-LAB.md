@@ -8,7 +8,7 @@ Protocol: `dsh-at-lab/1.0.0-draft`
 
 Tracking: [VoiceOver #2](https://github.com/omdsh-dev/dsh-accessibility/issues/2), [NVDA #1](https://github.com/omdsh-dev/dsh-accessibility/issues/1), and [Accessible View #10](https://github.com/omdsh-dev/dsh-accessibility/issues/10)
 
-This launcher tests the unpublished `0.1.4-alpha.4` companion, Accessible View, and diagnostic feedback loop on DSH `0.3.0-rc.4` plus the matching accessibility core candidate. The [DSH core AT lab](AT-CORE-LAB.md) and [live-announcement lab](AT-LIVE-LAB.md) cover separate core tasks. The first human campaign, older compatibility records, and published npm `0.1.0-beta.8` retain their original revisions; none of those results transfers to this candidate.
+This launcher tests the experimental `0.1.4-alpha.4` companion, Accessible View, and diagnostic feedback loop on DSH `0.3.0-rc.4` plus the matching accessibility core candidate. The [DSH core AT lab](AT-CORE-LAB.md) and [live-announcement lab](AT-LIVE-LAB.md) cover separate core tasks. The first human campaign, older compatibility records, and published npm `0.1.0-beta.8` retain their original revisions; none of those results transfers to this candidate.
 
 ## Purpose and evidence boundary
 
