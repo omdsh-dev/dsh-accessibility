@@ -24,7 +24,7 @@ export function assertCompanionBaseline(dshManifest, pluginManifest, coreRevisio
   if (dshManifest.version !== expected) {
     throw new Error(`assembled baseline requires DSH ${expected}, received ${String(dshManifest.version)}`)
   }
-  // The release hold is independent of tests against the reviewed fork.
+  // An alpha release still requires the exact reviewed fork for assembled checks.
   if (expected === '0.3.0-rc.4') {
     if (coreRevision !== PATCHED_DSH_REVISION) {
       throw new Error('Companion integration is blocked: use the exact patched DSH revision ' + PATCHED_DSH_REVISION)

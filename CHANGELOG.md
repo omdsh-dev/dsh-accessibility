@@ -1,6 +1,8 @@
 # Changelog
 
-## 0.1.4-alpha.4 (unpublished)
+## 0.1.4-alpha.4
+
+- Distribute the experimental companion on the npm `alpha` channel. Leave `latest` and `beta` unchanged. Human screen-reader and independent task evidence remain pending.
 
 - Target DSH `0.3.0-rc.4` and Cordis `4.2.1`. Check both CI checkouts against the exact core revision used by the local labs.
 - Keep acknowledgment separate from application permission. The patched core waits for a response by default. Stock DSH retains its own keyboard and timeout settings.

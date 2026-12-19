@@ -13,7 +13,7 @@ pnpm exec playwright install chromium
 pnpm run test:stock
 ```
 
-The check compares the installed archive’s identity, DSH engine and client peers to the build and running host. After the keyboard checks it stops Web, removes the plugin with the CLI and checks both the dependency and enabled bundle list. This exercises the local archive only. The npm publication hold remains in place.
+The check compares the installed archive’s identity, DSH engine and client peers to the build and running host. After the keyboard checks it stops Web, removes the plugin with the CLI and checks both the dependency and enabled bundle list. This exercises the local archive. Verify the npm alpha separately using the exact version in the README.
 
 The test packs the local build and uses the npm DSH CLI to install the archive in a temporary Web profile. A loopback model creates a synthetic conversation. Chromium checks diagnostic practice, keyboard session selection, Escape, opt-in reading, jump and clear. The test removes its temporary directory and uses no personal accounts, keys or sessions. Human screen-reader results remain pending.
 
@@ -29,7 +29,7 @@ On either build the companion skips interrupted, superseded and tool-only respon
 
 DSH owns arrow navigation in its tree, keyboard and ARIA relationships in the tab strip, landmarks, splitters, announcements and CLI output. The plugin adds controls through public APIs and leaves host keyboard events alone. The following checks retain the patched baseline.
 
-The `0.1.4-alpha.4` companion stays private in npm metadata. Use omdsh-dev/dsh-accessibility-core at [a753b2feadda7124ed44547d4167f85ecf32d578](https://github.com/omdsh-dev/dsh-accessibility-core/commit/a753b2feadda7124ed44547d4167f85ecf32d578), based on the upstream `dsh-v0.3.0-rc.4` tag. The stock package has the same version. The labs check Git identity and reject modified sources.
+The `0.1.4-alpha.4` companion targets the experimental npm `alpha` channel. Use omdsh-dev/dsh-accessibility-core at [a753b2feadda7124ed44547d4167f85ecf32d578](https://github.com/omdsh-dev/dsh-accessibility-core/commit/a753b2feadda7124ed44547d4167f85ecf32d578), based on the upstream `dsh-v0.3.0-rc.4` tag. The stock package has the same version. The labs check Git identity and reject modified sources.
 
 On the patched core, Enter and Escape in the Computer Use introduction leave it open. Tab to **Got it** and press Enter or Space to acknowledge. This grants no application access. Review the app, risks and remember option before choosing Allow or Reject separately. The notice and both application and system-input approvals wait for a response by default. The plugin cannot change the stock approval UI. To disable the stock countdown set `approvalTimeoutMs` to `false` on the native Computer Use provider. A positive millisecond value still enables a timeout.
 
