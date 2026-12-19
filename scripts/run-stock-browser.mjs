@@ -44,6 +44,20 @@ try {
   })
   const [{ filename }] = JSON.parse(packed.stdout)
   await run('plugin', '--profile', 'web', 'add', join(root, filename), '--ignore-scripts')
+  stage = 'installed package and profile'
+  const profile = join(root, '.dsh/profiles/web')
+  const readProfile = async () => JSON.parse(await readFile(join(profile, 'package.json')))
+  const installed = JSON.parse(await readFile(join(profile, 'node_modules', manifest.name, 'package.json')))
+  assert.equal(installed.name, manifest.name)
+  assert.equal(installed.version, manifest.version)
+  assert.equal(installed.engines.dsh, version)
+  assert.deepEqual(installed.peerDependencies, manifest.peerDependencies)
+  const peers = Object.entries(installed.peerDependencies).filter(([name]) => name.startsWith('@deepseek-ai/dsh-'))
+  assert.ok(peers.length)
+  for (const [, spec] of peers) assert.equal(spec, version)
+  const added = await readProfile()
+  assert.ok(added.dependencies?.[manifest.name])
+  assert.ok(added.dsh?.profile?.bundles?.includes(manifest.name))
   stage = 'synthetic task'
   const seed = await run('headless', 'Synthetic stock question 834')
   assert.ok(seed.stdout.includes(reply))
@@ -148,7 +162,19 @@ try {
   await load.waitFor()
   assert.ok(await focused(load))
   assert.equal(await records.count(), 0)
-  console.log(`PASS stock DSH ${version} + ${manifest.version} • packaged install, diagnostics, keyboard picker, reading, jump, clear and focus`)
+  stage = 'shutdown and uninstall'
+  await browser.close()
+  const closed = once(server, 'close')
+  server.kill('SIGTERM')
+  await Promise.race([
+    closed,
+    sleep(6000, undefined, { ref: false }).then(() => { throw new Error('Shutdown timed out') }),
+  ])
+  await run('plugin', '--profile', 'web', 'remove', manifest.name)
+  const removed = await readProfile()
+  assert.ok(!removed.dsh?.profile?.bundles?.includes(manifest.name))
+  assert.ok(!removed.dependencies?.[manifest.name])
+  console.log(`PASS stock DSH ${version} + ${manifest.version} • packaged install, diagnostics, keyboard picker, reading, jump, clear, focus and uninstall`)
 } catch {
   console.error(`FAIL stock DSH ${version} during ${stage}`)
   process.exitCode = 1

@@ -13,6 +13,8 @@ pnpm exec playwright install chromium
 pnpm run test:stock
 ```
 
+The check compares the installed archive’s identity, DSH engine and client peers to the build and running host. After the keyboard checks it stops Web, removes the plugin with the CLI and checks both the dependency and enabled bundle list. This exercises the local archive only. The npm publication hold remains in place.
+
 The test packs the local build and uses the npm DSH CLI to install the archive in a temporary Web profile. A loopback model creates a synthetic conversation. Chromium checks diagnostic practice, keyboard session selection, Escape, opt-in reading, jump and clear. The test removes its temporary directory and uses no personal accounts, keys or sessions. Human screen-reader results remain pending.
 
 For daily use follow [Install from a checkout](README.md#install-from-a-checkout). Tab to Choose a session in the sidebar and press Enter. Use the arrow keys, Tab to Open session, then press Enter. Escape cancels and restores focus. Titles may be sensitive when sharing a screen. The picker lists nonempty, unarchived main sessions on request, including those under Ungrouped. Refresh and select again if a session changes.
