@@ -21,7 +21,7 @@ describe('current authoring compatibility baseline', () => {
   it('accepts the exact current candidate without changing historical contracts', () => {
     expect(() => assertAuthoringBaseline(...manifests())).not.toThrow()
     const historical = JSON.parse(readFileSync(new URL('../AUTHORING-AGENT-LAB.schema.json', import.meta.url), 'utf8'))
-    const current = JSON.parse(readFileSync(new URL('../AUTHORING-AGENT-LAB-0.3.0-rc.2-inline.schema.json', import.meta.url), 'utf8'))
+    const current = JSON.parse(readFileSync(new URL('../AUTHORING-AGENT-LAB-0.3.0-rc.4.schema.json', import.meta.url), 'utf8'))
     expect(historical.properties.dsh.properties.version.const).toBe('0.1.2-alpha.2')
     expect(current.properties.dsh.properties.version.const).toBe(AUTHORING_DSH_VERSION)
     expect(current.properties.dsh.properties.revision.const).toBe(PATCHED_DSH_REVISION)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.4-alpha.4 (unpublished)
+
+- Target DSH `0.3.0-rc.4` and Cordis `4.2.1`. Check both CI checkouts against the exact core revision used by the local labs.
+- Keep acknowledgment separate from application permission. The patched core waits for a response by default. Stock DSH retains its own keyboard and timeout settings.
+- Keep the previous [rc.2 checks](COMPATIBILITY-0.3.0-rc.2.md) and recorded evidence on their original revisions.
+
 ## 0.1.4-alpha.3 (unpublished)
 
 - Keep the original chat usable before loading the optional reading view on the patched core. Check keyboard navigation at 320 CSS pixels in three browser engines.

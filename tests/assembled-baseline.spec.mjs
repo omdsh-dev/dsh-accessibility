@@ -13,8 +13,12 @@ function companion(privateBuild = false) {
 
 function expectPinnedCoreRevision(workflow) {
   const normalized = workflow.replaceAll('\r\n', '\n')
-  expect(normalized).toContain('repository: omdsh-dev/dsh-accessibility-core\n          ref: 8c65cadd0d6d2a4edb0e01a63284833e8d82bffa')
-  expect(normalized).not.toContain('ref: feat/a11y-core-0.3.0-rc.2')
+  const jobs = normalized.split('\n  assembled-browser:\n')[1]?.split('\n  core-windows-acl:\n')
+  expect(jobs).toHaveLength(2)
+  for (const job of jobs) {
+    expect(job).toContain('repository: omdsh-dev/dsh-accessibility-core\n          ref: ' + PATCHED_DSH_REVISION)
+  }
+  expect(normalized).not.toContain('ref: feat/a11y-core-0.3.0-rc.4')
 }
 
 function expectNativeWindowsGate(workflow) {
@@ -22,7 +26,7 @@ function expectNativeWindowsGate(workflow) {
   const nativeJob = normalized.split('\n  core-windows-acl:\n')[1]?.split('\n  ci:\n')[0]
   expect(nativeJob).toBeDefined()
   expect(nativeJob).toContain('runs-on: windows-latest')
-  expect(nativeJob).toContain('repository: omdsh-dev/dsh-accessibility-core\n          ref: 8c65cadd0d6d2a4edb0e01a63284833e8d82bffa')
+  expect(nativeJob).toContain('repository: omdsh-dev/dsh-accessibility-core\n          ref: ' + PATCHED_DSH_REVISION)
   expect(nativeJob).toContain('pnpm exec vitest run packages/sandbox/sandbox-windows-acl/tests/diagnose-script.spec.ts --maxWorkers=2')
   expect(normalized).toContain('needs: [validate, assembled-browser, core-windows-acl]')
   expect(normalized).toContain('WINDOWS_ACL_RESULT: ${{ needs.core-windows-acl.result }}')
@@ -76,14 +80,23 @@ describe('assembled baseline preflight', () => {
     const workflow = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8').replaceAll(source, replacement)
     expect(() => expectNativeWindowsGate(workflow)).toThrow()
   })
-  it.each(['\n', '\r\n'])('pins assembled CI to the exact patched 0.3.0-rc.2 core revision with %j line endings', (lineEnding) => {
+  it.each(['\n', '\r\n'])('pins assembled CI to the exact patched 0.3.0-rc.4 core revision with %j line endings', (lineEnding) => {
     const workflow = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8')
     expectPinnedCoreRevision(workflow.replaceAll('\r\n', '\n').replaceAll('\n', lineEnding))
   })
-  it.each(['0'.repeat(40), 'feat/a11y-core-0.3.0-rc.2'])('still rejects a wrong or moving CI core ref %s', (ref) => {
+  it.each(['0'.repeat(40), 'feat/a11y-core-0.3.0-rc.4'])('still rejects a wrong or moving CI core ref %s', (ref) => {
     const workflow = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8')
-      .replaceAll('8c65cadd0d6d2a4edb0e01a63284833e8d82bffa', ref)
+      .replaceAll(PATCHED_DSH_REVISION, ref)
     expect(() => expectPinnedCoreRevision(workflow)).toThrow()
+  })
+  it.each([0, 1])('rejects a single stale checkout in CI job %i', (job) => {
+    const source = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8')
+    const parts = source.split('ref: ' + PATCHED_DSH_REVISION)
+    expect(parts).toHaveLength(3)
+    const oldCore = '8c65cadd0d6d2a4edb0e01a63284833e8d82bffa'
+    const stale = parts[0] + 'ref: ' + (job === 0 ? oldCore : PATCHED_DSH_REVISION) +
+      parts[1] + 'ref: ' + (job === 1 ? oldCore : PATCHED_DSH_REVISION) + parts[2]
+    expect(() => expectPinnedCoreRevision(stale)).toThrow()
   })
   it.each(['run-at-lab.mjs', 'run-core-at-lab.mjs', 'run-live-at-lab.mjs', 'run-cli-conformance.mjs', 'run-assembled-browser.mjs'])('%s checks the exact companion target before creating state', (launcher) => {
     const source = readFileSync(new URL(`../scripts/${launcher}`, import.meta.url), 'utf8')
@@ -114,7 +127,7 @@ describe('assembled baseline preflight', () => {
       .not.toThrow()
   })
 
-  it.each([null, '0.2.0-rc.2', [], { dsh: undefined }, { dsh: '*' }, { dsh: '0.3.0-rc.2' }])('rejects malformed or overriding engines %j before creating lab state', (engines) => {
+  it.each([null, '0.2.0-rc.2', [], { dsh: undefined }, { dsh: '*' }, { dsh: '0.3.0-rc.4' }])('rejects malformed or overriding engines %j before creating lab state', (engines) => {
     expect(() => assertCompanionBaseline({ version: '0.2.0-rc.2' }, { ...companion(), engines }))
       .toThrow('exact matching engines.dsh target')
   })
@@ -128,19 +141,22 @@ describe('assembled baseline preflight', () => {
 
   it('only accepts the exact patched core while keeping publication disabled', () => {
     const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
-    expect(manifest.engines.dsh).toBe('0.3.0-rc.2')
+    expect(manifest.engines.dsh).toBe('0.3.0-rc.4')
+    expect(PATCHED_DSH_REVISION).toMatch(/^[a-f0-9]{40}$/u)
+    expect(() => assertCompanionBaseline({ version: '0.3.0-rc.2' }, manifest, PATCHED_DSH_REVISION))
+      .toThrow('requires DSH 0.3.0-rc.4')
     expect(manifest.private).toBe(true)
     const dsh = { version: manifest.engines.dsh }
     expect(() => assertCompanionBaseline(dsh, manifest, PATCHED_DSH_REVISION)).not.toThrow()
-    for (const revision of ['3c8592f5417a5cb74e52832ac656260f3a3b58ee', 'e8e70f16fad2bd37b8d1415030f178ef67ac5fc4', 'feat/a11y-core-0.3.0-rc.2']) {
+    for (const revision of ['22a53e17f6b4c38096bfa655da76c46f2f9887b3', 'c84b648ba7b4bc07f97d91227130d52d44aebfb4', '3c8592f5417a5cb74e52832ac656260f3a3b58ee', 'e8e70f16fad2bd37b8d1415030f178ef67ac5fc4', 'feat/a11y-core-0.3.0-rc.4']) {
       expect(() => assertCompanionBaseline(dsh, manifest, revision)).toThrow('exact patched DSH revision')
     }
     const mixed = { ...manifest.peerDependencies, '@deepseek-ai/dsh-client-store': '*' }
     expect(() => assertCompanionBaseline(dsh, { ...manifest, peerDependencies: mixed }, PATCHED_DSH_REVISION))
       .toThrow('matching engines.dsh and DSH peers')
-    expect(() => assertCompanionBaseline({ version: '0.3.0-rc.2' }, manifest))
+    expect(() => assertCompanionBaseline({ version: '0.3.0-rc.4' }, manifest))
       .toThrow('Companion integration is blocked')
     expect(() => assertCompanionBaseline({ version: '0.2.0-rc.2' }, manifest))
-      .toThrow('requires DSH 0.3.0-rc.2')
+      .toThrow('requires DSH 0.3.0-rc.4')
   })
 })

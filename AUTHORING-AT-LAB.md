@@ -24,7 +24,7 @@ Readiness JSON, Host terminal output, captions, DOM text, screenshots, and autom
 
 ## Prerequisites
 
-- local checkouts of DSH `0.3.0-rc.2` and `@oh-my-dsh/dsh-a11y-local-preview@0.1.0-alpha.3` with dependencies installed;
+- local checkouts of DSH `0.3.0-rc.4` and `@oh-my-dsh/dsh-a11y-local-preview@0.1.0-alpha.4` with dependencies installed;
 - built DSH Web output (`pnpm run build:official` in the DSH checkout);
 - built local-preview output (`pnpm run build` in its checkout);
 - the Playwright Chromium binary required by local-preview; and
@@ -133,4 +133,4 @@ Use [RESEARCH.md](RESEARCH.md) for consent, de-identification, severity, assista
 
 ## Historical evidence and current candidate
 
-Historical `0.1.2-alpha.2` evidence and its original schema are preserved; they do not prove this candidate passes. Current launchers require DSH `0.3.0-rc.2`, local-preview `0.1.0-alpha.3`, and lab `0.1.4-alpha.3`, rejecting old combinations. Publication metadata is not authorization to create public repositories or npm packages; publication must satisfy current visibility authorization and all release gates.
+Historical `0.1.2-alpha.2` evidence and its original schema are preserved; they do not prove this candidate passes. Current launchers require DSH `0.3.0-rc.4`, local-preview `0.1.0-alpha.4`, and lab `0.1.4-alpha.4`, rejecting old combinations. Publication metadata is not authorization to create public repositories or npm packages; publication must satisfy current visibility authorization and all release gates.

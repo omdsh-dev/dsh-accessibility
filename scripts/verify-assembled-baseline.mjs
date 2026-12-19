@@ -4,7 +4,7 @@ import { resolve, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { exactGitRevision } from './lab-source-state.mjs'
 
-export const PATCHED_DSH_REVISION = '8c65cadd0d6d2a4edb0e01a63284833e8d82bffa'
+export const PATCHED_DSH_REVISION = 'a753b2feadda7124ed44547d4167f85ecf32d578'
 
 export function assertCompanionBaseline(dshManifest, pluginManifest, coreRevision) {
   if (pluginManifest.name !== '@oh-my-dsh/dsh-accessibility') {
@@ -25,7 +25,7 @@ export function assertCompanionBaseline(dshManifest, pluginManifest, coreRevisio
     throw new Error(`assembled baseline requires DSH ${expected}, received ${String(dshManifest.version)}`)
   }
   // The release hold is independent of tests against the reviewed fork.
-  if (expected === '0.3.0-rc.2') {
+  if (expected === '0.3.0-rc.4') {
     if (coreRevision !== PATCHED_DSH_REVISION) {
       throw new Error('Companion integration is blocked: use the exact patched DSH revision ' + PATCHED_DSH_REVISION)
     }
