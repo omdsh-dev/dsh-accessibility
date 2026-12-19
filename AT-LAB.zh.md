@@ -8,7 +8,7 @@
 
 跟踪：[VoiceOver #2](https://github.com/omdsh-dev/dsh-accessibility/issues/2)、[NVDA #1](https://github.com/omdsh-dev/dsh-accessibility/issues/1)及 [Accessible View #10](https://github.com/omdsh-dev/dsh-accessibility/issues/10)
 
-本启动器验证尚未发布的 `0.1.4-alpha.3` companion、Accessible View 与诊断反馈闭环，目标环境为 DSH `0.3.0-rc.2` 加对应无障碍核心候选。[DSH 核心 AT 实验室](AT-CORE-LAB.zh.md)与 [live 播报实验室](AT-LIVE-LAB.zh.md)覆盖独立的核心任务。首轮真人活动、旧兼容性记录及已发布 npm `0.1.0-beta.8` 保留原有版本和提交；这些结果均不会转移到本候选。
+本启动器验证尚未发布的 `0.1.4-alpha.4` companion、Accessible View 与诊断反馈闭环，目标环境为 DSH `0.3.0-rc.4` 加对应无障碍核心候选。[DSH 核心 AT 实验室](AT-CORE-LAB.zh.md)与 [live 播报实验室](AT-LIVE-LAB.zh.md)覆盖独立的核心任务。首轮真人活动、旧兼容性记录及已发布 npm `0.1.0-beta.8` 保留原有版本和提交；这些结果均不会转移到本候选。
 
 ## 目的与证据边界
 
@@ -25,7 +25,7 @@ git clone https://github.com/omdsh-dev/dsh-accessibility-core.git
 git clone https://github.com/omdsh-dev/dsh-accessibility.git
 
 cd dsh-accessibility-core
-git checkout --detach 8c65cadd0d6d2a4edb0e01a63284833e8d82bffa
+git checkout --detach a753b2feadda7124ed44547d4167f85ecf32d578
 pnpm install --frozen-lockfile
 pnpm run build:official
 

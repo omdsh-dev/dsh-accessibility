@@ -4,7 +4,7 @@
 
 Protocol: `dsh-cli-accessibility/1.0.0-draft`
 
-This protocol defines the stable process output and the human assistive-technology evidence required for the DSH one-shot headless CLI. The current launcher targets DSH `0.3.0-rc.2` exactly; archived alpha.2 results remain scoped to their original revisions. Passing its automated checks is necessary process evidence, not proof that a named screen reader, terminal, or disabled developer can use the workflow.
+This protocol defines the stable process output and the human assistive-technology evidence required for the DSH one-shot headless CLI. The current launcher targets DSH `0.3.0-rc.4` exactly; archived alpha.2 results remain scoped to their original revisions. Passing its automated checks is necessary process evidence, not proof that a named screen reader, terminal, or disabled developer can use the workflow.
 
 Follow the [AT lab setup](AT-LAB.md) to prepare the patched core and companion first.
 
