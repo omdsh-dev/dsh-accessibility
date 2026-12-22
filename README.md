@@ -18,7 +18,7 @@ On stock npm **DSH `0.3.0-rc.4`**, use the sidebar session picker, opt-in readin
 
 ## Install the alpha for rc.4
 
-Check that `dsh --version` prints `0.3.0-rc.4`. Pin this experimental version because `latest` and `beta` target older DSH builds. Human screen-reader validation is pending.
+This alpha is tested on DSH `0.3.0-rc.4` and declares `engines.dsh: ">=0.3.0-rc.4 <=0.3.0"`, so later 0.3.0 release candidates and 0.3.0 itself still install it. Check `dsh --version` before installing. Pin this experimental version because `latest` and `beta` target older DSH builds. Human screen-reader validation is pending.
 
 ```sh
 dsh plugin --profile web add @oh-my-dsh/dsh-accessibility@0.1.4-alpha.4 --ignore-scripts

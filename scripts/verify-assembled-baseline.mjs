@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { resolve, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { exactGitRevision } from './lab-source-state.mjs'
+import { admits } from './dsh-range.mjs'
 
 export const PATCHED_DSH_REVISION = 'a753b2feadda7124ed44547d4167f85ecf32d578'
 
@@ -10,15 +11,17 @@ export function assertCompanionBaseline(dshManifest, pluginManifest, coreRevisio
   if (pluginManifest.name !== '@oh-my-dsh/dsh-accessibility') {
     throw new Error('assembled baseline received the wrong companion package')
   }
+  // devDependencies carry the exact tested DSH; engines.dsh and DSH peers carry the declared range.
   const expected = pluginManifest.devDependencies?.['@deepseek-ai/dsh']
-  if (typeof expected !== 'string' || expected !== pluginManifest.peerDependencies?.['@deepseek-ai/dsh-client-ui-chat']) {
-    throw new Error('assembled baseline requires matching exact DSH development and client targets')
+  const declared = pluginManifest.peerDependencies?.['@deepseek-ai/dsh-client-ui-chat']
+  if (typeof expected !== 'string' || typeof declared !== 'string' || !admits(declared, expected)) {
+    throw new Error('assembled baseline requires an exact DSH development target inside the declared client range')
   }
   if (pluginManifest.engines !== undefined) {
     const engines = pluginManifest.engines
     if (engines === null || typeof engines !== 'object' || Array.isArray(engines)
-      || (Object.hasOwn(engines, 'dsh') && engines.dsh !== expected)) {
-      throw new Error('assembled baseline requires readable engines with an exact matching engines.dsh target')
+      || (Object.hasOwn(engines, 'dsh') && engines.dsh !== declared)) {
+      throw new Error('assembled baseline requires readable engines with engines.dsh matching the declared DSH range')
     }
   }
   if (dshManifest.version !== expected) {
@@ -29,9 +32,9 @@ export function assertCompanionBaseline(dshManifest, pluginManifest, coreRevisio
     if (coreRevision !== PATCHED_DSH_REVISION) {
       throw new Error('Companion integration is blocked: use the exact patched DSH revision ' + PATCHED_DSH_REVISION)
     }
-    if (pluginManifest.engines?.dsh !== expected
+    if (pluginManifest.engines?.dsh !== declared
       || Object.entries(pluginManifest.peerDependencies).some(([name, version]) =>
-        name.startsWith('@deepseek-ai/dsh-') && version !== expected)) {
+        name.startsWith('@deepseek-ai/dsh-') && version !== declared)) {
       throw new Error('assembled baseline requires matching engines.dsh and DSH peers')
     }
     return

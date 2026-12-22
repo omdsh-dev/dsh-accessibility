@@ -18,7 +18,7 @@
 
 ## 安装 rc.4 对应的 alpha 版
 
-先用 `dsh --version` 确认宿主为 `0.3.0-rc.4`。请指定完整版本，`latest` 和 `beta` 面向旧版 DSH。此版本供试用，仍需真人读屏验证。
+此 alpha 在 DSH `0.3.0-rc.4` 上实测，声明的范围是 `engines.dsh: ">=0.3.0-rc.4 <=0.3.0"`，之后的 0.3.0 候选版和 0.3.0 正式版仍可安装。安装前先用 `dsh --version` 确认宿主版本。请指定完整版本，`latest` 和 `beta` 面向旧版 DSH。此版本供试用，仍需真人读屏验证。
 
 ```sh
 dsh plugin --profile web add @oh-my-dsh/dsh-accessibility@0.1.4-alpha.4 --ignore-scripts

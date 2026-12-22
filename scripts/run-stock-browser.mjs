@@ -10,6 +10,7 @@ import { setTimeout as sleep } from 'node:timers/promises'
 import { promisify } from 'node:util'
 import { startMockLlmServer } from '@deepseek-ai/dsh-llm-mock-server'
 import { chromium } from 'playwright'
+import { admits } from './dsh-range.mjs'
 
 const exec = promisify(execFile)
 const plugin = resolve(import.meta.dirname, '..')
@@ -17,7 +18,7 @@ const host = join(plugin, 'node_modules/@deepseek-ai/dsh')
 const cli = join(host, 'lib/bin.js')
 const manifest = JSON.parse(await readFile(join(plugin, 'package.json')))
 const version = JSON.parse(await readFile(join(host, 'package.json'))).version
-assert.equal(version, manifest.engines.dsh)
+assert.ok(admits(manifest.engines.dsh, version), `DSH ${version} is outside engines.dsh ${manifest.engines.dsh}`)
 const root = await mkdtemp(join(tmpdir(), 'dsh-stock-'))
 const cwd = join(root, 'project')
 const key = 'local-test-only'
@@ -50,11 +51,11 @@ try {
   const installed = JSON.parse(await readFile(join(profile, 'node_modules', manifest.name, 'package.json')))
   assert.equal(installed.name, manifest.name)
   assert.equal(installed.version, manifest.version)
-  assert.equal(installed.engines.dsh, version)
+  assert.equal(installed.engines.dsh, manifest.engines.dsh)
   assert.deepEqual(installed.peerDependencies, manifest.peerDependencies)
   const peers = Object.entries(installed.peerDependencies).filter(([name]) => name.startsWith('@deepseek-ai/dsh-'))
   assert.ok(peers.length)
-  for (const [, spec] of peers) assert.equal(spec, version)
+  for (const [, spec] of peers) assert.equal(spec, manifest.engines.dsh)
   const added = await readProfile()
   assert.ok(added.dependencies?.[manifest.name])
   assert.ok(added.dsh?.profile?.bundles?.includes(manifest.name))
