@@ -45,7 +45,7 @@ describe('assembled baseline preflight', () => {
     const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
     for (const name of ['AT-LAB', 'AT-CORE-LAB', 'AT-LIVE-LAB', 'CLI-ACCESSIBILITY', 'AUTHORING-AT-LAB', 'AUTHORING-AGENT-LAB']) {
       const guide = readFileSync(new URL('../' + name + suffix, import.meta.url), 'utf8')
-      expect(guide, name).toContain(manifest.engines.dsh)
+      expect(guide, name).toContain(manifest.devDependencies['@deepseek-ai/dsh'])
       if (name === 'AT-LAB' || name === 'AT-CORE-LAB') {
         expect(guide, name).toContain('git checkout --detach ' + PATCHED_DSH_REVISION)
         expect(guide, name).toContain('pnpm run build:official')
@@ -119,7 +119,7 @@ describe('assembled baseline preflight', () => {
     expect(() => assertCompanionBaseline({}, { ...companion(), name: 'other' }))
       .toThrow('wrong companion package')
     expect(() => assertCompanionBaseline({}, { ...companion(), peerDependencies: {} }))
-      .toThrow('matching exact DSH')
+      .toThrow('exact DSH development target inside the declared client range')
   })
 
   it('admits a matching target after the explicit hold is removed', () => {
@@ -129,7 +129,7 @@ describe('assembled baseline preflight', () => {
 
   it.each([null, '0.2.0-rc.2', [], { dsh: undefined }, { dsh: '*' }, { dsh: '0.3.0-rc.4' }])('rejects malformed or overriding engines %j before creating lab state', (engines) => {
     expect(() => assertCompanionBaseline({ version: '0.2.0-rc.2' }, { ...companion(), engines }))
-      .toThrow('exact matching engines.dsh target')
+      .toThrow('engines.dsh matching the declared DSH range')
   })
 
   it('admits the consistent primary compatibility declaration but retains the publication hold', () => {
@@ -141,13 +141,14 @@ describe('assembled baseline preflight', () => {
 
   it('requires the exact patched core even for the public alpha', () => {
     const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
-    expect(manifest.engines.dsh).toBe('0.3.0-rc.4')
+    expect(manifest.devDependencies['@deepseek-ai/dsh']).toBe('0.3.0-rc.4')
+    expect(manifest.engines.dsh).toBe('>=0.3.0-rc.4 <=0.3.0')
     expect(PATCHED_DSH_REVISION).toMatch(/^[a-f0-9]{40}$/u)
     expect(() => assertCompanionBaseline({ version: '0.3.0-rc.2' }, manifest, PATCHED_DSH_REVISION))
       .toThrow('requires DSH 0.3.0-rc.4')
     expect(manifest.private).toBe(false)
     expect(manifest.publishConfig.tag).toBe('alpha')
-    const dsh = { version: manifest.engines.dsh }
+    const dsh = { version: manifest.devDependencies['@deepseek-ai/dsh'] }
     expect(() => assertCompanionBaseline(dsh, manifest, PATCHED_DSH_REVISION)).not.toThrow()
     for (const revision of ['22a53e17f6b4c38096bfa655da76c46f2f9887b3', 'c84b648ba7b4bc07f97d91227130d52d44aebfb4', '3c8592f5417a5cb74e52832ac656260f3a3b58ee', 'e8e70f16fad2bd37b8d1415030f178ef67ac5fc4', 'feat/a11y-core-0.3.0-rc.4']) {
       expect(() => assertCompanionBaseline(dsh, manifest, revision)).toThrow('exact patched DSH revision')
