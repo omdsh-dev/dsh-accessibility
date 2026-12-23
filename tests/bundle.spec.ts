@@ -5,9 +5,9 @@ import { en, zh } from '../src/client/locales.ts'
 import configs from '../tsdown.config.ts'
 
 describe('browser bundle registration', () => {
-  it('shows the current DSH requirement in both settings locales', () => {
+  it('shows the tested DSH version in both settings locales', () => {
     const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8'))
-    for (const locale of [en, zh]) expect(locale.compatibility).toContain(manifest.engines.dsh)
+    for (const locale of [en, zh]) expect(locale.compatibility).toContain(manifest.devDependencies['@deepseek-ai/dsh'])
   })
 
   it('resolves the entire DSH lockfile graph to the exact target', () => {
@@ -60,28 +60,30 @@ describe('browser bundle registration', () => {
     expect(manifest.scripts?.['lab:cli']).toBe('node scripts/run-cli-conformance.mjs')
   })
 
-  it('pins the exact alpha DSH 0.3.0-rc.4 client graph and excludes the retired runtime package', () => {
+  it('declares the DSH 0.3 client range tested on 0.3.0-rc.4 and excludes the retired runtime package', () => {
     const manifestPath = fileURLToPath(new URL('../package.json', import.meta.url))
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8')) as {
       version?: string
       private?: boolean
       publishConfig?: { access?: string, tag?: string }
       engines?: Record<string, string>
+      devDependencies?: Record<string, string>
       peerDependencies?: Record<string, string>
       dsh?: { client?: { inject?: string[] } }
     }
 
-    expect(manifest.version).toBe('0.1.4-alpha.4')
+    expect(manifest.version).toBe('0.1.4-alpha.5')
     expect(manifest.private).toBe(false)
     expect(manifest.publishConfig).toEqual({ access: 'public', tag: 'alpha' })
-    expect(manifest.engines?.dsh).toBe('0.3.0-rc.4')
+    expect(manifest.devDependencies?.['@deepseek-ai/dsh']).toBe('0.3.0-rc.4')
+    expect(manifest.engines?.dsh).toBe('>=0.3.0-rc.4 <=0.3.0')
     expect(manifest.peerDependencies?.['@deepseek-ai/cordis']).toBe('~4.2.1')
     expect(manifest.peerDependencies?.['@deepseek-ai/dsh-client-runtime']).toBeUndefined()
-    expect(manifest.peerDependencies?.['@deepseek-ai/dsh-client-ui-chat']).toBe('0.3.0-rc.4')
-    expect(manifest.peerDependencies?.['@deepseek-ai/dsh-client-ui-session']).toBe('0.3.0-rc.4')
+    expect(manifest.peerDependencies?.['@deepseek-ai/dsh-client-ui-chat']).toBe(manifest.engines?.dsh)
+    expect(manifest.peerDependencies?.['@deepseek-ai/dsh-client-ui-session']).toBe(manifest.engines?.dsh)
     expect(Object.entries(manifest.peerDependencies ?? {})
       .filter(([name]) => name.startsWith('@deepseek-ai/dsh-client-'))
-      .every(([, version]) => version === '0.3.0-rc.4')).toBe(true)
+      .every(([, version]) => version === manifest.engines?.dsh)).toBe(true)
     expect(manifest.dsh?.client?.inject).not.toContain('@deepseek-ai/dsh-client-runtime')
     expect(manifest.dsh?.client?.inject).toEqual(expect.arrayContaining([
       '@deepseek-ai/dsh-client-ui-chat',

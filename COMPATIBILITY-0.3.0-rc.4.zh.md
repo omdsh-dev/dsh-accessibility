@@ -29,7 +29,7 @@ pnpm run test:stock
 
 原生会话树的方向键操作、宿主标签页的键盘与 ARIA 关联、页面地标、分隔器、实时播报和 CLI 输出由 DSH 控制。插件通过公开接口增加操作入口，不接管宿主键盘事件。以下检查保留补丁基线要求。
 
-插件 `0.1.4-alpha.4` 采用 npm 的 `alpha` 试用通道。核心基于上游 `dsh-v0.3.0-rc.4`，验证须使用 omdsh-dev/dsh-accessibility-core 的补丁提交 [a753b2feadda7124ed44547d4167f85ecf32d578](https://github.com/omdsh-dev/dsh-accessibility-core/commit/a753b2feadda7124ed44547d4167f85ecf32d578)。原版 npm 包与补丁版的版本号相同，验证前会核对 Git 提交和工作区状态。
+插件 `0.1.4-alpha.5` 采用 npm 的 `alpha` 试用通道。核心基于上游 `dsh-v0.3.0-rc.4`，验证须使用 omdsh-dev/dsh-accessibility-core 的补丁提交 [a753b2feadda7124ed44547d4167f85ecf32d578](https://github.com/omdsh-dev/dsh-accessibility-core/commit/a753b2feadda7124ed44547d4167f85ecf32d578)。原版 npm 包与补丁版的版本号相同，验证前会核对 Git 提交和工作区状态。
 
 在补丁版中，首次电脑操作提示正文上的回车和 Escape 都会保留提示。用 Tab 移到「知道了」，按回车或空格确认已阅读。该操作不会授权控制应用。继续核对应用、风险和记住选项，单独选择允许或拒绝。首次提示、应用访问和系统输入审批默认等待答复。在原版中，插件无法替换宿主审批逻辑。若需在原版中关闭倒计时，请将原生电脑操作提供方的 `approvalTimeoutMs` 设置为 `false`。显式设置正整数毫秒数仍会启用超时。
 

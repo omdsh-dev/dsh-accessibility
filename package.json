@@ -1,6 +1,6 @@
 {
   "name": "@oh-my-dsh/dsh-accessibility",
-  "version": "0.1.4-alpha.4",
+  "version": "0.1.4-alpha.5",
   "private": false,
   "description": "Screen-reader guidance and in-app accessibility diagnostics for DeepSeek Harness",
   "type": "module",
@@ -189,7 +189,7 @@
   },
   "engines": {
     "node": "^24.22.3 || >=26.13.1",
-    "dsh": "0.3.0-rc.4"
+    "dsh": ">=0.3.0-rc.4 <=0.3.0"
   },
   "packageManager": "pnpm@11.28.5",
   "scripts": {
@@ -224,14 +224,14 @@
   },
   "peerDependencies": {
     "@deepseek-ai/cordis": "~4.2.1",
-    "@deepseek-ai/dsh-client-locale": "0.3.0-rc.4",
-    "@deepseek-ai/dsh-client-store": "0.3.0-rc.4",
-    "@deepseek-ai/dsh-client-ui-chat": "0.3.0-rc.4",
-    "@deepseek-ai/dsh-client-ui-conversation": "0.3.0-rc.4",
-    "@deepseek-ai/dsh-client-ui-primitives": "0.3.0-rc.4",
-    "@deepseek-ai/dsh-client-ui-session": "0.3.0-rc.4",
-    "@deepseek-ai/dsh-client-ui-settings": "0.3.0-rc.4",
-    "@deepseek-ai/dsh-client-ui-slots": "0.3.0-rc.4",
+    "@deepseek-ai/dsh-client-locale": ">=0.3.0-rc.4 <=0.3.0",
+    "@deepseek-ai/dsh-client-store": ">=0.3.0-rc.4 <=0.3.0",
+    "@deepseek-ai/dsh-client-ui-chat": ">=0.3.0-rc.4 <=0.3.0",
+    "@deepseek-ai/dsh-client-ui-conversation": ">=0.3.0-rc.4 <=0.3.0",
+    "@deepseek-ai/dsh-client-ui-primitives": ">=0.3.0-rc.4 <=0.3.0",
+    "@deepseek-ai/dsh-client-ui-session": ">=0.3.0-rc.4 <=0.3.0",
+    "@deepseek-ai/dsh-client-ui-settings": ">=0.3.0-rc.4 <=0.3.0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.3.0-rc.4 <=0.3.0",
     "react": "^19.3.1"
   },
   "devDependencies": {

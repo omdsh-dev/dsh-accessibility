@@ -133,4 +133,4 @@ Use [RESEARCH.md](RESEARCH.md) for consent, de-identification, severity, assista
 
 ## Historical evidence and current candidate
 
-Historical `0.1.2-alpha.2` evidence and its original schema are preserved; they do not prove this candidate passes. Current launchers require DSH `0.3.0-rc.4`, local-preview `0.1.0-alpha.4`, and lab `0.1.4-alpha.4`, rejecting old combinations. Publication metadata is not authorization to create public repositories or npm packages; publication must satisfy current visibility authorization and all release gates.
+Historical `0.1.2-alpha.2` evidence and its original schema are preserved; they do not prove this candidate passes. Current launchers require DSH `0.3.0-rc.4`, local-preview `0.1.0-alpha.4`, and lab `0.1.4-alpha.5`, rejecting old combinations. Publication metadata is not authorization to create public repositories or npm packages; publication must satisfy current visibility authorization and all release gates.

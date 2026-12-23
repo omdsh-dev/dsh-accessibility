@@ -90,7 +90,7 @@
           "const": "@oh-my-dsh/dsh-accessibility"
         },
         "version": {
-          "const": "0.1.4-alpha.4"
+          "const": "0.1.4-alpha.5"
         },
         "revision": {
           "type": "string",
