@@ -29,7 +29,7 @@ On either build the companion skips interrupted, superseded and tool-only respon
 
 DSH owns arrow navigation in its tree, keyboard and ARIA relationships in the tab strip, landmarks, splitters, announcements and CLI output. The plugin adds controls through public APIs and leaves host keyboard events alone. The following checks retain the patched baseline.
 
-The `0.1.4-alpha.4` companion targets the experimental npm `alpha` channel. Use omdsh-dev/dsh-accessibility-core at [a753b2feadda7124ed44547d4167f85ecf32d578](https://github.com/omdsh-dev/dsh-accessibility-core/commit/a753b2feadda7124ed44547d4167f85ecf32d578), based on the upstream `dsh-v0.3.0-rc.4` tag. The stock package has the same version. The labs check Git identity and reject modified sources.
+The `0.1.4-alpha.5` companion targets the experimental npm `alpha` channel. Use omdsh-dev/dsh-accessibility-core at [a753b2feadda7124ed44547d4167f85ecf32d578](https://github.com/omdsh-dev/dsh-accessibility-core/commit/a753b2feadda7124ed44547d4167f85ecf32d578), based on the upstream `dsh-v0.3.0-rc.4` tag. The stock package has the same version. The labs check Git identity and reject modified sources.
 
 On the patched core, Enter and Escape in the Computer Use introduction leave it open. Tab to **Got it** and press Enter or Space to acknowledge. This grants no application access. Review the app, risks and remember option before choosing Allow or Reject separately. The notice and both application and system-input approvals wait for a response by default. The plugin cannot change the stock approval UI. To disable the stock countdown set `approvalTimeoutMs` to `false` on the native Computer Use provider. A positive millisecond value still enables a timeout.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.4-alpha.5
+
+- Declare `engines.dsh` and DSH peers as `>=0.3.0-rc.4 <=0.3.0`, so the later 0.3.0 release candidates and 0.3.0 itself install the companion. It is still tested on exactly DSH `0.3.0-rc.4`, and the assembled checks still require the patched core revision.
+
 ## 0.1.4-alpha.4
 
 - Distribute the experimental companion on the npm `alpha` channel. Leave `latest` and `beta` unchanged. Human screen-reader and independent task evidence remain pending.

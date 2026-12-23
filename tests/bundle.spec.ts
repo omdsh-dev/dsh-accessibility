@@ -72,7 +72,7 @@ describe('browser bundle registration', () => {
       dsh?: { client?: { inject?: string[] } }
     }
 
-    expect(manifest.version).toBe('0.1.4-alpha.4')
+    expect(manifest.version).toBe('0.1.4-alpha.5')
     expect(manifest.private).toBe(false)
     expect(manifest.publishConfig).toEqual({ access: 'public', tag: 'alpha' })
     expect(manifest.devDependencies?.['@deepseek-ai/dsh']).toBe('0.3.0-rc.4')

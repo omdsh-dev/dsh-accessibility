@@ -3,7 +3,7 @@ import { PATCHED_DSH_REVISION } from './verify-assembled-baseline.mjs'
 /** Current authoring candidate; historical evidence keeps its original versions. */
 export const AUTHORING_DSH_VERSION = '0.3.0-rc.4'
 export const AUTHORING_COMPOSITION_VERSION = '0.1.0-alpha.4'
-export const AUTHORING_LAB_VERSION = '0.1.4-alpha.4'
+export const AUTHORING_LAB_VERSION = '0.1.4-alpha.5'
 
 export function assertAuthoringBaseline(dsh, composition, lab, coreRevision) {
   if (dsh.version !== AUTHORING_DSH_VERSION) {
