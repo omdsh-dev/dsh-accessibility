@@ -39,6 +39,19 @@ jobs:
         run: |
           pnpm exec playwright install --with-deps chromium
           pnpm run test:stock
+      # Each stock host listed here counts as tested in the OMDSH daily compatibility audit.
+      - name: Test packaged plugin on separately installed stock DSH 0.3.0-rc.4
+        if: matrix.os == 'ubuntu-latest' && matrix.node == '24.22.3'
+        run: |
+          export DSH_TEST_ROOT="$RUNNER_TEMP/host-rc4"
+          npm install --prefix "$DSH_TEST_ROOT" --no-audit --no-fund --ignore-scripts @deepseek-ai/dsh@0.3.0-rc.4 @deepseek-ai/dsh-llm-mock-server@0.3.0-rc.4
+          pnpm run test:stock
+      - name: Test packaged plugin on separately installed stock DSH 0.3.0-rc.5
+        if: matrix.os == 'ubuntu-latest' && matrix.node == '24.22.3'
+        run: |
+          export DSH_TEST_ROOT="$RUNNER_TEMP/host-rc5"
+          npm install --prefix "$DSH_TEST_ROOT" --no-audit --no-fund --ignore-scripts @deepseek-ai/dsh@0.3.0-rc.5 @deepseek-ai/dsh-llm-mock-server@0.3.0-rc.5
+          pnpm run test:stock
       - run: npm pack --dry-run --json
 
   assembled-browser:

@@ -8,13 +8,19 @@ import { tmpdir } from 'node:os'
 import { join, resolve } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
 import { promisify } from 'node:util'
-import { startMockLlmServer } from '@deepseek-ai/dsh-llm-mock-server'
+import { createRequire } from 'node:module'
+import { pathToFileURL } from 'node:url'
 import { chromium } from 'playwright'
 import { admits } from './dsh-range.mjs'
 
 const exec = promisify(execFile)
 const plugin = resolve(import.meta.dirname, '..')
-const host = join(plugin, 'node_modules/@deepseek-ai/dsh')
+// DSH_TEST_ROOT points at a separate npm install of another stock DSH (and its mock
+// server); without it the plugin's own dev dependency is the host.
+const hostRoot = process.env.DSH_TEST_ROOT ? resolve(process.env.DSH_TEST_ROOT) : plugin
+const host = join(hostRoot, 'node_modules/@deepseek-ai/dsh')
+const hostRequire = createRequire(join(hostRoot, 'package.json'))
+const { startMockLlmServer } = await import(pathToFileURL(hostRequire.resolve('@deepseek-ai/dsh-llm-mock-server')).href)
 const cli = join(host, 'lib/bin.js')
 const manifest = JSON.parse(await readFile(join(plugin, 'package.json')))
 const version = JSON.parse(await readFile(join(host, 'package.json'))).version
